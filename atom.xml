@@ -3,16 +3,16 @@
   <generator uri="https://dieghernan.github.io/chulapa">Chulapa</generator>
   <link href="https://dieghernan.github.io/leaflet-providersESP/atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://dieghernan.github.io/leaflet-providersESP" rel="alternate" type="text/html" />
-  <updated>2026-11-25T06:59:34+01:00</updated>
+  <updated>2026-12-04T17:57:25+01:00</updated>
   <id>https://dieghernan.github.io/leaflet-providersESP/atom.xml</id>
   <title type="text">Leaflet-providersESP | Cartografía pública de España para Leaflet</title>
   <subtitle type="text">Cartografía pública de España para Leaflet</subtitle>
   
   <author>
-    <name>Diego HH</name>
+    <name>dieghernan</name>
     <uri>https://dieghernan.github.io/</uri>
   </author>
-  <rights>(c) 2026, Diego HH</rights>
+  <rights>(c) 2026, dieghernan</rights>
   <logo>https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg</logo>
   
 </feed>
