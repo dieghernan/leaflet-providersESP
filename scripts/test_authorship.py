@@ -23,7 +23,7 @@ class AuthorshipTests(unittest.TestCase):
                 self.assertEqual(len(entry["properties"]["name"]), 1)
                 author, = entry["properties"]["author"]
                 self.assertIn("h-card", author["type"])
-                self.assertEqual(author["properties"]["name"], ["Diego HH"])
+                self.assertEqual(author["properties"]["name"], ["dieghernan"])
                 self.assertEqual(author["properties"]["url"], [HOME])
 
 
