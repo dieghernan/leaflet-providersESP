@@ -163,20 +163,20 @@ El número sobre el icono indica cuántas capas hay en el selector. La etiqueta
 **Activa** identifica una capa habilitada en el mapa. **En el selector** indica
 que está disponible, pero desactivada. Ninguna de las dos etiquetas garantiza
 que haya datos en la zona o escala actual. Los avisos **Cargando** y **Error de
-carga** describen las peticiones de teselas, tanto en el visor como en Preview.
-En móvil, la franja comienza cerrada. Puedes abrirla y usar **Cerrar y ver mapa**
-para colapsarla sin cambiar tu selección.
+carga** describen las peticiones de teselas, tanto en el visor como en la vista
+previa. En móvil, la franja comienza cerrada. Puedes abrirla y usar **Cerrar y
+ver mapa** para colapsarla sin cambiar tu selección.
 
 El botón **Localizarme**, junto al zoom, solicita tu ubicación únicamente al
-pulsarlo. Para comparar miniaturas y copiar código con o sin el plugin, usa
-[Preview]({{ '/preview/' | relative_url }}).
+pulsarlo. Para comparar miniaturas y copiar código con o sin el plugin, usa la
+[vista previa]({{ '/preview/' | relative_url }}).
 
 La **lupa**, junto a los controles del mapa, abre la búsqueda de direcciones de
 CartoCiudad. Introduce calle, número y municipio, pulsa **Buscar** y elige un
 resultado para centrar el mapa. Puedes cerrar el formulario con **×**, Escape
 o un clic fuera. Las capas seleccionadas se conservan.
 
-En el visor y en Preview, **Restablecer vista inicial** recarga la página y
+En el visor y en la vista previa, **Restablecer vista inicial** recarga la página y
 recupera el fondo inicial, la posición y el zoom del mapa, los filtros y los
 controles predeterminados. También elimina los marcadores de ubicación y búsqueda.
 

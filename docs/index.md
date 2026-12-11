@@ -39,7 +39,7 @@ con **Leaflet** y se puede combinar con **leaflet-providers**.
 - **Información temática**: superpone límites administrativos, hidrografía,
   transporte o información geofísica.
 
-En el [Preview]({{ '/preview/' | relative_url }}) puedes comparar miniaturas y
+En la [vista previa]({{ '/preview/' | relative_url }}) puedes comparar miniaturas y
 copiar el código. En el [visor]({{ '/visor/' | relative_url }}) puedes seleccionar
 fondos y transparencias para incorporarlos al control de capas de **Leaflet** y
 elegir cuáles mostrar sobre el mapa.
@@ -48,9 +48,9 @@ elegir cuáles mostrar sobre el mapa.
 ## Proveedores disponibles
 
 La [referencia de capas]({{ '/capas/' | relative_url }}) describe cada nombre,
-su contenido y sus limitaciones. Las miniaturas de
-[Preview]({{ '/preview/' | relative_url }}) se generan a partir de las definiciones
-del plugin.
+su contenido y sus limitaciones. Las miniaturas de la
+[vista previa]({{ '/preview/' | relative_url }}) se generan a partir de las
+definiciones del plugin.
 
 La cobertura y la disponibilidad dependen de cada organismo. Algunas capas solo
 se muestran a determinadas escalas. Consulta las condiciones del proveedor y

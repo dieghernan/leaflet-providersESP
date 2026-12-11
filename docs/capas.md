@@ -11,8 +11,8 @@ show_toc: false
 ---
 
 Consulta aquí los nombres que acepta `L.tileLayer.providerESP()`, su contenido y
-sus limitaciones. Para comparar imágenes y copiar código, abre
-[Preview]({{ '/preview/' | relative_url }}). Para combinar capas, usa el
+sus limitaciones. Para comparar imágenes y copiar código, abre la
+[vista previa]({{ '/preview/' | relative_url }}). Para combinar capas, usa el
 [visor]({{ '/visor/' | relative_url }}).
 
 ## Cómo leer esta referencia
@@ -309,7 +309,7 @@ Consulta la [política de datos](https://land.copernicus.eu/en/data-policy).
 | `Copernicus.RiparianLandCover` | Cobertura del suelo de zonas ribereñas de 2012. | Cobertura localizada. Combina capas ráster y vectoriales del WMS según escala. |
 | `Copernicus.Natura2k` | Producto Natura 2000 de 2012. | Limitado a la cobertura del producto. No es el inventario vigente de espacios protegidos. |
 | `Copernicus.UrbanAtlas` | Usos del suelo de Urban Atlas 2012. | Zoom mínimo 8. Cobertura de las zonas urbanas incluidas en el producto. |
-| `Copernicus.RiparianGreen` | Antigua capa de elementos lineales verdes de zonas ribereñas. | Deprecada: endpoint IGN no disponible, sin sustituto equivalente confirmado. No aparece en Preview ni en el visor. |
+| `Copernicus.RiparianGreen` | Antigua capa de elementos lineales verdes de zonas ribereñas. | Deprecada: endpoint IGN no disponible, sin sustituto equivalente confirmado. No aparece en la vista previa ni en el visor. |
 
 ## ParquesNaturales
 
