@@ -44,6 +44,26 @@ test('preview synchronizes lazy miniatures and generates code for selected Spani
 	expect(errors).toEqual([]);
 });
 
+test('preview starts with the code panel folded on compact screens', async({ page }) => {
+	for (const viewport of [
+		{ width: 390,
+			height: 844 }, { width: 844,
+			height: 390 }
+	]) {
+		await page.setViewportSize(viewport);
+		await page.goto('/preview.html');
+		const code = page.locator('#preview-code');
+		const summary = code.locator('summary');
+		await expect(code).toHaveJSProperty('open', false);
+		await expect(page.locator('#preview-copy-plugin')).toBeHidden();
+		await summary.click();
+		await expect(code).toHaveJSProperty('open', true);
+		await expect(page.locator('#preview-plugin')).toContainText('IGNBase.Todo');
+		await page.reload();
+		await expect(code).toHaveJSProperty('open', false);
+	}
+});
+
 test('both copy actions write their corresponding code and restore temporary feedback', async({ page, context }) => {
 	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
 	await page.goto('/preview.html');

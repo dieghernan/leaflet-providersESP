@@ -1,6 +1,7 @@
 // Adapted layout and interaction from leaflet-extras/leaflet-providers/preview (BSD-2-Clause).
 (() => {
 	'use strict';
+	document.getElementById('preview-code').open = !window.matchMedia('(max-width: 600px), (max-height: 500px)').matches;
 	const status = document.getElementById('preview-status');
 	if (!window.L || typeof providersESP === 'undefined') {
 		status.textContent = 'No se ha podido cargar el mapa. Recarga la página.';

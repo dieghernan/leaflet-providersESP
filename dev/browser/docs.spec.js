@@ -110,6 +110,35 @@ test('ribbon collapses to give space to the map on mobile and landscape', async(
 	}
 });
 
+test('open ribbon leaves room for the map controls on small screens', async({ page }) => {
+	for (const viewport of [
+		{ width: 320,
+			height: 568 }, { width: 640,
+			height: 320 }
+	]) {
+		await page.setViewportSize(viewport);
+		await page.goto('/viewer.html');
+		const ribbon = page.locator('#viewer-controls');
+		if (await ribbon.getAttribute('open') === null) await ribbon.locator('summary').click();
+
+		const search = await page.locator('#layer-search').boundingBox();
+		const service = await page.locator('#service-filter').boundingBox();
+		expect(search.y).toBeCloseTo(service.y, 0);
+		expect(search.height).toBeCloseTo(service.height, 0);
+		await page.locator('#layer-search').fill('IGNBase.Todo');
+		await expect(page.getByRole('slider', { name: 'Opacidad de IGNBase.Todo',
+			exact: true })).toBeVisible();
+
+		const map = await page.locator('#map').boundingBox();
+		const address = await page.getByRole('button', { name: 'Buscar dirección',
+			exact: true }).boundingBox();
+		expect(address.y + address.height).toBeLessThanOrEqual(map.y + map.height);
+		expect(map.y + map.height).toBeLessThanOrEqual(viewport.height);
+		await page.getByRole('button', { name: 'Cerrar y ver mapa' }).click();
+		await expect(ribbon.locator('summary')).toBeFocused();
+	}
+});
+
 test('native stack button opens on click and closes explicitly, with Escape or outside click', async({ page }) => {
 	await page.goto('/viewer.html');
 	const toggle = page.locator('.leaflet-control-layers-toggle');
