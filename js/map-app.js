@@ -25,7 +25,9 @@
 	toggle.addEventListener('click', hideHint);
 	const layersPanel = control.getContainer();
 	L.DomEvent.off(layersPanel, 'mouseenter mouseleave');
-	layersPanel.querySelector('.leaflet-control-layers-list').id = 'leaflet-layer-options';
+	const layersList = layersPanel.querySelector('.leaflet-control-layers-list');
+	layersList.id = 'leaflet-layer-options';
+	layersList.setAttribute('aria-labelledby', 'leaflet-layer-title');
 	toggle.setAttribute('aria-controls', 'leaflet-layer-options'); toggle.setAttribute('aria-expanded', 'false');
 	new MutationObserver(() => {
 		toggle.setAttribute('aria-expanded', String(layersPanel.classList.contains('leaflet-control-layers-expanded')));
@@ -36,7 +38,18 @@
 			event.preventDefault(); control.expand();
 		}
 	});
-	const close = document.createElement('button'); close.type = 'button'; close.className = 'layers-close'; close.setAttribute('aria-label', 'Cerrar capas'); close.textContent = '×'; layersPanel.prepend(close);
+	const header = document.createElement('div');
+	header.className = 'layers-header';
+	const layersTitle = document.createElement('h2');
+	layersTitle.id = 'leaflet-layer-title';
+	layersTitle.textContent = 'Capas del mapa';
+	const close = document.createElement('button');
+	close.type = 'button';
+	close.className = 'layers-close';
+	close.setAttribute('aria-label', 'Cerrar capas');
+	close.textContent = '×';
+	header.append(layersTitle, close);
+	layersPanel.prepend(header);
 	function closeLayers() {
 		control.collapse(); toggle.focus();
 	}
@@ -209,6 +222,11 @@
 		control.getContainer().style.setProperty('--layers-height', Math.max(60, map.getSize().y - 65) + 'px');
 	}
 	new ResizeObserver(resize).observe(document.getElementById('map'));
+	const attribution = map.attributionControl.getContainer();
+	const messages = document.querySelector('.map-messages');
+	new ResizeObserver(() => {
+		messages.style.setProperty('--map-attribution-height', attribution.offsetHeight + 'px');
+	}).observe(attribution);
 	const initial = entries.find((entry) => entry.name === 'IGNBase.Todo');
 	initial.input.checked = true; register(initial); status.textContent = '';
 	filter();
