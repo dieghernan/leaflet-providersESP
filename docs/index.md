@@ -12,10 +12,10 @@ excerpt: Explora mapas base, ortofotos y capas temáticas de organismos público
 organismos públicos como el IGN, el CNIG o Catastro. Elige una capa por su nombre
 y añádela a tu mapa **Leaflet**.
 
-<div class="row my-4">
-  <div class="col-md-4 mb-3"><a class="btn btn-primary btn-block" href="{{ '/guia/' | relative_url }}">Empezar con Leaflet</a></div>
-  <div class="col-md-4 mb-3"><a class="btn btn-outline-primary btn-block" href="{{ '/preview/' | relative_url }}">Explorar las capas</a></div>
-  <div class="col-md-4 mb-3"><a class="btn btn-outline-primary btn-block" href="{{ '/visor/' | relative_url }}">Abrir el visor</a></div>
+<div class="row g-5 my-7">
+  <div class="col-12 md:col-4 d-grid"><a class="btn-solid theme-primary" href="{{ '/guia/' | relative_url }}">Empezar con Leaflet</a></div>
+  <div class="col-12 md:col-4 d-grid"><a class="btn-outline theme-primary" href="{{ '/preview/' | relative_url }}">Explorar las capas</a></div>
+  <div class="col-12 md:col-4 d-grid"><a class="btn-outline theme-primary" href="{{ '/visor/' | relative_url }}">Abrir el visor</a></div>
 </div>
 
 ## Una capa, una línea

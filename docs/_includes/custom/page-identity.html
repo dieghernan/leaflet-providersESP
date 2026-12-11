@@ -1,4 +1,6 @@
-{%- include snippets/canonical-url.html url=page.url canonical=page.canonical_url -%}
+{%- capture canonical_url -%}
+  {%- include snippets/resolve-canonical-url.html url=page.url canonical=page.canonical_url -%}
+{%- endcapture -%}
 <a class="u-url" href="{{ canonical_url | escape }}" hidden></a>
-<span class="p-name d-none" hidden>{{ page.title | escape }}</span>
+<span class="p-name" hidden>{{ page.title | escape }}</span>
 {% include snippets/author-microformats.html author=page.author %}

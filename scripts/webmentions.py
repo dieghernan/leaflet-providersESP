@@ -130,13 +130,17 @@ class Page(HTMLParser):
         self.depth = None
         self.schema = None
         self.feed(html)
-        # Minimal layouts and indexes have no e-content wrapper. Use the
-        # existing skip-link destination and theme footer as content boundaries.
+        # Minimal layouts have no e-content wrapper. Use the main landmark
+        # in chulapa2 or the skip-link and footer boundaries in Chulapa.
         if not self.content:
             region = re.search(
-                r'<div\b[^>]*\bid=["\']chulapa-content["\'][^>]*>\s*</div>(.*?)'
-                r'<footer\b[^>]*\bclass=["\'][^"\']*\bfooter-chulapa\b',
+                r'<main\b[^>]*\bid=["\']chulapa-content["\'][^>]*>(.*?)</main\s*>',
                 html, re.S | re.I)
+            if not region:
+                region = re.search(
+                    r'<div\b[^>]*\bid=["\']chulapa-content["\'][^>]*>\s*</div>(.*?)'
+                    r'<footer\b[^>]*\bclass=["\'][^"\']*\bfooter-chulapa\b',
+                    html, re.S | re.I)
             if region:
                 fallback = Page('<div class="e-content">' + region[1] + '</div>')
                 self.content = fallback.content

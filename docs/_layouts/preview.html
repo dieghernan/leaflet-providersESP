@@ -1,16 +1,19 @@
+{%- include snippets/ui.html -%}
+{%- include snippets/theme-options.html -%}
 <!doctype html>
-<html lang="es">
-  {% include head.html theme_script=true %}
+<html lang="{{ page_language | escape }}" data-bs-theme="{{ main_mode }}" prefix="og: https://ogp.me/ns#">
+  {% include head.html %}
   <body class="preview-page h-entry d-flex flex-column" id="body">
     {% include custom/page-identity.html %}
-    {% include_cached navbar.html pageurl=page.url %}
+    <a class="visually-hidden-focusable" href="#preview-content">{{ ui.skip_to_content | escape }}</a>
+    {% include navbar.html %}
     {% include map-application.html %}
     {% include preview.html %}
-    <script src="{{ '/js/reset-map.js' | relative_url }}"></script>
+    <script src="{{ '/js/reset-map.js' | absolute_url }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="{{ '/dist/leaflet-providersESP.js' | relative_url }}"></script>
-    <script src="{{ '/js/layer-status.js' | relative_url }}"></script>
-    <script src="{{ '/js/preview.js' | relative_url }}"></script>
+    <script src="{{ '/dist/leaflet-providersESP.js' | absolute_url }}"></script>
+    <script src="{{ '/js/layer-status.js' | absolute_url }}"></script>
+    <script src="{{ '/js/preview.js' | absolute_url }}"></script>
     {% include components/scripts.html theme=true %}
   </body>
 </html>

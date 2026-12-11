@@ -234,6 +234,15 @@ class WebmentionsTests(unittest.TestCase):
         self.assertEqual(page.targets, {TARGET})
         self.assertEqual(page.digest, wm.Page(html.replace('Footer</a>', 'Changed</a>')).digest)
 
+    def test_chulapa2_minimal_layout_uses_the_main_landmark(self):
+        html = (f'<nav><a href="https://nav.example/">Nav</a></nav>'
+                '<main class="container" id="chulapa-content" tabindex="-1">'
+                f'<section><p><a href="{TARGET}">Content</a></p></section></main>'
+                '<footer class="chulapa-footer"><a href="https://footer.example/">Footer</a></footer>')
+        page = wm.Page(html)
+        self.assertEqual(page.targets, {TARGET})
+        self.assertEqual(page.digest, wm.Page(html.replace('Footer</a>', 'Changed</a>')).digest)
+
     def test_invalid_state_and_empty_site_fail_closed(self):
         with self.assertRaises(ValueError):
             wm.process(self.posts, {'version': 9, 'posts': {}})

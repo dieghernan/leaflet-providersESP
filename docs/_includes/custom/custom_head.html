@@ -1,60 +1,42 @@
-<link rel="describedby" type="text/plain" href="{{ '/llms.txt' | relative_url }}">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
-<!-- Author identity and incoming Webmention discovery -->
-<link rel="author" href="https://dieghernan.github.io/">
-<link rel="me" href="https://github.com/dieghernan">
-<link rel="me" href="https://fosstodon.org/@dhernangomez">
-<meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
-<link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
-<link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
-
-<link rel="icon" type="image/svg+xml" href="{{ '/assets/icon/favicon.svg' | relative_url }}">
-{% unless page.layout == 'fullmap' %}
-<meta name="twitter:title" content="{{ social_title | escape_once }}">
-<meta name="twitter:image" content="{{ ogimage | escape_once }}">
-<meta name="twitter:image:alt" content="{{ page.og_image_alt | default: site.og_image_alt | escape_once }}">
-{% endunless %}
-{% if page.url == '/' %}
-{% include custom/source_code.html %}
-{% endif %}
-<!-- start custom head snippets -->
-
-<!-- insert favicons. use https://realfavicongenerator.net/ -->
-<link rel="apple-touch-icon" sizes="180x180" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-16x16.png">
-<link rel="manifest" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/site.webmanifest">
-<link rel="mask-icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/safari-pinned-tab.svg" color="#ff0000">
-<link rel="shortcut icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="leaflet-providersESP">
-<meta name="application-name" content="leaflet-providersESP">
-<meta name="msapplication-TileColor" content="#da532c">
-<meta name="msapplication-config" content="https://dieghernan.github.io/leaflet-providersESP/assets/icon/browserconfig.xml">
-<meta name="theme-color" content="#22272e">
-
-
-{% if page.layout == 'fullmap' %}
-<!-- Load Leaflet -->
-	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-	<!-- Install leaflet-providersESP -->
-	<script src="{{ '/dist/leaflet-providersESP.min.js' | relative_url }}"></script>
-
-<!-- Easy Button -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.css">
-		<script src="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.js"></script>
-
-{% endif %}
-<!-- end custom head snippets -->
-
-{% if page.map_mode %}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="{{ '/assets/css/map-app.css' | relative_url }}">
-{% endif %}
-{% if page.layout == 'preview' %}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="{{ '/assets/css/preview.css' | relative_url }}">
-{% endif %}
-{% if page.layer_reference %}
-<link rel="stylesheet" href="{{ '/assets/css/layer-reference.css' | relative_url }}">
-{% endif %}
+<link rel="describedby" type="text/plain" href="{{ '/llms.txt' | absolute_url }}">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
+    <link rel="author" href="{{ site.author.url | escape }}">
+{%- unless page.url == '/' %}
+    <link rel="me" href="https://github.com/dieghernan">
+    <link rel="me" href="https://fosstodon.org/@dhernangomez">
+{%- endunless %}
+    <meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
+    <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
+    <link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/icon/favicon.svg' | absolute_url }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/icon/apple-touch-icon.png' | absolute_url }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/icon/favicon-32x32.png' | absolute_url }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/icon/favicon-16x16.png' | absolute_url }}">
+    <link rel="manifest" href="{{ '/assets/icon/site.webmanifest' | absolute_url }}">
+    <link rel="mask-icon" href="{{ '/assets/icon/safari-pinned-tab.svg' | absolute_url }}" color="#ff0000">
+    <link rel="shortcut icon" href="{{ '/assets/icon/favicon.ico' | absolute_url }}">
+    <meta name="apple-mobile-web-app-title" content="leaflet-providersESP">
+    <meta name="application-name" content="leaflet-providersESP">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="{{ '/assets/icon/browserconfig.xml' | absolute_url }}">
+    <meta name="theme-color" content="#22272e">
+{%- if page.url == '/' %}
+    {% include custom/source_code.html %}
+{%- endif %}
+{%- if page.layout == 'fullmap' %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ '/dist/leaflet-providersESP.min.js' | absolute_url }}"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.css">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.js"></script>
+{%- elsif page.layout == 'map-app' or page.layout == 'preview' %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    {%- if page.layout == 'map-app' %}
+    <link rel="stylesheet" href="{{ '/assets/css/map-app.css' | absolute_url }}">
+    {%- else %}
+    <link rel="stylesheet" href="{{ '/assets/css/preview.css' | absolute_url }}">
+    {%- endif %}
+{%- endif %}
+{%- if page.layer_reference %}
+    <link rel="stylesheet" href="{{ '/assets/css/layer-reference.css' | absolute_url }}">
+{%- endif %}

@@ -4,6 +4,7 @@ permalink: /capas/
 title: Referencia de capas
 subtitle: Qué representa cada capa y qué debes tener en cuenta al utilizarla
 excerpt: Nombres, contenido y limitaciones de las capas de leaflet-providersESP, agrupadas por proveedor.
+description: Qué representa cada capa y qué debes tener en cuenta al utilizarla - Nombres, contenido y limitaciones de las capas de leaflet-providersESP, agrupadas por proveedor.
 layer_reference: true
 show_sidetoc: true
 show_toc: false

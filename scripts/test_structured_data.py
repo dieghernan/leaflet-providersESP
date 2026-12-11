@@ -14,6 +14,10 @@ def schemas(path):
         r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S)]
 
 
+def entities(path):
+    return [entity for block in schemas(path) for entity in block.get("@graph", [block])]
+
+
 class StructuredDataTests(unittest.TestCase):
     def test_datasets_and_access_services_are_distinct(self):
         creator_urls = {
@@ -22,11 +26,15 @@ class StructuredDataTests(unittest.TestCase):
         }
         for route in ("visor", "preview", "allproviders", "wms", "wmts"):
             with self.subTest(route=route):
-                blocks = schemas(SITE / route / "index.html")
-                app, = [item for item in blocks if item.get("@type") == "WebApplication"]
-                graph, = [item["@graph"] for item in blocks if "@graph" in item]
-                self.assertEqual(len({item["@id"] for item in graph}), len(graph))
-                datasets = {item["@id"]: item for item in graph if item["@type"] == "Dataset"}
+                nodes = entities(SITE / route / "index.html")
+                app, = [item for item in nodes if item["@type"] == "WebApplication"]
+                ids = [item["@id"] for item in nodes if "@id" in item]
+                self.assertEqual(len(set(ids)), len(ids))
+                self.assertEqual(app["inLanguage"], "es-ES")
+                self.assertEqual(
+                    app["image"], "https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg",
+                )
+                datasets = {item["@id"]: item for item in nodes if item["@type"] == "Dataset"}
                 self.assertEqual({item["@id"] for item in app["about"]}, set(datasets))
                 self.assertEqual(len(datasets), 1 if route == "wms" else 2)
                 for dataset in datasets.values():
@@ -38,7 +46,7 @@ class StructuredDataTests(unittest.TestCase):
                     self.assertEqual(dataset["publisher"]["name"], "Centro Nacional de Información Geográfica")
                     self.assertEqual(dataset["license"], "https://creativecommons.org/licenses/by/4.0/")
                     self.assertNotIn("distribution", dataset)
-                for service in (item for item in graph if item["@type"] == "Service"):
+                for service in (item for item in nodes if item["@type"] == "Service"):
                     self.assertIn(service["serviceOutput"]["@id"], datasets)
                     self.assertEqual(service["provider"]["url"], "https://www.ign.es/")
                     if route in ("wms", "wmts"):

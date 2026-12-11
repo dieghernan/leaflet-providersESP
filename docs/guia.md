@@ -4,6 +4,7 @@ permalink: /guia/
 title: Guía de uso
 subtitle: De la primera capa a un mapa con varios proveedores
 excerpt: Instalación, ejemplos y opciones de leaflet-providersESP.
+description: De la primera capa a un mapa con varios proveedores - Instalación, ejemplos y opciones de leaflet-providersESP.
 show_sidetoc: true
 show_toc: false
 ---
@@ -78,8 +79,8 @@ L.tileLayer.providerESP('IGNBase.Todo').addTo(map);
 </html>
 ```
 
-<div id="btndemo1" class="embed-responsive embed-responsive-4by3 my-2 chulapa-rounded-lg border border-primary">
-  <iframe title="Ejemplo interactivo de **Leaflet**" class="embed-responsive-item" src="{{ '/demo/minimal/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
+<div id="btndemo1" class="my-3 rounded-4 overflow-hidden border border-primary">
+  <iframe class="d-block w-100 ratio-4x3" title="Ejemplo interactivo de Leaflet" src="{{ '/demo/minimal/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
 </div>
 
 ### Varias capas
@@ -98,8 +99,8 @@ L.tileLayer.providerESP('NombresGeograficos').addTo(map2);
 </script>
 ```
 
-<div id="btndemo2" class="embed-responsive embed-responsive-4by3 my-2 chulapa-rounded-lg border border-primary">
-  <iframe title="Ejemplo interactivo de **Leaflet**" class="embed-responsive-item" src="{{ '/demo/overlays/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
+<div id="btndemo2" class="my-3 rounded-4 overflow-hidden border border-primary">
+  <iframe class="d-block w-100 ratio-4x3" title="Ejemplo interactivo de Leaflet" src="{{ '/demo/overlays/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
 </div>
 
 ### leaflet-providersESP + leaflet-providers
@@ -117,8 +118,8 @@ L.control.layers(base, over, { collapsed: true }).addTo(map3);
 </script>
 ```
 
-<div id="btndemo3" class="embed-responsive embed-responsive-4by3 my-2 chulapa-rounded-lg border border-primary">
-  <iframe title="Ejemplo interactivo de **Leaflet**" class="embed-responsive-item" src="{{ '/demo/leafletproviders/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
+<div id="btndemo3" class="my-3 rounded-4 overflow-hidden border border-primary">
+  <iframe class="d-block w-100 ratio-4x3" title="Ejemplo interactivo de Leaflet" src="{{ '/demo/leafletproviders/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
 </div>
 
 ## Elegir una capa

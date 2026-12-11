@@ -1,8 +1,8 @@
 # Project structured data
 
 This layer generates the project's SoftwareSourceCode, WebApplication, Dataset
-and Service JSON-LD. It does not replace Chulapa's markup or modify the existing
-author normalization plugin.
+and Service JSON-LD alongside the graph from chulapa2. Site-wide author and
+publisher settings live in `docs/_config.yml`.
 
 `docs/_data/structured_data.json` holds the shared creator, software metadata,
 application settings and cartographic defaults. The MIT software license and
