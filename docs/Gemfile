@@ -2,6 +2,8 @@ source 'https://rubygems.org'
 
 # Latest jekyll release
 gem 'jekyll', '~> 4.4'
+# Liquid 4 needs an explicit bigdecimal dependency with Ruby 3.4.
+gem 'bigdecimal'
 
 group :jekyll_plugins do
   gem 'jekyll-github-metadata'
