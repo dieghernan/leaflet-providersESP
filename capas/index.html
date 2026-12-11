@@ -1,1488 +1,1579 @@
 <!doctype html>
-<html lang="es-ES">
-<head>
-    <meta charset="utf-8">
-    <!-- Chulapa Jekyll Theme - v2.3.1.dev -->
+<html lang="es-ES" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
     <!-- MIT License -->
-    <!-- Docs: https://dieghernan.github.io/chulapa -->
-    <!-- Repo: https://github.com/dieghernan/chulapa -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
     <!-- Page build 2026-12-11 -->
     <!-- Jekyll Version 4.4.1 -->
-    <!-- Google structured data -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Referencia de capas | Leaflet-providersESP</title>
+    <link rel="canonical" href="https://dieghernan.github.io/leaflet-providersESP/capas/">
+    <meta property="og:url" content="https://dieghernan.github.io/leaflet-providersESP/capas/">
+    <meta name="description" content="Qué representa cada capa y qué debes tener en cuenta al utilizarla - Nombres, contenido y limitaciones de las capas de leaflet-providersESP, agrupadas por proveedor.">
+    <meta property="og:description" content="Qué representa cada capa y qué debes tener en cuenta al utilizarla - Nombres, contenido y limitaciones de las capas de leaflet-providersESP, agrupadas por proveedor.">
+    <meta property="og:title" content="Referencia de capas | Leaflet-providersESP">
+    <meta property="og:site_name" content="Leaflet-providersESP">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:image" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg">
+    <meta property="og:image:alt" content="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dhernangomez">
+    <meta name="twitter:creator" content="@dhernangomez">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/leaflet-providersESP/atom.xml" title="Feed Atom">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/leaflet-providersESP/rss.xml" title="Feed RSS">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/leaflet-providersESP/feed.json" title="Feed JSON">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": "https://dieghernan.github.io/leaflet-providersESP/capas/",
-        "isPartOf": {"@id": "https://dieghernan.github.io/leaflet-providersESP/#website"},
-        "breadcrumb": {"@id": "https://dieghernan.github.io/leaflet-providersESP/capas/#breadcrumb"},
-        "name": "Referencia de capas",
-        "description": "Qué representa cada capa y qué debes tener en cuenta al utilizarla - Nombres, contenido y limitaciones de las capas de leaflet-providersESP, agrupadas por proveedor.",
-        "inLanguage": "es-ES",
-        "headline": "Referencia de capas",
-        "image": "https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg",
-        "author": {"@id": "https://dieghernan.github.io/leaflet-providersESP/#author"},
-        "publisher": {
-          "@type": "Person",
-          "@id": "https://dieghernan.github.io/leaflet-providersESP/#publisher",
-          "name": "dieghernan",
-          "url": "https://dieghernan.github.io/",
-          "image": "https://dieghernan.github.io/assets/img/site/avatar.png"
-        }
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "@id": "https://dieghernan.github.io/leaflet-providersESP/capas/#breadcrumb",
-        "itemListElement": [{
-            "@type": "ListItem",
-            "@id": "https://dieghernan.github.io/leaflet-providersESP/capas/#breadcrumb-1",
-            "position": 1,
-            "name": "Leaflet-providersESP",
-            "item": "https://dieghernan.github.io/leaflet-providersESP/"
-          },{
-            "@type": "ListItem",
-            "@id": "https://dieghernan.github.io/leaflet-providersESP/capas/#breadcrumb-2",
-            "position": 2,
-            "item": "https://dieghernan.github.io/leaflet-providersESP/capas/",
-            "name": "Referencia de capas"
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/leaflet-providersESP/capas/",
+            "url": "https://dieghernan.github.io/leaflet-providersESP/capas/",
+            "isPartOf": { "@id": "https://dieghernan.github.io/leaflet-providersESP/#website" },
+            "inLanguage": "es-ES",
+            "name": "Referencia de capas",
+            "description": "Qué representa cada capa y qué debes tener en cuenta al utilizarla - Nombres, contenido y limitaciones de las capas de leaflet-providersESP, agrupadas por proveedor.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/leaflet-providersESP/capas/#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/leaflet-providersESP/capas/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/leaflet-providersESP/capas/#breadcrumb-1",
+                "position": 1,
+                "name": "Leaflet-providersESP",
+                "item": "https://dieghernan.github.io/leaflet-providersESP/"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/leaflet-providersESP/capas/#breadcrumb-2",
+                "position": 2,
+                "name": "Referencia de capas"
+              }
+            ]
           }
         ]
       }
     </script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://dieghernan.github.io/leaflet-providersESP/#author",
-  "name": "dieghernan",
-  "url": "https://dieghernan.github.io/",
-  "image": "https://dieghernan.github.io/assets/img/site/avatar.png",
-  "homeLocation": {
-    "@type": "Place",
-    "name": "Madrid, Spain"
-  },
-  "sameAs": [
-    "https://dieghernan.github.io/",
-    "https://github.com/dieghernan",
-    "https://orcid.org/0000-0001-8457-4658",
-    "https://fosstodon.org/@dhernangomez",
-    "https://bsky.app/profile/dieghernan.bsky.social",
-    "https://x.com/dhernangomez",
-    "https://stackoverflow.com/users/7877917/dieghernan"
-  ]
-}
-</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://dieghernan.github.io/leaflet-providersESP/#website",
-        "url": "https://dieghernan.github.io/leaflet-providersESP/",
-        "name": "Leaflet-providersESP",
-        "publisher": {"@id": "https://dieghernan.github.io/leaflet-providersESP/#publisher"}
-      }
-    </script>
-    <title>Referencia de capas | Leaflet-providersESP</title>
-    <link rel="canonical" href="https://dieghernan.github.io/leaflet-providersESP/capas/">
-    <!-- Atom feed -->
-    <link href="https://dieghernan.github.io/leaflet-providersESP/atom.xml" type="application/atom+xml" rel="alternate" title="Atom feed Leaflet-providersESP" >
-    <!-- RSS 2.0 feed -->
-    <link href="https://dieghernan.github.io/leaflet-providersESP/rss.xml" type="application/rss+xml" rel="alternate" title="RSS 2.0 feed Leaflet-providersESP" >
-    <link href="https://dieghernan.github.io/leaflet-providersESP/feed.json" type="application/feed+json" rel="alternate" title="JSON Feed Leaflet-providersESP">
-    <!-- Meta tags -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="author" content="dieghernan" >
-    <meta name="copyright" content="dieghernan" >
-    <meta name="description" content="Qué representa cada capa y qué debes tener en cuenta al utilizarla - Nombres, contenido y limitaciones de las capas de leaflet-providersESP, agrupadas por proveedor.">
-    <meta name="thumbnail" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg" >
-    <meta name="robots" content="index, follow">
-    <!-- OpenGraph -->
-    <meta property="og:title" content="Referencia de capas | Leaflet-providersESP" >
-    <meta property="og:site_name" content="Leaflet-providersESP" >
-    <meta property="og:url" content="https://dieghernan.github.io/leaflet-providersESP/capas/" >
-    <meta property="og:type" content="website" >
-    <meta property="og:description" content="Qué representa cada capa y qué debes tener en cuenta al utilizarla - Nombres, contenido y limitaciones de las capas de leaflet-providersESP, agrupadas por proveedor." >
-    <meta property="og:locale" content="es_ES">
-    <meta property="og:image" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg" >
-    <meta property="og:image:alt" content="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica." >
-    <meta property="og:image:width" content="1200" >
-    <meta property="og:image:height" content="630" >
-    <meta property="og:image:type" content="image/jpeg" >
-    <!-- Twitter/X Cards -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:description" content="Qué representa cada capa y qué debes tener en cuenta al utilizarla - Nombres, contenido y limitaciones de las capas de leaflet-providersESP, agrupadas por proveedor.">
-    <meta name="twitter:site" content="@dhernangomez" >
-    <meta name="twitter:creator" content="@dhernangomez" >
-    <!-- start custom head snippets -->
-    <!-- this script is inserted before the css stylesheet -->
-    <!-- end custom head snippets -->
-    <!-- CSS -->
-    <!-- Preconnect with Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/css/all.min.css">
-    <link rel="preload" href="/leaflet-providersESP/assets/js/chulapa_script.min.js" as="script" >
-    <link rel="preload" href="/leaflet-providersESP/assets/fonts/Chulapa/Chulapa-Bold_vmod.otf" as="font" type="font/otf" crossorigin>
-    <!-- Theme css (Bootstrap included) -->
-    <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/main.css" >
-    <!-- Highlighter -->
-    <link id="csshigh" rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/highlighter.css" >
-    <!-- Custom css -->
-    <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/custom.css" >
-    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <!-- Preload Chulapa Bold font -->
+    <link rel="preload" href="https://dieghernan.github.io/leaflet-providersESP/assets/fonts/chulapa/Chulapa-Bold.woff2" 
+          as="font" type="font/woff2" crossorigin="anonymous">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B7DT123587"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-B7DT123587');
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-B7DT123587");
     </script>
-<link rel="describedby" type="text/plain" href="/leaflet-providersESP/llms.txt">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
-<!-- Author identity and incoming Webmention discovery -->
-<link rel="author" href="https://dieghernan.github.io/">
-<link rel="me" href="https://github.com/dieghernan">
-<link rel="me" href="https://fosstodon.org/@dhernangomez">
-<meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
-<link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
-<link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
-<link rel="icon" type="image/svg+xml" href="/leaflet-providersESP/assets/icon/favicon.svg">
-<meta name="twitter:title" content="Referencia de capas | Leaflet-providersESP">
-<meta name="twitter:image" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg">
-<meta name="twitter:image:alt" content="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.">
-<!-- start custom head snippets -->
-<!-- insert favicons. use https://realfavicongenerator.net/ -->
-<link rel="apple-touch-icon" sizes="180x180" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-16x16.png">
-<link rel="manifest" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/site.webmanifest">
-<link rel="mask-icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/safari-pinned-tab.svg" color="#ff0000">
-<link rel="shortcut icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="leaflet-providersESP">
-<meta name="application-name" content="leaflet-providersESP">
-<meta name="msapplication-TileColor" content="#da532c">
-<meta name="msapplication-config" content="https://dieghernan.github.io/leaflet-providersESP/assets/icon/browserconfig.xml">
-<meta name="theme-color" content="#22272e">
-<!-- end custom head snippets -->
-<link rel="stylesheet" href="/leaflet-providersESP/assets/css/layer-reference.css">
-</head>
-<body class="d-flex flex-column" id="body">
-	<a class="sr-only sr-only-focusable chulapa-skip-link" href="#chulapa-content">Skip to content</a>
-	<nav class="navbar navbar-expand-lg sticky-top navbar-chulapa" aria-label="primary-navigation">
-	<div class="container-fluid mx-md-2">
-			<a class="navbar-brand font-weight-bold" href="https://dieghernan.github.io/leaflet-providersESP/"><i class="fas fa-home mr-1" aria-hidden="true"></i> Leaflet-providersESP</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarToggler" aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon"></span>
-			</button>
-			<div class="collapse navbar-collapse" id="navbarToggler">
-				<ul class="navbar-nav ml-auto"><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/leaflet-providersESP/guia/">Guía de uso</a>
-					</li><li class="nav-item">
-						<a class="nav-link  active font-weight-bold" href="https://dieghernan.github.io/leaflet-providersESP/capas/" aria-current="page">Capas<span class="sr-only">(current)</span></a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/leaflet-providersESP/preview/">Vista previa</a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/leaflet-providersESP/visor/">Visor</a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://github.com/dieghernan/leaflet-providersESP/blob/main/CHANGELOG.md">Cambios</a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://github.com/dieghernan/leaflet-providersESP"><i class="fab fa-github mr-1" aria-hidden="true"></i><span class="d-lg-none">GitHub</span><span class="sr-only">GitHub repo of this project</span></a>
-					</li>
-			</ul>
-			</div></div>
-</nav>
-			<div id="chulapa-content" tabindex="-1"></div><div class="h-entry d-flex flex-column flex-fill">
-    <a class="u-url d-none" href="https://dieghernan.github.io/leaflet-providersESP/capas/">Invisible link to canonical for Microformats</a>
-    <img class="u-photo u-featured d-none" src="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg" alt="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.">
-	<main class="d-flex flex-column flex-fill">
-	<header class="text-center header-chulapa"><div class="container-lg mt-2">
-       <div class="row">
-           <div class="col-lg-8 offset-lg-2">
-           <h1 class="p-name">Referencia de capas</h1><p class="lead chulapa-subtitle p-summary">Qué representa cada capa y qué debes tener en cuenta al utilizarla</p>
-           <hr class="mb-0">
-			</div>
-		</div>
-	</div>
-</header>
-	<div class="container-lg pb-3 flex-fill">
-		<div class="row pt-2">
-			<div class="col-lg-2 mt-lg-3 small"><span class="p-author h-card d-none" hidden><span class="p-name">dieghernan</span><a class="u-url" href="https://dieghernan.github.io/">dieghernan</a><img class="u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt=""></span></div>
-			<article id="maincontent" class="col-lg-8 mt-3">
-	<button type="button" class="btn btn-primary btn-sm rounded-right position-fixed chulapa-btn-sidebar bs-canvas-anim chulapa-btn-nofocus chulapa-fa-static" id='chulapa-sidetoc-toggle' onclick="openSideBar()" aria-label="Open Sidebar" aria-expanded="false" aria-controls="sideBar" hidden>
-		<i class="fa-solid fa-plus"></i><span class="sr-only">Open Sidebar</span>
-	</button>
-	<div class="bs-canvas bs-canvas-anim bs-canvas-left position-fixed navbar-chulapa h-100" id='sideBar' aria-hidden="true" inert>
-		<p class="pt-2 pb-1 px-3">
-			<button type="button" class="navbar-text close chulapa-btn-nofocus chulapa-fa-static" aria-label="Close" onclick="closeSideBar()">
-				<i class="fa-solid fa-times"></i><span class="sr-only">Close Sidebar</span>
-			</button>
-		</p>
-		<nav class="navbar-nav px-3 my-auto" aria-label="Sidebar table of contents">
-		 <p class="mb-2"><a class="nav-link font-weight-bold lead" href="#">Referencia de capas</a></p>
-			<ul class="nav flex-column" id="sidetoc"><li class="nav-item nav d-block"><a href="#cómo-leer-esta-referencia" class="nav-link">Cómo leer esta referencia</a></li><li class="nav-item nav d-block"><a href="#iderioja" class="nav-link">IDErioja</a></li><li class="nav-item nav d-block"><a href="#ignbase" class="nav-link">IGNBase</a></li><li class="nav-item nav d-block"><a href="#mdt" class="nav-link">MDT</a></li><li class="nav-item nav d-block"><a href="#pnoa" class="nav-link">PNOA</a></li><li class="nav-item nav d-block"><a href="#ocupacionsuelo" class="nav-link">OcupacionSuelo</a></li><li class="nav-item nav d-block"><a href="#lidar" class="nav-link">LiDAR</a></li><li class="nav-item nav d-block"><a href="#mtn" class="nav-link">MTN</a></li><li class="nav-item nav d-block"><a href="#geofisica" class="nav-link">Geofisica</a></li><li class="nav-item nav d-block"><a href="#vigilanciavolcanica" class="nav-link">VigilanciaVolcanica</a></li><li class="nav-item nav d-block"><a href="#caminodesantiago" class="nav-link">CaminoDeSantiago</a></li><li class="nav-item nav d-block"><a href="#catastro" class="nav-link">Catastro</a></li><li class="nav-item nav d-block"><a href="#redtransporte" class="nav-link">RedTransporte</a></li><li class="nav-item nav d-block"><a href="#cartociudad" class="nav-link">Cartociudad</a></li><li class="nav-item nav d-block"><a href="#nombresgeograficos" class="nav-link">NombresGeograficos</a></li><li class="nav-item nav d-block"><a href="#unidadesadm" class="nav-link">UnidadesAdm</a></li><li class="nav-item nav d-block"><a href="#hidrografia" class="nav-link">Hidrografia</a></li><li class="nav-item nav d-block"><a href="#militar" class="nav-link">Militar</a></li><li class="nav-item nav d-block"><a href="#adif" class="nav-link">ADIF</a></li><li class="nav-item nav d-block"><a href="#limitesmaritimos" class="nav-link">LimitesMaritimos</a></li><li class="nav-item nav d-block"><a href="#copernicus" class="nav-link">Copernicus</a></li><li class="nav-item nav d-block"><a href="#parquesnaturales" class="nav-link">ParquesNaturales</a></li><li class="nav-item nav d-block"><a href="#pnoahistorico" class="nav-link">PNOAHistorico</a></li><li class="nav-item nav d-block"><a href="#mtnhistorico" class="nav-link">MTNHistorico</a></li><li class="nav-item nav d-block"><a href="#inundaciones" class="nav-link">Inundaciones</a></li><li class="nav-item nav d-block"><a href="#rednatura" class="nav-link">RedNatura</a></li><li class="nav-item nav d-block"><a href="#espaciosprotegidos" class="nav-link">EspaciosProtegidos</a></li><li class="nav-item nav d-block"><a href="#seccionesine" class="nav-link">SeccionesINE</a></li><li class="nav-item nav d-block"><a href="#pendientes" class="nav-link">Pendientes</a></li><li class="nav-item nav d-block"><a href="#geode" class="nav-link">GEODE</a></li><li class="nav-item nav d-block"><a href="#sigpac" class="nav-link">SIGPAC</a></li><li class="nav-item nav d-block"><a href="#mapaforestal" class="nav-link">MapaForestal</a></li><li class="nav-item nav d-block"><a href="#planimetrias" class="nav-link">Planimetrias</a></li><li class="nav-item nav d-block"><a href="#caminosnaturales" class="nav-link">CaminosNaturales</a></li><li class="nav-item nav d-block"><a href="#spainbybike" class="nav-link">SpainByBike</a></li><li class="nav-item nav d-block"><a href="#viaspecuarias" class="nav-link">ViasPecuarias</a></li><li class="nav-item nav d-block"><a href="#potencialsolar" class="nav-link">PotencialSolar</a></li></ul>
-		</nav>   
-	</div>
-			<div class="e-content"><p>Consulta aquí los nombres que acepta <code class="language-plaintext highlighter-rouge">L.tileLayer.providerESP()</code>, su contenido y
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+          integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&amp;family=Inter:wght@100..900&amp;family=Inter+Tight:wght@100..900&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/main.css">
+    <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/custom.css">
+    <link rel="describedby" type="text/plain" href="https://dieghernan.github.io/leaflet-providersESP/llms.txt">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
+    <link rel="author" href="https://dieghernan.github.io/">
+    <link rel="me" href="https://github.com/dieghernan">
+    <link rel="me" href="https://fosstodon.org/@dhernangomez">
+    <meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
+    <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
+    <link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
+    <link rel="icon" type="image/svg+xml" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-16x16.png">
+    <link rel="manifest" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/site.webmanifest">
+    <link rel="mask-icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/safari-pinned-tab.svg" color="#ff0000">
+    <link rel="shortcut icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon.ico">
+    <meta name="apple-mobile-web-app-title" content="leaflet-providersESP">
+    <meta name="application-name" content="leaflet-providersESP">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="https://dieghernan.github.io/leaflet-providersESP/assets/icon/browserconfig.xml">
+    <meta name="theme-color" content="#22272e">
+    <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/layer-reference.css">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Saltar al contenido</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar lg:navbar-expand bg-1 border-bottom" aria-label="Principal">
+        <div class="container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/leaflet-providersESP/">
+            <span><i class="fas fa-home me-1" aria-hidden="true"></i> Leaflet-providersESP</span>
+          </a>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Mostrar u ocultar la navegación">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+                  data-more-label="Más">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><i class="fas fa-home me-1" aria-hidden="true"></i> Leaflet-providersESP</span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar el menú"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start lg:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/guia/"><span>Guía de uso</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active fw-bold" href="https://dieghernan.github.io/leaflet-providersESP/capas/" aria-current="page"><span>Capas</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/preview/"><span>Vista previa</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/visor/"><span>Visor</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/dieghernan/leaflet-providersESP/blob/main/CHANGELOG.md"><span>Cambios</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/dieghernan/leaflet-providersESP"><span><i class="fab fa-github me-1" aria-hidden="true"></i><span class="lg:d-none" aria-hidden="true">GitHub</span><span class="visually-hidden">GitHub</span></span></a>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+    </header>
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/leaflet-providersESP/capas/" hidden>https://dieghernan.github.io/leaflet-providersESP/capas/</a>
+      <data class="u-photo u-featured" value="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg" hidden></data>
+      <span class="p-author h-card" hidden>
+        <span class="p-name">dieghernan</span>
+        <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
+        <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
+        <span class="p-region">Madrid, Spain</span>
+      </span>
+      <header class="chulapa-header text-center">
+        <div class="container pt-7">
+          <div class="row justify-content-center">
+            <div class="col-12 lg:col-8">
+              <h1 class="p-name fs-4xl">Referencia de capas</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">Qué representa cada capa y qué debes tener en cuenta al utilizarla</p>
+              <hr class="mb-0">
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="container">
+        <div class="row justify-content-center">
+          <article class="col-12 lg:col-8 lg:offset-2 py-5">
+            <div class="e-content">
+              <p>Consulta aquí los nombres que acepta <code class="language-plaintext highlighter-rouge">L.tileLayer.providerESP()</code>, su contenido y
 sus limitaciones. Para comparar imágenes y copiar código, abre
 <a href="/leaflet-providersESP/preview/">Preview</a>. Para combinar capas, usa el
-<a href="/leaflet-providersESP/visor/">visor</a>.</p><h2 id="cómo-leer-esta-referencia">Cómo leer esta referencia<a href="#cómo-leer-esta-referencia" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Cómo leer esta referencia</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+<a href="/leaflet-providersESP/visor/">visor</a>.</p>
+
+<h2 id="cómo-leer-esta-referencia" aria-label="Cómo leer esta referencia">Cómo leer esta referencia<a href="#cómo-leer-esta-referencia" class="chulapa-heading-anchor" title="Enlace permanente a Cómo leer esta referencia"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Cómo leer esta referencia</span></a></h2>
+
 <ul>
- <li>Los nombres sin variante seleccionan una capa predeterminada. Cuando dos nombres
+  <li>Los nombres sin variante seleccionan una capa predeterminada. Cuando dos nombres
 aparecen en la misma fila, representan la misma configuración.</li>
- <li><strong>Zoom mínimo</strong> significa el mínimo configurado en el plugin. No garantiza que
+  <li><strong>Zoom mínimo</strong> significa el mínimo configurado en el plugin. No garantiza que
 haya datos visibles en todo el territorio a esa escala. Si no se indica, el
 plugin no fija un mínimo específico para esa capa.</li>
- <li><strong>Zoom nativo 20</strong> significa que el servicio WMTS proporciona teselas hasta ese
+  <li><strong>Zoom nativo 20</strong> significa que el servicio WMTS proporciona teselas hasta ese
 nivel. Al ampliar más, Leaflet reutiliza esas teselas si la aplicación lo permite.
 No obtiene más detalle. Este límite no se aplica a las variantes WMS.</li>
- <li>Los rectángulos de cobertura configurados no describen la huella real de los
+  <li>Los rectángulos de cobertura configurados no describen la huella real de los
 datos. Una imagen vacía puede indicar falta de datos en esa zona o escala.</li>
- <li>Las capas son imágenes de servicios remotos: no descargan entidades vectoriales.
+  <li>Las capas son imágenes de servicios remotos: no descargan entidades vectoriales.
 Conserva la atribución y consulta las condiciones y metadatos de cada organismo.</li>
 </ul>
+
 <p>Las observaciones de disponibilidad proceden de las comprobaciones del <strong>27 al 29
 de octubre de 2026</strong>. No son una monitorización en tiempo real. Puedes consultar
 la <a href="https://github.com/dieghernan/leaflet-providersESP/blob/main/dev/audit/capabilities-audit.md">auditoría de servicios</a>
 y las <a href="https://github.com/dieghernan/leaflet-providersESP/blob/main/dev/audit/additional-layers-audit.md">comprobaciones de capas adicionales</a>.</p>
-<div class="layer-reference"><h2 id="iderioja">IDErioja<a href="#iderioja" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to IDErioja</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Cartografía de <a href="https://www.iderioja.org/">IDErioja</a>, servida como teselas XYZ.
+
+<div class="layer-reference">
+
+  <h2 id="iderioja" aria-label="IDErioja">IDErioja<a href="#iderioja" class="chulapa-heading-anchor" title="Enlace permanente a IDErioja"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a IDErioja</span></a></h2>
+
+  <p>Cartografía de <a href="https://www.iderioja.org/">IDErioja</a>, servida como teselas XYZ.
 Las variantes se comprobaron alrededor de Logroño. No debe suponerse que ofrecen
 el mismo contenido o detalle fuera de La Rioja. No hay un documento OGC de
 capacidades para este servicio.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">IDErioja</code>, <code class="language-plaintext highlighter-rouge">IDErioja.Base</code></td>
-       <td>Mapa base de IDErioja.</td>
-       <td>Predeterminado. Detalle según la cobertura del servicio.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">IDErioja.Relieve</code></td>
-       <td>Mapa base con representación del relieve.</td>
-       <td>Fondo cartográfico. No proporciona valores de elevación consultables.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">IDErioja.Claro</code></td>
-       <td>Versión clara del mapa base.</td>
-       <td>Estilo de fondo para superponer información.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">IDErioja.Oscuro</code></td>
-       <td>Versión oscura del mapa base.</td>
-       <td>Estilo cartográfico oscuro. No cambia el tema de la aplicación.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="ignbase">IGNBase<a href="#ignbase" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to IGNBase</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Mapa base del IGN. <a href="https://www.ign.es/wmts/ign-base?service=WMTS&amp;request=GetCapabilities">Capacidades del servicio WMTS</a>.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">IDErioja</code>, <code class="language-plaintext highlighter-rouge">IDErioja.Base</code></td>
+        <td>Mapa base de IDErioja.</td>
+        <td>Predeterminado. Detalle según la cobertura del servicio.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">IDErioja.Relieve</code></td>
+        <td>Mapa base con representación del relieve.</td>
+        <td>Fondo cartográfico. No proporciona valores de elevación consultables.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">IDErioja.Claro</code></td>
+        <td>Versión clara del mapa base.</td>
+        <td>Estilo de fondo para superponer información.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">IDErioja.Oscuro</code></td>
+        <td>Versión oscura del mapa base.</td>
+        <td>Estilo cartográfico oscuro. No cambia el tema de la aplicación.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="ignbase" aria-label="IGNBase">IGNBase<a href="#ignbase" class="chulapa-heading-anchor" title="Enlace permanente a IGNBase"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a IGNBase</span></a></h2>
+
+  <p>Mapa base del IGN. <a href="https://www.ign.es/wmts/ign-base?service=WMTS&amp;request=GetCapabilities">Capacidades del servicio WMTS</a>.
 Todas las variantes tienen <strong>zoom nativo 20</strong>.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">IGNBase</code>, <code class="language-plaintext highlighter-rouge">IGNBase.Todo</code></td>
-       <td>Mapa base completo del IGN.</td>
-       <td>Fondo predeterminado.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">IGNBase.Simplificado</code></td>
-       <td>Callejero simplificado.</td>
-       <td>Reduce el contenido representado frente al mapa completo.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">IGNBase.Gris</code></td>
-       <td>Mapa base en tonos grises.</td>
-       <td>Fondo neutro para combinar con capas temáticas.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">IGNBase.TodoNoFondo</code></td>
-       <td>Contenido del mapa base sin su fondo cartográfico.</td>
-       <td>Zoom mínimo 4. Conserva la configuración de imagen de este producto.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">IGNBase.Orto</code></td>
-       <td>Cartografía del IGN preparada para acompañar ortofotografía.</td>
-       <td>Zoom mínimo 5. No sustituye a la ortofoto de PNOA.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="mdt">MDT<a href="#mdt" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to MDT</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Representaciones del terreno de IDEE/IGN. <a href="https://servicios.idee.es/wmts/mdt?service=WMTS&amp;request=GetCapabilities">WMTS</a>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">IGNBase</code>, <code class="language-plaintext highlighter-rouge">IGNBase.Todo</code></td>
+        <td>Mapa base completo del IGN.</td>
+        <td>Fondo predeterminado.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">IGNBase.Simplificado</code></td>
+        <td>Callejero simplificado.</td>
+        <td>Reduce el contenido representado frente al mapa completo.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">IGNBase.Gris</code></td>
+        <td>Mapa base en tonos grises.</td>
+        <td>Fondo neutro para combinar con capas temáticas.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">IGNBase.TodoNoFondo</code></td>
+        <td>Contenido del mapa base sin su fondo cartográfico.</td>
+        <td>Zoom mínimo 4. Conserva la configuración de imagen de este producto.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">IGNBase.Orto</code></td>
+        <td>Cartografía del IGN preparada para acompañar ortofotografía.</td>
+        <td>Zoom mínimo 5. No sustituye a la ortofoto de PNOA.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="mdt" aria-label="MDT">MDT<a href="#mdt" class="chulapa-heading-anchor" title="Enlace permanente a MDT"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a MDT</span></a></h2>
+
+  <p>Representaciones del terreno de IDEE/IGN. <a href="https://servicios.idee.es/wmts/mdt?service=WMTS&amp;request=GetCapabilities">WMTS</a>
 y <a href="https://servicios.idee.es/wms-inspire/mdt?service=WMS&amp;request=GetCapabilities">WMS</a>.
 Las imágenes de elevación y relieve no son una descarga del modelo numérico.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">MDT</code>, <code class="language-plaintext highlighter-rouge">MDT.Elevaciones</code></td>
-       <td>Representación cartográfica de elevaciones.</td>
-       <td>WMTS. Zoom nativo 20.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">MDT.Relieve</code></td>
-       <td>Representación del relieve del terreno.</td>
-       <td>WMTS. Zoom nativo 20.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">MDT.CurvasNivel</code></td>
-       <td>Curvas de nivel.</td>
-       <td>WMS. Zoom mínimo 12.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">MDT.SpotElevation</code></td>
-       <td>Puntos de cota.</td>
-       <td>WMS. Zoom mínimo 14.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="pnoa">PNOA<a href="#pnoa" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to PNOA</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Ortofotografía del Plan Nacional de Ortofotografía Aérea.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">MDT</code>, <code class="language-plaintext highlighter-rouge">MDT.Elevaciones</code></td>
+        <td>Representación cartográfica de elevaciones.</td>
+        <td>WMTS. Zoom nativo 20.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">MDT.Relieve</code></td>
+        <td>Representación del relieve del terreno.</td>
+        <td>WMTS. Zoom nativo 20.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">MDT.CurvasNivel</code></td>
+        <td>Curvas de nivel.</td>
+        <td>WMS. Zoom mínimo 12.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">MDT.SpotElevation</code></td>
+        <td>Puntos de cota.</td>
+        <td>WMS. Zoom mínimo 14.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="pnoa" aria-label="PNOA">PNOA<a href="#pnoa" class="chulapa-heading-anchor" title="Enlace permanente a PNOA"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a PNOA</span></a></h2>
+
+  <p>Ortofotografía del Plan Nacional de Ortofotografía Aérea.
 <a href="https://www.ign.es/wmts/pnoa-ma?service=WMTS&amp;request=GetCapabilities">WMTS</a>
 y <a href="https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&amp;request=GetCapabilities">WMS</a>.
 «Máxima actualidad» no implica fotografía en tiempo real ni una fecha de vuelo
 única para todas las zonas.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOA</code>, <code class="language-plaintext highlighter-rouge">PNOA.MaximaActualidad</code></td>
-       <td>Ortofoto de máxima actualidad disponible en el servicio.</td>
-       <td>WMTS. Zoom mínimo 4 y nativo 20. Fecha y resolución según la zona.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOA.Mosaico</code></td>
-       <td>Elementos del mosaico de ortofotografía.</td>
-       <td>WMS. Zoom mínimo 4. No es la misma capa que la imagen continua de máxima actualidad.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="ocupacionsuelo">OcupacionSuelo<a href="#ocupacionsuelo" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to OcupacionSuelo</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Cartografía de ocupación y uso del suelo de IDEE.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOA</code>, <code class="language-plaintext highlighter-rouge">PNOA.MaximaActualidad</code></td>
+        <td>Ortofoto de máxima actualidad disponible en el servicio.</td>
+        <td>WMTS. Zoom mínimo 4 y nativo 20. Fecha y resolución según la zona.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOA.Mosaico</code></td>
+        <td>Elementos del mosaico de ortofotografía.</td>
+        <td>WMS. Zoom mínimo 4. No es la misma capa que la imagen continua de máxima actualidad.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="ocupacionsuelo" aria-label="OcupacionSuelo">OcupacionSuelo<a href="#ocupacionsuelo" class="chulapa-heading-anchor" title="Enlace permanente a OcupacionSuelo"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a OcupacionSuelo</span></a></h2>
+
+  <p>Cartografía de ocupación y uso del suelo de IDEE.
 <a href="https://servicios.idee.es/wmts/ocupacion-suelo?service=WMTS&amp;request=GetCapabilities">Capacidades WMTS</a>.
 Zoom nativo 20. Las clases representadas dependen del producto y su fecha de referencia.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">OcupacionSuelo</code>, <code class="language-plaintext highlighter-rouge">OcupacionSuelo.Ocupacion</code></td>
-       <td>Cobertura u ocupación del suelo.</td>
-       <td>Describe la cobertura representada por el servicio, no su evolución en tiempo real.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">OcupacionSuelo.Usos</code></td>
-       <td>Usos del suelo.</td>
-       <td>El uso y la cobertura son conceptos distintos. Consulta la leyenda del producto.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="lidar">LiDAR<a href="#lidar" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to LiDAR</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://wmts-mapa-lidar.idee.es/lidar?service=WMTS&amp;request=GetCapabilities">Servicio WMTS LiDAR</a>.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">LiDAR</code></td>
-       <td>Visualización del modelo digital de superficie derivado de LiDAR.</td>
-       <td>Zoom nativo 20. Es una imagen cartográfica, no una nube de puntos ni una descarga de alturas.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="mtn">MTN<a href="#mtn" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to MTN</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://ign.es/wmts/mapa-raster?service=WMTS&amp;request=GetCapabilities">Mapa ráster del IGN</a>.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">MTN</code></td>
-       <td>Mapa Topográfico Nacional en formato ráster.</td>
-       <td>Zoom mínimo 4 y nativo 20. La escala y edición del mapa condicionan el detalle.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="geofisica">Geofisica<a href="#geofisica" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Geofisica</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://www.ign.es/wms-inspire/geofisica?service=WMS&amp;request=GetCapabilities">Servicio WMS de geofísica del IGN</a>.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">OcupacionSuelo</code>, <code class="language-plaintext highlighter-rouge">OcupacionSuelo.Ocupacion</code></td>
+        <td>Cobertura u ocupación del suelo.</td>
+        <td>Describe la cobertura representada por el servicio, no su evolución en tiempo real.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">OcupacionSuelo.Usos</code></td>
+        <td>Usos del suelo.</td>
+        <td>El uso y la cobertura son conceptos distintos. Consulta la leyenda del producto.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="lidar" aria-label="LiDAR">LiDAR<a href="#lidar" class="chulapa-heading-anchor" title="Enlace permanente a LiDAR"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a LiDAR</span></a></h2>
+
+  <p><a href="https://wmts-mapa-lidar.idee.es/lidar?service=WMTS&amp;request=GetCapabilities">Servicio WMTS LiDAR</a>.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">LiDAR</code></td>
+        <td>Visualización del modelo digital de superficie derivado de LiDAR.</td>
+        <td>Zoom nativo 20. Es una imagen cartográfica, no una nube de puntos ni una descarga de alturas.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="mtn" aria-label="MTN">MTN<a href="#mtn" class="chulapa-heading-anchor" title="Enlace permanente a MTN"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a MTN</span></a></h2>
+
+  <p><a href="https://ign.es/wmts/mapa-raster?service=WMTS&amp;request=GetCapabilities">Mapa ráster del IGN</a>.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">MTN</code></td>
+        <td>Mapa Topográfico Nacional en formato ráster.</td>
+        <td>Zoom mínimo 4 y nativo 20. La escala y edición del mapa condicionan el detalle.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="geofisica" aria-label="Geofisica">Geofisica<a href="#geofisica" class="chulapa-heading-anchor" title="Enlace permanente a Geofisica"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Geofisica</span></a></h2>
+
+  <p><a href="https://www.ign.es/wms-inspire/geofisica?service=WMS&amp;request=GetCapabilities">Servicio WMS de geofísica del IGN</a>.
 Las capas de eventos y las de peligrosidad representan conceptos diferentes.
 Las primeras cambian con los datos del servicio. Las segundas son productos de
 referencia y no una predicción de un terremoto concreto.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Geofisica</code>, <code class="language-plaintext highlighter-rouge">Geofisica.Terremotos10dias</code></td>
-       <td>Terremotos de los últimos 10 días.</td>
-       <td>Ventana temporal móvil. Puede no haber eventos en la vista.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Geofisica.Terremotos30dias</code></td>
-       <td>Terremotos de los últimos 30 días.</td>
-       <td>Ventana temporal móvil.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Geofisica.Terremotos365dias</code></td>
-       <td>Terremotos de los últimos 365 días.</td>
-       <td>Ventana temporal móvil.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Geofisica.ObservedEvents</code></td>
-       <td>Eventos observados de la capa INSPIRE del servicio.</td>
-       <td>Su alcance lo define el servicio. No equivale a una ventana de 10, 30 o 365 días.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Geofisica.EstacionesSismicas</code></td>
-       <td>Estaciones sísmicas de velocidad.</td>
-       <td>Localización de instrumentación, no terremotos.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Geofisica.HazardArea2002</code></td>
-       <td>Áreas de peligrosidad sísmica del mapa NCSE-02 de 2002.</td>
-       <td>Producto de 2002. No es el mapa de 2015.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Geofisica.HazardArea</code></td>
-       <td>Alias de <code class="language-plaintext highlighter-rouge">Geofisica.HazardArea2002</code>.</td>
-       <td>Conservado por compatibilidad. Prefiere el nombre con el año.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Geofisica.HazardArea2015PGA</code></td>
-       <td>Áreas de peligrosidad 2015, PGA-475.</td>
-       <td>Interpreta sus valores con la leyenda y documentación del producto.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Geofisica.HazardArea2015Isolineas</code></td>
-       <td>Isolíneas de peligrosidad 2015, PGA-475.</td>
-       <td>Representación por isolíneas del producto de 2015.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Geofisica.HazardArea2015Intensidad</code></td>
-       <td>Áreas de peligrosidad 2015, intensidad-475.</td>
-       <td>Representa intensidad, no aceleración PGA.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="vigilanciavolcanica">VigilanciaVolcanica<a href="#vigilanciavolcanica" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to VigilanciaVolcanica</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://wms-volcanologia.ign.es/volcanologia?service=WMS&amp;request=GetCapabilities">Servicio WMS de volcanología del IGN</a>.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">VigilanciaVolcanica</code>, <code class="language-plaintext highlighter-rouge">VigilanciaVolcanica.ErupcionesHistoricas</code></td>
-       <td>Erupciones históricas registradas en el servicio.</td>
-       <td>Cobertura localizada. Comprobada alrededor de La Palma. No es un sistema de alertas en tiempo real.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="caminodesantiago">CaminoDeSantiago<a href="#caminodesantiago" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to CaminoDeSantiago</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://www.ign.es/wms-inspire/camino-santiago?service=WMS&amp;request=GetCapabilities">Servicio WMS del Camino de Santiago</a>.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Geofisica</code>, <code class="language-plaintext highlighter-rouge">Geofisica.Terremotos10dias</code></td>
+        <td>Terremotos de los últimos 10 días.</td>
+        <td>Ventana temporal móvil. Puede no haber eventos en la vista.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Geofisica.Terremotos30dias</code></td>
+        <td>Terremotos de los últimos 30 días.</td>
+        <td>Ventana temporal móvil.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Geofisica.Terremotos365dias</code></td>
+        <td>Terremotos de los últimos 365 días.</td>
+        <td>Ventana temporal móvil.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Geofisica.ObservedEvents</code></td>
+        <td>Eventos observados de la capa INSPIRE del servicio.</td>
+        <td>Su alcance lo define el servicio. No equivale a una ventana de 10, 30 o 365 días.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Geofisica.EstacionesSismicas</code></td>
+        <td>Estaciones sísmicas de velocidad.</td>
+        <td>Localización de instrumentación, no terremotos.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Geofisica.HazardArea2002</code></td>
+        <td>Áreas de peligrosidad sísmica del mapa NCSE-02 de 2002.</td>
+        <td>Producto de 2002. No es el mapa de 2015.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Geofisica.HazardArea</code></td>
+        <td>Alias de <code class="language-plaintext highlighter-rouge">Geofisica.HazardArea2002</code>.</td>
+        <td>Conservado por compatibilidad. Prefiere el nombre con el año.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Geofisica.HazardArea2015PGA</code></td>
+        <td>Áreas de peligrosidad 2015, PGA-475.</td>
+        <td>Interpreta sus valores con la leyenda y documentación del producto.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Geofisica.HazardArea2015Isolineas</code></td>
+        <td>Isolíneas de peligrosidad 2015, PGA-475.</td>
+        <td>Representación por isolíneas del producto de 2015.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Geofisica.HazardArea2015Intensidad</code></td>
+        <td>Áreas de peligrosidad 2015, intensidad-475.</td>
+        <td>Representa intensidad, no aceleración PGA.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="vigilanciavolcanica" aria-label="VigilanciaVolcanica">VigilanciaVolcanica<a href="#vigilanciavolcanica" class="chulapa-heading-anchor" title="Enlace permanente a VigilanciaVolcanica"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a VigilanciaVolcanica</span></a></h2>
+
+  <p><a href="https://wms-volcanologia.ign.es/volcanologia?service=WMS&amp;request=GetCapabilities">Servicio WMS de volcanología del IGN</a>.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">VigilanciaVolcanica</code>, <code class="language-plaintext highlighter-rouge">VigilanciaVolcanica.ErupcionesHistoricas</code></td>
+        <td>Erupciones históricas registradas en el servicio.</td>
+        <td>Cobertura localizada. Comprobada alrededor de La Palma. No es un sistema de alertas en tiempo real.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="caminodesantiago" aria-label="CaminoDeSantiago">CaminoDeSantiago<a href="#caminodesantiago" class="chulapa-heading-anchor" title="Enlace permanente a CaminoDeSantiago"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a CaminoDeSantiago</span></a></h2>
+
+  <p><a href="https://www.ign.es/wms-inspire/camino-santiago?service=WMS&amp;request=GetCapabilities">Servicio WMS del Camino de Santiago</a>.
 Cada variante muestra la familia de itinerarios indicada. No todas tienen
 contenido en toda España. Para información práctica de una ruta, consulta a su organismo responsable.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago</code>, <code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminoFrances</code></td>
-       <td>Camino Francés.</td>
-       <td>Itinerario predeterminado.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosFrancia</code></td>
-       <td>Caminos de Francia.</td>
-       <td>Cobertura de los itinerarios recogidos en el servicio.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosGalicia</code></td>
-       <td>Caminos de Galicia.</td>
-       <td>Cobertura regional.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosDelNorte</code></td>
-       <td>Caminos del norte.</td>
-       <td>Cobertura de esa familia de itinerarios.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosAndaluces</code></td>
-       <td>Caminos andaluces.</td>
-       <td>Cobertura de esa familia de itinerarios.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosCentro</code></td>
-       <td>Caminos del centro.</td>
-       <td>Cobertura de esa familia de itinerarios.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosEste</code></td>
-       <td>Caminos del este.</td>
-       <td>Cobertura de esa familia de itinerarios.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosNordeste</code></td>
-       <td>Caminos del nordeste.</td>
-       <td>Nombre recomendado para la capa actual <code class="language-plaintext highlighter-rouge">caminos_nordeste</code>.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosCatalanes</code></td>
-       <td>Alias de <code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosNordeste</code>.</td>
-       <td>Compatibilidad: ya no solicita la antigua capa <code class="language-plaintext highlighter-rouge">caminos_catalanes</code>.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosSureste</code></td>
-       <td>Caminos del sureste.</td>
-       <td>Cobertura de esa familia de itinerarios.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosInsulares</code></td>
-       <td>Caminos insulares.</td>
-       <td>Cobertura insular según el servicio.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosPortugueses</code></td>
-       <td>Caminos portugueses.</td>
-       <td>Cobertura de esa familia de itinerarios.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="catastro">Catastro<a href="#catastro" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Catastro</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx?service=WMS&amp;request=GetCapabilities">WMS INSPIRE de Catastro</a>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago</code>, <code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminoFrances</code></td>
+        <td>Camino Francés.</td>
+        <td>Itinerario predeterminado.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosFrancia</code></td>
+        <td>Caminos de Francia.</td>
+        <td>Cobertura de los itinerarios recogidos en el servicio.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosGalicia</code></td>
+        <td>Caminos de Galicia.</td>
+        <td>Cobertura regional.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosDelNorte</code></td>
+        <td>Caminos del norte.</td>
+        <td>Cobertura de esa familia de itinerarios.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosAndaluces</code></td>
+        <td>Caminos andaluces.</td>
+        <td>Cobertura de esa familia de itinerarios.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosCentro</code></td>
+        <td>Caminos del centro.</td>
+        <td>Cobertura de esa familia de itinerarios.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosEste</code></td>
+        <td>Caminos del este.</td>
+        <td>Cobertura de esa familia de itinerarios.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosNordeste</code></td>
+        <td>Caminos del nordeste.</td>
+        <td>Nombre recomendado para la capa actual <code class="language-plaintext highlighter-rouge">caminos_nordeste</code>.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosCatalanes</code></td>
+        <td>Alias de <code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosNordeste</code>.</td>
+        <td>Compatibilidad: ya no solicita la antigua capa <code class="language-plaintext highlighter-rouge">caminos_catalanes</code>.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosSureste</code></td>
+        <td>Caminos del sureste.</td>
+        <td>Cobertura de esa familia de itinerarios.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosInsulares</code></td>
+        <td>Caminos insulares.</td>
+        <td>Cobertura insular según el servicio.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosPortugueses</code></td>
+        <td>Caminos portugueses.</td>
+        <td>Cobertura de esa familia de itinerarios.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="catastro" aria-label="Catastro">Catastro<a href="#catastro" class="chulapa-heading-anchor" title="Enlace permanente a Catastro"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Catastro</span></a></h2>
+
+  <p><a href="https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx?service=WMS&amp;request=GetCapabilities">WMS INSPIRE de Catastro</a>
 y <a href="https://ovc.catastro.meh.es/Cartografia/WMS/ServidorWMS.aspx?service=WMS&amp;request=GetCapabilities">WMS clásico</a>.
 La cobertura es la ofrecida por estos servicios. La imagen WMS no permite
 seleccionar una parcela ni obtener por sí sola su ficha catastral.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Catastro</code>, <code class="language-plaintext highlighter-rouge">Catastro.CadastralParcel</code></td>
-       <td>Parcelas catastrales INSPIRE.</td>
-       <td>Zoom mínimo 10. WMS 1.3.0.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Catastro.Catastro</code></td>
-       <td>Cartografía catastral del servicio clásico.</td>
-       <td>Zoom mínimo 1. WMS 1.1.1. El servicio decide qué detalle muestra a cada escala.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Catastro.Parcela</code></td>
-       <td>Parcelas del servicio clásico.</td>
-       <td>Zoom mínimo 15. WMS 1.1.1.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Catastro.CadastralZoning</code></td>
-       <td>Zonificación catastral INSPIRE.</td>
-       <td>Zoom mínimo 10.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Catastro.Address</code></td>
-       <td>Direcciones INSPIRE de Catastro.</td>
-       <td>Zoom mínimo 10. No es la capa de direcciones de Cartociudad.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Catastro.Building</code></td>
-       <td>Edificios INSPIRE.</td>
-       <td>Zoom mínimo 10.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Catastro.BuildingPart</code></td>
-       <td>Partes de edificios INSPIRE.</td>
-       <td>Zoom mínimo 10.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Catastro.AdministrativeBoundary</code></td>
-       <td>Límites administrativos del servicio catastral.</td>
-       <td>Zoom mínimo 10. Fuente distinta de UnidadesAdm.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Catastro.AdministrativeUnit</code></td>
-       <td>Unidades administrativas del servicio catastral.</td>
-       <td>Zoom mínimo 10.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="redtransporte">RedTransporte<a href="#redtransporte" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to RedTransporte</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://servicios.idee.es/wms-inspire/transportes?service=WMS&amp;request=GetCapabilities">Servicio WMS de transportes de IDEE</a>.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Catastro</code>, <code class="language-plaintext highlighter-rouge">Catastro.CadastralParcel</code></td>
+        <td>Parcelas catastrales INSPIRE.</td>
+        <td>Zoom mínimo 10. WMS 1.3.0.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Catastro.Catastro</code></td>
+        <td>Cartografía catastral del servicio clásico.</td>
+        <td>Zoom mínimo 1. WMS 1.1.1. El servicio decide qué detalle muestra a cada escala.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Catastro.Parcela</code></td>
+        <td>Parcelas del servicio clásico.</td>
+        <td>Zoom mínimo 15. WMS 1.1.1.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Catastro.CadastralZoning</code></td>
+        <td>Zonificación catastral INSPIRE.</td>
+        <td>Zoom mínimo 10.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Catastro.Address</code></td>
+        <td>Direcciones INSPIRE de Catastro.</td>
+        <td>Zoom mínimo 10. No es la capa de direcciones de Cartociudad.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Catastro.Building</code></td>
+        <td>Edificios INSPIRE.</td>
+        <td>Zoom mínimo 10.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Catastro.BuildingPart</code></td>
+        <td>Partes de edificios INSPIRE.</td>
+        <td>Zoom mínimo 10.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Catastro.AdministrativeBoundary</code></td>
+        <td>Límites administrativos del servicio catastral.</td>
+        <td>Zoom mínimo 10. Fuente distinta de UnidadesAdm.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Catastro.AdministrativeUnit</code></td>
+        <td>Unidades administrativas del servicio catastral.</td>
+        <td>Zoom mínimo 10.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="redtransporte" aria-label="RedTransporte">RedTransporte<a href="#redtransporte" class="chulapa-heading-anchor" title="Enlace permanente a RedTransporte"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a RedTransporte</span></a></h2>
+
+  <p><a href="https://servicios.idee.es/wms-inspire/transportes?service=WMS&amp;request=GetCapabilities">Servicio WMS de transportes de IDEE</a>.
 Las capas representan infraestructuras, no tráfico, horarios ni disponibilidad
 en tiempo real. Los elementos pequeños requieren acercarse a su ubicación.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">RedTransporte</code>, <code class="language-plaintext highlighter-rouge">RedTransporte.Carreteras</code></td>
-       <td>Tramos de la red de carreteras.</td>
-       <td>Representación de la red, no un servicio de cálculo de rutas.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">RedTransporte.Ferroviario</code></td>
-       <td>Tramos de la red ferroviaria.</td>
-       <td>No incluye información operativa en tiempo real.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">RedTransporte.Aerodromo</code></td>
-       <td>Áreas de aeródromos.</td>
-       <td>Cobertura localizada.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">RedTransporte.Pistas</code></td>
-       <td>Áreas de pistas de aeródromos.</td>
-       <td>Detalle aeroportuario. Cobertura localizada.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">RedTransporte.CallesRodaje</code></td>
-       <td>Áreas de calles de rodaje.</td>
-       <td>Detalle aeroportuario. Cobertura localizada.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">RedTransporte.Plataformas</code></td>
-       <td>Áreas de plataformas aeroportuarias.</td>
-       <td>Detalle aeroportuario. Cobertura localizada.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">RedTransporte.TransporteCable</code></td>
-       <td>Enlaces de transporte por cable.</td>
-       <td>Solo donde el servicio recoge estos elementos.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">RedTransporte.AreaServicio</code></td>
-       <td>Áreas de servicio de la red viaria.</td>
-       <td>Elementos localizados, no un inventario de servicios comerciales.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">RedTransporte.EstacionesFerroviario</code></td>
-       <td>Áreas de estaciones ferroviarias.</td>
-       <td>No muestra salidas, llegadas ni horarios.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">RedTransporte.Puertos</code></td>
-       <td>Áreas portuarias.</td>
-       <td>Cobertura localizada en puertos.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="cartociudad">Cartociudad<a href="#cartociudad" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Cartociudad</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://www.cartociudad.es/wms-inspire/direcciones-ccpp?service=WMS&amp;request=GetCapabilities">Servicio WMS de direcciones y códigos postales</a>.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">RedTransporte</code>, <code class="language-plaintext highlighter-rouge">RedTransporte.Carreteras</code></td>
+        <td>Tramos de la red de carreteras.</td>
+        <td>Representación de la red, no un servicio de cálculo de rutas.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">RedTransporte.Ferroviario</code></td>
+        <td>Tramos de la red ferroviaria.</td>
+        <td>No incluye información operativa en tiempo real.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">RedTransporte.Aerodromo</code></td>
+        <td>Áreas de aeródromos.</td>
+        <td>Cobertura localizada.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">RedTransporte.Pistas</code></td>
+        <td>Áreas de pistas de aeródromos.</td>
+        <td>Detalle aeroportuario. Cobertura localizada.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">RedTransporte.CallesRodaje</code></td>
+        <td>Áreas de calles de rodaje.</td>
+        <td>Detalle aeroportuario. Cobertura localizada.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">RedTransporte.Plataformas</code></td>
+        <td>Áreas de plataformas aeroportuarias.</td>
+        <td>Detalle aeroportuario. Cobertura localizada.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">RedTransporte.TransporteCable</code></td>
+        <td>Enlaces de transporte por cable.</td>
+        <td>Solo donde el servicio recoge estos elementos.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">RedTransporte.AreaServicio</code></td>
+        <td>Áreas de servicio de la red viaria.</td>
+        <td>Elementos localizados, no un inventario de servicios comerciales.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">RedTransporte.EstacionesFerroviario</code></td>
+        <td>Áreas de estaciones ferroviarias.</td>
+        <td>No muestra salidas, llegadas ni horarios.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">RedTransporte.Puertos</code></td>
+        <td>Áreas portuarias.</td>
+        <td>Cobertura localizada en puertos.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="cartociudad" aria-label="Cartociudad">Cartociudad<a href="#cartociudad" class="chulapa-heading-anchor" title="Enlace permanente a Cartociudad"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Cartociudad</span></a></h2>
+
+  <p><a href="https://www.cartociudad.es/wms-inspire/direcciones-ccpp?service=WMS&amp;request=GetCapabilities">Servicio WMS de direcciones y códigos postales</a>.
 Los umbrales se comprobaron en Madrid y Logroño con teselas estándar de 256 × 256
 píxeles. El renderizado depende de la escala. Parámetros o tamaños de tesela
 distintos pueden modificar lo que se ve.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Cartociudad</code>, <code class="language-plaintext highlighter-rouge">Cartociudad.CodigosPostales</code></td>
-       <td>Representación de códigos postales.</td>
-       <td>Zoom mínimo 11. Las muestras en zoom 9 y 10 eran transparentes. No es una descarga de polígonos postales.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Cartociudad.Direcciones</code></td>
-       <td>Direcciones de Cartociudad.</td>
-       <td>Zoom mínimo 17. Las muestras en zoom 15 y 16 eran transparentes. No es un geocodificador.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="nombresgeograficos">NombresGeograficos<a href="#nombresgeograficos" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to NombresGeograficos</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://www.ign.es/wms-inspire/ngbe?service=WMS&amp;request=GetCapabilities">Servicio WMS de nombres geográficos del IGN</a>.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">NombresGeograficos</code></td>
-       <td>Topónimos de la capa INSPIRE de nombres geográficos.</td>
-       <td>Zoom mínimo 6. La colocación de etiquetas depende del servicio y la escala.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="unidadesadm">UnidadesAdm<a href="#unidadesadm" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to UnidadesAdm</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://www.ign.es/wms-inspire/unidades-administrativas?service=WMS&amp;request=GetCapabilities">Servicio WMS de unidades administrativas del IGN</a>.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Cartociudad</code>, <code class="language-plaintext highlighter-rouge">Cartociudad.CodigosPostales</code></td>
+        <td>Representación de códigos postales.</td>
+        <td>Zoom mínimo 11. Las muestras en zoom 9 y 10 eran transparentes. No es una descarga de polígonos postales.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Cartociudad.Direcciones</code></td>
+        <td>Direcciones de Cartociudad.</td>
+        <td>Zoom mínimo 17. Las muestras en zoom 15 y 16 eran transparentes. No es un geocodificador.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="nombresgeograficos" aria-label="NombresGeograficos">NombresGeograficos<a href="#nombresgeograficos" class="chulapa-heading-anchor" title="Enlace permanente a NombresGeograficos"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a NombresGeograficos</span></a></h2>
+
+  <p><a href="https://www.ign.es/wms-inspire/ngbe?service=WMS&amp;request=GetCapabilities">Servicio WMS de nombres geográficos del IGN</a>.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">NombresGeograficos</code></td>
+        <td>Topónimos de la capa INSPIRE de nombres geográficos.</td>
+        <td>Zoom mínimo 6. La colocación de etiquetas depende del servicio y la escala.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="unidadesadm" aria-label="UnidadesAdm">UnidadesAdm<a href="#unidadesadm" class="chulapa-heading-anchor" title="Enlace permanente a UnidadesAdm"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a UnidadesAdm</span></a></h2>
+
+  <p><a href="https://www.ign.es/wms-inspire/unidades-administrativas?service=WMS&amp;request=GetCapabilities">Servicio WMS de unidades administrativas del IGN</a>.
 La capa histórica se sirve por separado. El plugin no añade un selector temporal.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">UnidadesAdm</code>, <code class="language-plaintext highlighter-rouge">UnidadesAdm.Limites</code></td>
-       <td>Límites administrativos.</td>
-       <td>Representa líneas de límite, no las superficies de las unidades.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">UnidadesAdm.LimitesHistoricos</code></td>
-       <td>Límites administrativos históricos.</td>
-       <td>Consulta los metadatos del servicio para interpretar su referencia temporal.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">UnidadesAdm.Unidades</code></td>
-       <td>Unidades administrativas.</td>
-       <td>Representa las unidades del servicio. No sustituye a una descarga de sus geometrías.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="hidrografia">Hidrografia<a href="#hidrografia" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Hidrografia</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://servicios.idee.es/wms-inspire/hidrografia?service=WMS&amp;request=GetCapabilities">Servicio WMS de hidrografía de IDEE</a>.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">UnidadesAdm</code>, <code class="language-plaintext highlighter-rouge">UnidadesAdm.Limites</code></td>
+        <td>Límites administrativos.</td>
+        <td>Representa líneas de límite, no las superficies de las unidades.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">UnidadesAdm.LimitesHistoricos</code></td>
+        <td>Límites administrativos históricos.</td>
+        <td>Consulta los metadatos del servicio para interpretar su referencia temporal.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">UnidadesAdm.Unidades</code></td>
+        <td>Unidades administrativas.</td>
+        <td>Representa las unidades del servicio. No sustituye a una descarga de sus geometrías.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="hidrografia" aria-label="Hidrografia">Hidrografia<a href="#hidrografia" class="chulapa-heading-anchor" title="Enlace permanente a Hidrografia"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Hidrografia</span></a></h2>
+
+  <p><a href="https://servicios.idee.es/wms-inspire/hidrografia?service=WMS&amp;request=GetCapabilities">Servicio WMS de hidrografía de IDEE</a>.
 Subcuencas usa un <a href="https://gis.miteco.gob.es/geoserver/agua/subcuencas/wms?service=WMS&amp;request=GetCapabilities">servicio específico de MITECO</a>.
 Son capas de referencia hidrográfica, no mediciones de caudal o estado del agua
 en tiempo real. La presencia de elementos y su detalle varían con la zona y escala.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Hidrografia</code>, <code class="language-plaintext highlighter-rouge">Hidrografia.MasaAgua</code></td>
-       <td>Masas de agua.</td>
-       <td>Representación de elementos hidrográficos.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Hidrografia.Cuencas</code></td>
-       <td>Cuencas hidrográficas.</td>
-       <td>Delimitaciones de cuencas del servicio IDEE.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Hidrografia.Subcuencas</code></td>
-       <td>Subcuencas de los cauces de la red hidrográfica básica.</td>
-       <td>Servicio MITECO distinto del resto de variantes.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Hidrografia.POI</code></td>
-       <td>Puntos de interés hidrográfico.</td>
-       <td>Solo donde existen elementos en el servicio.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Hidrografia.ManMade</code></td>
-       <td>Objetos artificiales de la hidrografía.</td>
-       <td>Zoom mínimo 10.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Hidrografia.LineaCosta</code></td>
-       <td>Límite entre tierra y agua.</td>
-       <td>No equivale a los límites marítimos de la capa LimitesMaritimos.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Hidrografia.Rios</code></td>
-       <td>Red hidrográfica.</td>
-       <td>Zoom mínimo 6.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Hidrografia.Humedales</code></td>
-       <td>Humedales.</td>
-       <td>Cobertura localizada según el inventario del servicio.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="militar">Militar<a href="#militar" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Militar</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://wms-defensa.idee.es/mapas?service=WMS&amp;request=GetCapabilities">Servicio WMS de cartografía militar</a>.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Hidrografia</code>, <code class="language-plaintext highlighter-rouge">Hidrografia.MasaAgua</code></td>
+        <td>Masas de agua.</td>
+        <td>Representación de elementos hidrográficos.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Hidrografia.Cuencas</code></td>
+        <td>Cuencas hidrográficas.</td>
+        <td>Delimitaciones de cuencas del servicio IDEE.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Hidrografia.Subcuencas</code></td>
+        <td>Subcuencas de los cauces de la red hidrográfica básica.</td>
+        <td>Servicio MITECO distinto del resto de variantes.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Hidrografia.POI</code></td>
+        <td>Puntos de interés hidrográfico.</td>
+        <td>Solo donde existen elementos en el servicio.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Hidrografia.ManMade</code></td>
+        <td>Objetos artificiales de la hidrografía.</td>
+        <td>Zoom mínimo 10.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Hidrografia.LineaCosta</code></td>
+        <td>Límite entre tierra y agua.</td>
+        <td>No equivale a los límites marítimos de la capa LimitesMaritimos.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Hidrografia.Rios</code></td>
+        <td>Red hidrográfica.</td>
+        <td>Zoom mínimo 6.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Hidrografia.Humedales</code></td>
+        <td>Humedales.</td>
+        <td>Cobertura localizada según el inventario del servicio.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="militar" aria-label="Militar">Militar<a href="#militar" class="chulapa-heading-anchor" title="Enlace permanente a Militar"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Militar</span></a></h2>
+
+  <p><a href="https://wms-defensa.idee.es/mapas?service=WMS&amp;request=GetCapabilities">Servicio WMS de cartografía militar</a>.
 Cada variante representa una serie cartográfica. Su cobertura, edición y detalle
 dependen de esa serie. Ampliar la imagen no aumenta el detalle de origen.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Militar</code>, <code class="language-plaintext highlighter-rouge">Militar.CEGET1M</code></td>
-       <td>Cartografía de la serie CEGET 1M.</td>
-       <td>Consulta la cobertura y edición de la serie.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Militar.CEGETM7814</code></td>
-       <td>Cartografía de la serie CEGET M7814.</td>
-       <td>Cobertura y detalle propios de esa serie.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Militar.CEGETM7815</code></td>
-       <td>Cartografía de la serie CEGET M7815.</td>
-       <td>Cobertura y detalle propios de esa serie.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Militar.CEGETM682</code></td>
-       <td>Cartografía de la serie CEGET M682.</td>
-       <td>Cobertura y detalle propios de esa serie.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Militar.CECAF1M</code></td>
-       <td>Cartografía de la serie CECAF CNV 1M.</td>
-       <td>Producto distinto de las series CEGET.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="adif">ADIF<a href="#adif" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to ADIF</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>El servicio configurado es <code class="language-plaintext highlighter-rouge">http://ideadif.adif.es/services/wms</code>.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Militar</code>, <code class="language-plaintext highlighter-rouge">Militar.CEGET1M</code></td>
+        <td>Cartografía de la serie CEGET 1M.</td>
+        <td>Consulta la cobertura y edición de la serie.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Militar.CEGETM7814</code></td>
+        <td>Cartografía de la serie CEGET M7814.</td>
+        <td>Cobertura y detalle propios de esa serie.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Militar.CEGETM7815</code></td>
+        <td>Cartografía de la serie CEGET M7815.</td>
+        <td>Cobertura y detalle propios de esa serie.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Militar.CEGETM682</code></td>
+        <td>Cartografía de la serie CEGET M682.</td>
+        <td>Cobertura y detalle propios de esa serie.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Militar.CECAF1M</code></td>
+        <td>Cartografía de la serie CECAF CNV 1M.</td>
+        <td>Producto distinto de las series CEGET.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="adif" aria-label="ADIF">ADIF<a href="#adif" class="chulapa-heading-anchor" title="Enlace permanente a ADIF"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a ADIF</span></a></h2>
+
+  <p>El servicio configurado es <code class="language-plaintext highlighter-rouge">http://ideadif.adif.es/services/wms</code>.
 Las peticiones HTTP y HTTPS devolvieron <strong>403</strong> en la auditoría del 27 de octubre
 de 2026. No se pudo verificar su contenido. Eso no demuestra que se haya retirado.
 Además, la URL HTTP configurada puede quedar bloqueada como contenido mixto en
 una página HTTPS. Las configuraciones se conservan, pero no se garantiza su uso.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa según la configuración</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">ADIF</code>, <code class="language-plaintext highlighter-rouge">ADIF.Vias</code></td>
-       <td>Tramos de la red ferroviaria de ADIF.</td>
-       <td>Servicio no verificado. Respuesta 403 en la auditoría.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">ADIF.Nodos</code></td>
-       <td>Nodos de la red ferroviaria.</td>
-       <td>Servicio no verificado. Respuesta 403 en la auditoría.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">ADIF.Estaciones</code></td>
-       <td>Nodos de estaciones ferroviarias.</td>
-       <td>Servicio no verificado. Respuesta 403 en la auditoría.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="limitesmaritimos">LimitesMaritimos<a href="#limitesmaritimos" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to LimitesMaritimos</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p><a href="https://ideihm.covam.es/ihm-inspire/wms-unidadesmaritimas?service=WMS&amp;request=GetCapabilities">Servicio WMS del Instituto Hidrográfico de la Marina</a>.
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa según la configuración</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">ADIF</code>, <code class="language-plaintext highlighter-rouge">ADIF.Vias</code></td>
+        <td>Tramos de la red ferroviaria de ADIF.</td>
+        <td>Servicio no verificado. Respuesta 403 en la auditoría.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">ADIF.Nodos</code></td>
+        <td>Nodos de la red ferroviaria.</td>
+        <td>Servicio no verificado. Respuesta 403 en la auditoría.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">ADIF.Estaciones</code></td>
+        <td>Nodos de estaciones ferroviarias.</td>
+        <td>Servicio no verificado. Respuesta 403 en la auditoría.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="limitesmaritimos" aria-label="LimitesMaritimos">LimitesMaritimos<a href="#limitesmaritimos" class="chulapa-heading-anchor" title="Enlace permanente a LimitesMaritimos"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a LimitesMaritimos</span></a></h2>
+
+  <p><a href="https://ideihm.covam.es/ihm-inspire/wms-unidadesmaritimas?service=WMS&amp;request=GetCapabilities">Servicio WMS del Instituto Hidrográfico de la Marina</a>.
 Son capas de referencia de unidades marítimas, no cartas para navegación.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">LimitesMaritimos</code>, <code class="language-plaintext highlighter-rouge">LimitesMaritimos.LimitesMaritimos</code></td>
-       <td>Límites de unidades marítimas.</td>
-       <td>Cobertura marítima. Puede no haber contenido sobre tierra.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">LimitesMaritimos.LineasBase</code></td>
-       <td>Líneas de base.</td>
-       <td>Elementos distintos de los límites de unidades marítimas.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="copernicus">Copernicus<a href="#copernicus" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Copernicus</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Productos de <a href="https://land.copernicus.eu/">Copernicus Land Monitoring Service</a>,
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">LimitesMaritimos</code>, <code class="language-plaintext highlighter-rouge">LimitesMaritimos.LimitesMaritimos</code></td>
+        <td>Límites de unidades marítimas.</td>
+        <td>Cobertura marítima. Puede no haber contenido sobre tierra.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">LimitesMaritimos.LineasBase</code></td>
+        <td>Líneas de base.</td>
+        <td>Elementos distintos de los límites de unidades marítimas.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="copernicus" aria-label="Copernicus">Copernicus<a href="#copernicus" class="chulapa-heading-anchor" title="Enlace permanente a Copernicus"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Copernicus</span></a></h2>
+
+  <p>Productos de <a href="https://land.copernicus.eu/">Copernicus Land Monitoring Service</a>,
 servidos por EEA. Las ocho variantes soportadas se migraron y comprobaron el
 28 de octubre de 2026. Su cobertura es europea, con zonas sin datos según el
 producto. Conservan los años de referencia 2012 y 2015, no la actualidad.
 Consulta la <a href="https://land.copernicus.eu/en/data-policy">política de datos</a>.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Copernicus</code>, <code class="language-plaintext highlighter-rouge">Copernicus.Forest</code></td>
-       <td>Densidad de cobertura arbórea de 2015.</td>
-       <td>Combina las capas WMS de 20 m y 100 m según escala. No es un inventario forestal actual.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Copernicus.ForestLeaf</code></td>
-       <td>Tipo de hoja dominante de 2015.</td>
-       <td>WMS en EPSG:4326. El plugin configura ese CRS automáticamente.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Copernicus.WaterWet</code></td>
-       <td>Agua y humedad de 2015.</td>
-       <td>Producto temático de referencia. No muestra inundaciones actuales.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Copernicus.SoilSeal</code></td>
-       <td>Densidad de impermeabilización del suelo de 2015.</td>
-       <td>No representa cambios posteriores a ese producto.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Copernicus.GrassLand</code></td>
-       <td>Pastizales de 2015.</td>
-       <td>Cobertura y clasificación propias del producto.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Copernicus.RiparianLandCover</code></td>
-       <td>Cobertura del suelo de zonas ribereñas de 2012.</td>
-       <td>Cobertura localizada. Combina capas ráster y vectoriales del WMS según escala.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Copernicus.Natura2k</code></td>
-       <td>Producto Natura 2000 de 2012.</td>
-       <td>Limitado a la cobertura del producto. No es el inventario vigente de espacios protegidos.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Copernicus.UrbanAtlas</code></td>
-       <td>Usos del suelo de Urban Atlas 2012.</td>
-       <td>Zoom mínimo 8. Cobertura de las zonas urbanas incluidas en el producto.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Copernicus.RiparianGreen</code></td>
-       <td>Antigua capa de elementos lineales verdes de zonas ribereñas.</td>
-       <td>Deprecada: endpoint IGN no disponible, sin sustituto equivalente confirmado. No aparece en Preview ni en el visor.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="parquesnaturales">ParquesNaturales<a href="#parquesnaturales" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to ParquesNaturales</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Aunque el proveedor se llama <code class="language-plaintext highlighter-rouge">ParquesNaturales</code>, sus capas corresponden a
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Copernicus</code>, <code class="language-plaintext highlighter-rouge">Copernicus.Forest</code></td>
+        <td>Densidad de cobertura arbórea de 2015.</td>
+        <td>Combina las capas WMS de 20 m y 100 m según escala. No es un inventario forestal actual.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Copernicus.ForestLeaf</code></td>
+        <td>Tipo de hoja dominante de 2015.</td>
+        <td>WMS en EPSG:4326. El plugin configura ese CRS automáticamente.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Copernicus.WaterWet</code></td>
+        <td>Agua y humedad de 2015.</td>
+        <td>Producto temático de referencia. No muestra inundaciones actuales.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Copernicus.SoilSeal</code></td>
+        <td>Densidad de impermeabilización del suelo de 2015.</td>
+        <td>No representa cambios posteriores a ese producto.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Copernicus.GrassLand</code></td>
+        <td>Pastizales de 2015.</td>
+        <td>Cobertura y clasificación propias del producto.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Copernicus.RiparianLandCover</code></td>
+        <td>Cobertura del suelo de zonas ribereñas de 2012.</td>
+        <td>Cobertura localizada. Combina capas ráster y vectoriales del WMS según escala.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Copernicus.Natura2k</code></td>
+        <td>Producto Natura 2000 de 2012.</td>
+        <td>Limitado a la cobertura del producto. No es el inventario vigente de espacios protegidos.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Copernicus.UrbanAtlas</code></td>
+        <td>Usos del suelo de Urban Atlas 2012.</td>
+        <td>Zoom mínimo 8. Cobertura de las zonas urbanas incluidas en el producto.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Copernicus.RiparianGreen</code></td>
+        <td>Antigua capa de elementos lineales verdes de zonas ribereñas.</td>
+        <td>Deprecada: endpoint IGN no disponible, sin sustituto equivalente confirmado. No aparece en Preview ni en el visor.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="parquesnaturales" aria-label="ParquesNaturales">ParquesNaturales<a href="#parquesnaturales" class="chulapa-heading-anchor" title="Enlace permanente a ParquesNaturales"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a ParquesNaturales</span></a></h2>
+
+  <p>Aunque el proveedor se llama <code class="language-plaintext highlighter-rouge">ParquesNaturales</code>, sus capas corresponden a
 <strong>parques nacionales</strong> y sus zonas periféricas de protección del OAPN.
 <a href="https://sigred.oapn.es/geoserverOAPN/LimitesParquesNacionalesZPP/ows?service=WMS&amp;request=GetCapabilities">Capacidades del servicio WMS</a>.
 No es un inventario de todos los espacios naturales protegidos. En la auditoría,
 algunos clientes tuvieron problemas con la cadena de certificados del servidor.
 La comprobación con el almacén TLS de Windows sí obtuvo imágenes.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Qué representa</th>
-       <th>Limitaciones o notas</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">ParquesNaturales</code>, <code class="language-plaintext highlighter-rouge">ParquesNaturales.Limites</code></td>
-       <td>Límites de parques nacionales.</td>
-       <td>Cobertura localizada en los parques recogidos por OAPN.</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">ParquesNaturales.ZonasPerifericas</code></td>
-       <td>Zonas periféricas de protección de parques nacionales.</td>
-       <td>No todos los parques tienen necesariamente una zona representada.</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="pnoahistorico">PNOAHistorico<a href="#pnoahistorico" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to PNOAHistorico</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Vuelos históricos y selección quinquenal del PNOA. La cobertura varía por vuelo
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Qué representa</th>
+        <th>Limitaciones o notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">ParquesNaturales</code>, <code class="language-plaintext highlighter-rouge">ParquesNaturales.Limites</code></td>
+        <td>Límites de parques nacionales.</td>
+        <td>Cobertura localizada en los parques recogidos por OAPN.</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">ParquesNaturales.ZonasPerifericas</code></td>
+        <td>Zonas periféricas de protección de parques nacionales.</td>
+        <td>No todos los parques tienen necesariamente una zona representada.</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="pnoahistorico" aria-label="PNOAHistorico">PNOAHistorico<a href="#pnoahistorico" class="chulapa-heading-anchor" title="Enlace permanente a PNOAHistorico"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a PNOAHistorico</span></a></h2>
+
+  <p>Vuelos históricos y selección quinquenal del PNOA. La cobertura varía por vuelo
 y año. Las zonas sin ortofoto pueden devolver imágenes vacías.</p>
- <p><a href="https://www.ign.es/wms/pnoa-historico?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.Americano</code>, <code class="language-plaintext highlighter-rouge">PNOAHistorico</code></td>
-       <td>Americano (Serie B, 1956-1957)</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.Interministerial</code></td>
-       <td>Interministerial (1973-1986)</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.Nacional</code></td>
-       <td>Nacional (1981-1986)</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.OLISTAT</code></td>
-       <td>OLISTAT (1997-1998)</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.SIGPAC</code></td>
-       <td>SIGPAC (1997-2003)</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.PNOA2004</code></td>
-       <td>PNOA 2004</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.PNOA2009</code></td>
-       <td>PNOA 2009</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.PNOA2014</code></td>
-       <td>PNOA 2014</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.PNOA2019</code></td>
-       <td>PNOA 2019</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.PNOA2024</code></td>
-       <td>PNOA 2024</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="mtnhistorico">MTNHistorico<a href="#mtnhistorico" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to MTNHistorico</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Primeras ediciones de MTN50 y MTN25 y minutas de MTN50. Documentos históricos de
+
+  <p><a href="https://www.ign.es/wms/pnoa-historico?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.Americano</code>, <code class="language-plaintext highlighter-rouge">PNOAHistorico</code></td>
+        <td>Americano (Serie B, 1956-1957)</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.Interministerial</code></td>
+        <td>Interministerial (1973-1986)</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.Nacional</code></td>
+        <td>Nacional (1981-1986)</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.OLISTAT</code></td>
+        <td>OLISTAT (1997-1998)</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.SIGPAC</code></td>
+        <td>SIGPAC (1997-2003)</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.PNOA2004</code></td>
+        <td>PNOA 2004</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.PNOA2009</code></td>
+        <td>PNOA 2009</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.PNOA2014</code></td>
+        <td>PNOA 2014</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.PNOA2019</code></td>
+        <td>PNOA 2019</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PNOAHistorico.PNOA2024</code></td>
+        <td>PNOA 2024</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="mtnhistorico" aria-label="MTNHistorico">MTNHistorico<a href="#mtnhistorico" class="chulapa-heading-anchor" title="Enlace permanente a MTNHistorico"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a MTNHistorico</span></a></h2>
+
+  <p>Primeras ediciones de MTN50 y MTN25 y minutas de MTN50. Documentos históricos de
 fechas variables según la hoja. Zoom nativo 19.</p>
- <p><a href="https://www.ign.es/wmts/primera-edicion-mtn?service=WMTS&amp;request=GetCapabilities&amp;version=1.0.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">MTNHistorico.MTN50</code>, <code class="language-plaintext highlighter-rouge">MTNHistorico</code></td>
-       <td>Primera edición MTN50</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">MTNHistorico.MTN25</code></td>
-       <td>Primera edición MTN25</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">MTNHistorico.Minutas</code></td>
-       <td>Minutas MTN50 (catastrones)</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="inundaciones">Inundaciones<a href="#inundaciones" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Inundaciones</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Peligrosidad por inundación fluvial y marina. El periodo de retorno no es una
+
+  <p><a href="https://www.ign.es/wmts/primera-edicion-mtn?service=WMTS&amp;request=GetCapabilities&amp;version=1.0.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">MTNHistorico.MTN50</code>, <code class="language-plaintext highlighter-rouge">MTNHistorico</code></td>
+        <td>Primera edición MTN50</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">MTNHistorico.MTN25</code></td>
+        <td>Primera edición MTN25</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">MTNHistorico.Minutas</code></td>
+        <td>Minutas MTN50 (catastrones)</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="inundaciones" aria-label="Inundaciones">Inundaciones<a href="#inundaciones" class="chulapa-heading-anchor" title="Enlace permanente a Inundaciones"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Inundaciones</span></a></h2>
+
+  <p>Peligrosidad por inundación fluvial y marina. El periodo de retorno no es una
 predicción de fecha. Cobertura limitada a las zonas estudiadas.</p>
- <p><a href="https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MITECO.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Inundaciones.FluvialT10</code>, <code class="language-plaintext highlighter-rouge">Inundaciones</code></td>
-       <td>Fluvial T = 10 años</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Inundaciones.FluvialT100</code></td>
-       <td>Fluvial T = 100 años</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Inundaciones.FluvialT500</code></td>
-       <td>Fluvial T = 500 años</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Inundaciones.MarinaT100</code></td>
-       <td>Marina T = 100 años</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Inundaciones.MarinaT500</code></td>
-       <td>Marina T = 500 años</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="rednatura">RedNatura<a href="#rednatura" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to RedNatura</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Red Natura 2000. Incluye espacios de la red europea. No equivale al conjunto de
+
+  <p><a href="https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MITECO.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Inundaciones.FluvialT10</code>, <code class="language-plaintext highlighter-rouge">Inundaciones</code></td>
+        <td>Fluvial T = 10 años</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Inundaciones.FluvialT100</code></td>
+        <td>Fluvial T = 100 años</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Inundaciones.FluvialT500</code></td>
+        <td>Fluvial T = 500 años</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Inundaciones.MarinaT100</code></td>
+        <td>Marina T = 100 años</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Inundaciones.MarinaT500</code></td>
+        <td>Marina T = 500 años</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="rednatura" aria-label="RedNatura">RedNatura<a href="#rednatura" class="chulapa-heading-anchor" title="Enlace permanente a RedNatura"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a RedNatura</span></a></h2>
+
+  <p>Red Natura 2000. Incluye espacios de la red europea. No equivale al conjunto de
 espacios naturales protegidos.</p>
- <p><a href="https://iepnb.gob.es/geoserver/RN2000/rn2000/wms?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MITECO.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">RedNatura.General</code>, <code class="language-plaintext highlighter-rouge">RedNatura</code></td>
-       <td>Red Natura 2000</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="espaciosprotegidos">EspaciosProtegidos<a href="#espaciosprotegidos" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to EspaciosProtegidos</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Espacios naturales protegidos recopilados por MITECO. Las figuras y coberturas
+
+  <p><a href="https://iepnb.gob.es/geoserver/RN2000/rn2000/wms?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MITECO.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">RedNatura.General</code>, <code class="language-plaintext highlighter-rouge">RedNatura</code></td>
+        <td>Red Natura 2000</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="espaciosprotegidos" aria-label="EspaciosProtegidos">EspaciosProtegidos<a href="#espaciosprotegidos" class="chulapa-heading-anchor" title="Enlace permanente a EspaciosProtegidos"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a EspaciosProtegidos</span></a></h2>
+
+  <p>Espacios naturales protegidos recopilados por MITECO. Las figuras y coberturas
 dependen de la información comunicada por las administraciones.</p>
- <p><a href="https://iepnb.gob.es/geoserver/ENP/enp/wms?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MITECO.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">EspaciosProtegidos.General</code>, <code class="language-plaintext highlighter-rouge">EspaciosProtegidos</code></td>
-       <td>Espacios naturales protegidos</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="seccionesine">SeccionesINE<a href="#seccionesine" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to SeccionesINE</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Secciones y distritos estadísticos de 2026 y 2021. Son límites territoriales,
+
+  <p><a href="https://iepnb.gob.es/geoserver/ENP/enp/wms?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MITECO.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">EspaciosProtegidos.General</code>, <code class="language-plaintext highlighter-rouge">EspaciosProtegidos</code></td>
+        <td>Espacios naturales protegidos</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="seccionesine" aria-label="SeccionesINE">SeccionesINE<a href="#seccionesine" class="chulapa-heading-anchor" title="Enlace permanente a SeccionesINE"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a SeccionesINE</span></a></h2>
+
+  <p>Secciones y distritos estadísticos de 2026 y 2021. Son límites territoriales,
 sin indicadores de población. No deben mezclarse años al unir datos.</p>
- <p><a href="https://servicios.ine.es/arcgis/services/WMS_INE_SECCIONES_G01/MapServer/WMSServer?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: Instituto Nacional de Estadística (INE).</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SeccionesINE.Secciones2026</code>, <code class="language-plaintext highlighter-rouge">SeccionesINE</code></td>
-       <td>Secciones2026</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SeccionesINE.Distritos2026</code></td>
-       <td>Distritos2026</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SeccionesINE.Secciones2021</code></td>
-       <td>Secciones2021</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SeccionesINE.Distritos2021</code></td>
-       <td>Distritos2021</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="pendientes">Pendientes<a href="#pendientes" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Pendientes</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Modelo Digital de Pendientes MDP05. Imagen temática de pendientes. No descarga
+
+  <p><a href="https://servicios.ine.es/arcgis/services/WMS_INE_SECCIONES_G01/MapServer/WMSServer?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: Instituto Nacional de Estadística (INE).</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SeccionesINE.Secciones2026</code>, <code class="language-plaintext highlighter-rouge">SeccionesINE</code></td>
+        <td>Secciones2026</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SeccionesINE.Distritos2026</code></td>
+        <td>Distritos2026</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SeccionesINE.Secciones2021</code></td>
+        <td>Secciones2021</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SeccionesINE.Distritos2021</code></td>
+        <td>Distritos2021</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="pendientes" aria-label="Pendientes">Pendientes<a href="#pendientes" class="chulapa-heading-anchor" title="Enlace permanente a Pendientes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Pendientes</span></a></h2>
+
+  <p>Modelo Digital de Pendientes MDP05. Imagen temática de pendientes. No descarga
 un modelo de elevaciones.</p>
- <p><a href="https://wms-pendientes.idee.es/pendientes?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Pendientes.MDP05</code>, <code class="language-plaintext highlighter-rouge">Pendientes</code></td>
-       <td>Modelo Digital de Pendientes</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="geode">GEODE<a href="#geode" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to GEODE</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Cartografía geológica continua del IGME-CSIC. La composición predeterminada
+
+  <p><a href="https://wms-pendientes.idee.es/pendientes?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Pendientes.MDP05</code>, <code class="language-plaintext highlighter-rouge">Pendientes</code></td>
+        <td>Modelo Digital de Pendientes</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="geode" aria-label="GEODE">GEODE<a href="#geode" class="chulapa-heading-anchor" title="Enlace permanente a GEODE"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a GEODE</span></a></h2>
+
+  <p>Cartografía geológica continua del IGME-CSIC. La composición predeterminada
 reúne unidades, contactos, Cuaternario, ejes, buzamientos y rótulos. Detalle y
 cobertura según la cartografía de origen. La variante Cuaternario estaba
 anunciada en capacidades, pero no mostró elementos en las muestras consultadas.</p>
- <p><a href="https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geode_50/MapServer/WMSServer?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: IGME-CSIC.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">GEODE.Geologia</code>, <code class="language-plaintext highlighter-rouge">GEODE</code></td>
-       <td>Recintos geología + Contactos + Cuaternario - Recintos  + Cuaternario - Lineas auxiliares + Ejes + Buzamientos + Rótulos unidades</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">GEODE.Unidades</code></td>
-       <td>Recintos geología</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">GEODE.Contactos</code></td>
-       <td>Contactos</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">GEODE.Cuaternario</code></td>
-       <td>Cuaternario - Recintos</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="sigpac">SIGPAC<a href="#sigpac" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to SIGPAC</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Recintos y elementos del paisaje agrario. El servicio actual no publica una capa
+
+  <p><a href="https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geode_50/MapServer/WMSServer?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: IGME-CSIC.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">GEODE.Geologia</code>, <code class="language-plaintext highlighter-rouge">GEODE</code></td>
+        <td>Recintos geología + Contactos + Cuaternario - Recintos  + Cuaternario - Lineas auxiliares + Ejes + Buzamientos + Rótulos unidades</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">GEODE.Unidades</code></td>
+        <td>Recintos geología</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">GEODE.Contactos</code></td>
+        <td>Contactos</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">GEODE.Cuaternario</code></td>
+        <td>Cuaternario - Recintos</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="sigpac" aria-label="SIGPAC">SIGPAC<a href="#sigpac" class="chulapa-heading-anchor" title="Enlace permanente a SIGPAC"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a SIGPAC</span></a></h2>
+
+  <p>Recintos y elementos del paisaje agrario. El servicio actual no publica una capa
 independiente de parcelas. El cultivo declarado corresponde a 2025. El contenido
 de recintos puede actualizarse. Las capas de elementos del paisaje estaban
 anunciadas en capacidades, pero las muestras consultadas no contenían elementos
 visibles.</p>
- <p><a href="https://sigpac-hubcloud.es/wms?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: FEGA / MAPA.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SIGPAC.Recintos</code>, <code class="language-plaintext highlighter-rouge">SIGPAC</code></td>
-       <td>Recinto</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SIGPAC.CultivoDeclarado2025</code></td>
-       <td>Cultivo Declarado 2025</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SIGPAC.PaisajeAreas</code></td>
-       <td>E. Paisaje - Área</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SIGPAC.PaisajeLineas</code></td>
-       <td>E. Paisaje - Línea</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SIGPAC.PaisajePuntos</code></td>
-       <td>E. Paisaje - Punto</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="mapaforestal">MapaForestal<a href="#mapaforestal" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to MapaForestal</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Usos del Mapa Forestal de España, foto fija. Mapa general. No incluye una
+
+  <p><a href="https://sigpac-hubcloud.es/wms?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: FEGA / MAPA.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SIGPAC.Recintos</code>, <code class="language-plaintext highlighter-rouge">SIGPAC</code></td>
+        <td>Recinto</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SIGPAC.CultivoDeclarado2025</code></td>
+        <td>Cultivo Declarado 2025</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SIGPAC.PaisajeAreas</code></td>
+        <td>E. Paisaje - Área</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SIGPAC.PaisajeLineas</code></td>
+        <td>E. Paisaje - Línea</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SIGPAC.PaisajePuntos</code></td>
+        <td>E. Paisaje - Punto</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="mapaforestal" aria-label="MapaForestal">MapaForestal<a href="#mapaforestal" class="chulapa-heading-anchor" title="Enlace permanente a MapaForestal"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a MapaForestal</span></a></h2>
+
+  <p>Usos del Mapa Forestal de España, foto fija. Mapa general. No incluye una
 variante por especie.</p>
- <p><a href="https://iepnb.gob.es/geoserver/foto_fija_mfe/ff_uso/wms?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MITECO.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">MapaForestal.Usos</code>, <code class="language-plaintext highlighter-rouge">MapaForestal</code></td>
-       <td>Usos del Mapa Forestal de España</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="planimetrias">Planimetrias<a href="#planimetrias" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Planimetrias</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Planimetrías históricas de 1870 a 1950. Cobertura y fecha según la hoja. Zoom
+
+  <p><a href="https://iepnb.gob.es/geoserver/foto_fija_mfe/ff_uso/wms?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MITECO.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">MapaForestal.Usos</code>, <code class="language-plaintext highlighter-rouge">MapaForestal</code></td>
+        <td>Usos del Mapa Forestal de España</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="planimetrias" aria-label="Planimetrias">Planimetrias<a href="#planimetrias" class="chulapa-heading-anchor" title="Enlace permanente a Planimetrias"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Planimetrias</span></a></h2>
+
+  <p>Planimetrías históricas de 1870 a 1950. Cobertura y fecha según la hoja. Zoom
 nativo 20.</p>
- <p><a href="https://www.ign.es/wmts/minutas-cartograficas?service=WMTS&amp;request=GetCapabilities&amp;version=1.0.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">Planimetrias.Minutas</code>, <code class="language-plaintext highlighter-rouge">Planimetrias</code></td>
-       <td>Planimetrías (1870-1950)</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="caminosnaturales">CaminosNaturales<a href="#caminosnaturales" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to CaminosNaturales</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Etapas de la Red de Caminos Naturales. Capa de itinerarios. No ofrece cálculo de
+
+  <p><a href="https://www.ign.es/wmts/minutas-cartograficas?service=WMTS&amp;request=GetCapabilities&amp;version=1.0.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">Planimetrias.Minutas</code>, <code class="language-plaintext highlighter-rouge">Planimetrias</code></td>
+        <td>Planimetrías (1870-1950)</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="caminosnaturales" aria-label="CaminosNaturales">CaminosNaturales<a href="#caminosnaturales" class="chulapa-heading-anchor" title="Enlace permanente a CaminosNaturales"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a CaminosNaturales</span></a></h2>
+
+  <p>Etapas de la Red de Caminos Naturales. Capa de itinerarios. No ofrece cálculo de
 rutas.</p>
- <p><a href="https://wms.mapama.gob.es/sig/desarrollorural/ccnn_etapas?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MAPA.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">CaminosNaturales.Etapas</code>, <code class="language-plaintext highlighter-rouge">CaminosNaturales</code></td>
-       <td>Caminos Naturales - Etapas</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="spainbybike">SpainByBike<a href="#spainbybike" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to SpainByBike</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Etapas, tipos de vía, centros BTT y puertos de montaña. Las líneas y puntos se
+
+  <p><a href="https://wms.mapama.gob.es/sig/desarrollorural/ccnn_etapas?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MAPA.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">CaminosNaturales.Etapas</code>, <code class="language-plaintext highlighter-rouge">CaminosNaturales</code></td>
+        <td>Caminos Naturales - Etapas</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="spainbybike" aria-label="SpainByBike">SpainByBike<a href="#spainbybike" class="chulapa-heading-anchor" title="Enlace permanente a SpainByBike"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a SpainByBike</span></a></h2>
+
+  <p>Etapas, tipos de vía, centros BTT y puertos de montaña. Las líneas y puntos se
 ofrecen por separado.</p>
- <p><a href="https://wms-spainbybike.idee.es/spainbybike?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SpainByBike.Etapas</code>, <code class="language-plaintext highlighter-rouge">SpainByBike</code></td>
-       <td>Etapas</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SpainByBike.TiposVia</code></td>
-       <td>Tipos de vía</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SpainByBike.CentrosBTT</code></td>
-       <td>Centros BTT</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SpainByBike.Puertos</code></td>
-       <td>Puertos de montaña (líneas)</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">SpainByBike.PuertosPuntos</code></td>
-       <td>Puertos de montaña (puntos)</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="viaspecuarias">ViasPecuarias<a href="#viaspecuarias" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to ViasPecuarias</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Red General de Vías Pecuarias, edición 2024. La cobertura depende de la
+
+  <p><a href="https://wms-spainbybike.idee.es/spainbybike?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SpainByBike.Etapas</code>, <code class="language-plaintext highlighter-rouge">SpainByBike</code></td>
+        <td>Etapas</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SpainByBike.TiposVia</code></td>
+        <td>Tipos de vía</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SpainByBike.CentrosBTT</code></td>
+        <td>Centros BTT</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SpainByBike.Puertos</code></td>
+        <td>Puertos de montaña (líneas)</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">SpainByBike.PuertosPuntos</code></td>
+        <td>Puertos de montaña (puntos)</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="viaspecuarias" aria-label="ViasPecuarias">ViasPecuarias<a href="#viaspecuarias" class="chulapa-heading-anchor" title="Enlace permanente a ViasPecuarias"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a ViasPecuarias</span></a></h2>
+
+  <p>Red General de Vías Pecuarias, edición 2024. La cobertura depende de la
 información incorporada al inventario.</p>
- <p><a href="https://iepnb.gob.es/geoserver/vias_pecuarias/rgvp_2024/wms?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MITECO.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">ViasPecuarias.Red2024</code>, <code class="language-plaintext highlighter-rouge">ViasPecuarias</code></td>
-       <td>Red General de Vías Pecuarias (2024)</td>
-     </tr>
-   </tbody>
- </table></div><h2 id="potencialsolar">PotencialSolar<a href="#potencialsolar" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to PotencialSolar</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
- <p>Potencial solar global y en edificios. Cartografía temática estimada. Zoom
+
+  <p><a href="https://iepnb.gob.es/geoserver/vias_pecuarias/rgvp_2024/wms?service=WMS&amp;request=GetCapabilities&amp;version=1.3.0">Capacidades del servicio</a>. Atribución: MITECO.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">ViasPecuarias.Red2024</code>, <code class="language-plaintext highlighter-rouge">ViasPecuarias</code></td>
+        <td>Red General de Vías Pecuarias (2024)</td>
+      </tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="potencialsolar" aria-label="PotencialSolar">PotencialSolar<a href="#potencialsolar" class="chulapa-heading-anchor" title="Enlace permanente a PotencialSolar"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a PotencialSolar</span></a></h2>
+
+  <p>Potencial solar global y en edificios. Cartografía temática estimada. Zoom
 nativo 20.</p>
- <p><a href="https://wmts-potencial-solar.idee.es/potencial-solar?service=WMTS&amp;request=GetCapabilities&amp;version=1.0.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
- <div class="table-responsive"><table>
-  <thead>
-     <tr>
-       <th>Nombre</th>
-       <th>Contenido</th>
-     </tr>
-   </thead>
-   <tbody>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PotencialSolar.Global</code>, <code class="language-plaintext highlighter-rouge">PotencialSolar</code></td>
-       <td>Potencial Solar Global</td>
-     </tr>
-     <tr>
-       <td><code class="language-plaintext highlighter-rouge">PotencialSolar.Edificios</code></td>
-       <td>Potencial Solar Edificios</td>
-     </tr>
-   </tbody>
- </table></div>
+
+  <p><a href="https://wmts-potencial-solar.idee.es/potencial-solar?service=WMTS&amp;request=GetCapabilities&amp;version=1.0.0">Capacidades del servicio</a>. Atribución: IGN / Sistema Cartográfico Nacional.</p>
+
+  <div class="table-responsive"><table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PotencialSolar.Global</code>, <code class="language-plaintext highlighter-rouge">PotencialSolar</code></td>
+        <td>Potencial Solar Global</td>
+      </tr>
+      <tr>
+        <td><code class="language-plaintext highlighter-rouge">PotencialSolar.Edificios</code></td>
+        <td>Potencial Solar Edificios</td>
+      </tr>
+    </tbody>
+  </table></div>
+
 </div>
-</div></article>
-		</div>
-	</div>
-	</main></div>
-  <!-- Footer -->
-  <footer class="footer-chulapa text-center mt-0 pt-3">
-    <div class="container">
-      <div class="row">
-        <div class="col-xl-10 offset-xl-1">
-          <nav aria-label="Footer links" class="d-flex flex-wrap justify-content-center">
-            <a href="https://dieghernan.github.io/" title="footerdieghernan" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fas fa-blog fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">dieghernan</span>
-            </a>
-            <a href="https://github.com/dieghernan/leaflet-providersESP" title="footerGitHub" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fab fa-github fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">GitHub</span>
-            </a>
-            <a href="https://orcid.org/0000-0001-8457-4658" title="footerORCID" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa-brands fa-orcid fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">ORCID</span>
-            </a>
-            <a href="https://fosstodon.org/@dhernangomez" title="footerMastodon" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa-brands fa-mastodon fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Mastodon</span>
-            </a>
-            <a href="https://bsky.app/profile/dieghernan.bsky.social" title="footerBluesky" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa-brands fa-square-bluesky fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Bluesky</span>
-            </a>
-            <a href="https://x.com/dhernangomez" title="footerTwitter/X" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fab fa-square-x-twitter fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Twitter/X</span>
-            </a>
-            <a href="https://stackoverflow.com/users/7877917/dieghernan" title="footerStack Overflow" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fab fa-stack-overflow fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Stack Overflow</span>
-            </a>
-          </nav>
-          <p class="mt-2 mb-3">&copy; 2026 dieghernan</p>
-          <!-- Do not remove this in order to give attributions -->
-          <p class="chulapa-footer-brand">Powered by <a href="https://dieghernan.github.io/chulapa"> <span class="chulapa">Chulapa</span> Jekyll Theme</a></p>
-          <!-- End attributions -->
+
+            </div>
+          </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>En esta página
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">En esta página</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar el índice"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Índice lateral">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#cómo-leer-esta-referencia" class="nav-link">Cómo leer esta referencia</a></li><li class="nav-item d-block"><a href="#iderioja" class="nav-link">IDErioja</a></li><li class="nav-item d-block"><a href="#ignbase" class="nav-link">IGNBase</a></li><li class="nav-item d-block"><a href="#mdt" class="nav-link">MDT</a></li><li class="nav-item d-block"><a href="#pnoa" class="nav-link">PNOA</a></li><li class="nav-item d-block"><a href="#ocupacionsuelo" class="nav-link">OcupacionSuelo</a></li><li class="nav-item d-block"><a href="#lidar" class="nav-link">LiDAR</a></li><li class="nav-item d-block"><a href="#mtn" class="nav-link">MTN</a></li><li class="nav-item d-block"><a href="#geofisica" class="nav-link">Geofisica</a></li><li class="nav-item d-block"><a href="#vigilanciavolcanica" class="nav-link">VigilanciaVolcanica</a></li><li class="nav-item d-block"><a href="#caminodesantiago" class="nav-link">CaminoDeSantiago</a></li><li class="nav-item d-block"><a href="#catastro" class="nav-link">Catastro</a></li><li class="nav-item d-block"><a href="#redtransporte" class="nav-link">RedTransporte</a></li><li class="nav-item d-block"><a href="#cartociudad" class="nav-link">Cartociudad</a></li><li class="nav-item d-block"><a href="#nombresgeograficos" class="nav-link">NombresGeograficos</a></li><li class="nav-item d-block"><a href="#unidadesadm" class="nav-link">UnidadesAdm</a></li><li class="nav-item d-block"><a href="#hidrografia" class="nav-link">Hidrografia</a></li><li class="nav-item d-block"><a href="#militar" class="nav-link">Militar</a></li><li class="nav-item d-block"><a href="#adif" class="nav-link">ADIF</a></li><li class="nav-item d-block"><a href="#limitesmaritimos" class="nav-link">LimitesMaritimos</a></li><li class="nav-item d-block"><a href="#copernicus" class="nav-link">Copernicus</a></li><li class="nav-item d-block"><a href="#parquesnaturales" class="nav-link">ParquesNaturales</a></li><li class="nav-item d-block"><a href="#pnoahistorico" class="nav-link">PNOAHistorico</a></li><li class="nav-item d-block"><a href="#mtnhistorico" class="nav-link">MTNHistorico</a></li><li class="nav-item d-block"><a href="#inundaciones" class="nav-link">Inundaciones</a></li><li class="nav-item d-block"><a href="#rednatura" class="nav-link">RedNatura</a></li><li class="nav-item d-block"><a href="#espaciosprotegidos" class="nav-link">EspaciosProtegidos</a></li><li class="nav-item d-block"><a href="#seccionesine" class="nav-link">SeccionesINE</a></li><li class="nav-item d-block"><a href="#pendientes" class="nav-link">Pendientes</a></li><li class="nav-item d-block"><a href="#geode" class="nav-link">GEODE</a></li><li class="nav-item d-block"><a href="#sigpac" class="nav-link">SIGPAC</a></li><li class="nav-item d-block"><a href="#mapaforestal" class="nav-link">MapaForestal</a></li><li class="nav-item d-block"><a href="#planimetrias" class="nav-link">Planimetrias</a></li><li class="nav-item d-block"><a href="#caminosnaturales" class="nav-link">CaminosNaturales</a></li><li class="nav-item d-block"><a href="#spainbybike" class="nav-link">SpainByBike</a></li><li class="nav-item d-block"><a href="#viaspecuarias" class="nav-link">ViasPecuarias</a></li><li class="nav-item d-block"><a href="#potencialsolar" class="nav-link">PotencialSolar</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
         </div>
       </div>
-    </div>
-  </footer>
-  <!-- Footer -->
-<!-- JS, Popper.js, and jQuery -->
-	  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
-  <script src="/leaflet-providersESP/assets/js/chulapa_script.min.js"></script>
-	<!-- start custom scripts to be placed at the bottom of the page -->
-<!-- end custom bottom scripts -->
-	</body>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-6">
+      <div class="container text-center">
+        <nav aria-label="Enlaces del pie de página">
+          <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-2">
+            <li><a class="d-flex" href="https://dieghernan.github.io/" title="dieghernan" aria-label="dieghernan"><i class="fas fa-blog fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://github.com/dieghernan/leaflet-providersESP" title="GitHub" aria-label="GitHub"><i class="fab fa-github fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://orcid.org/0000-0001-8457-4658" title="ORCID" aria-label="ORCID"><i class="fa-brands fa-orcid fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://fosstodon.org/@dhernangomez" title="Mastodon" aria-label="Mastodon"><i class="fa-brands fa-mastodon fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://bsky.app/profile/dieghernan.bsky.social" title="Bluesky" aria-label="Bluesky"><i class="fa-brands fa-square-bluesky fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://x.com/dhernangomez" title="Twitter/X" aria-label="Twitter/X"><i class="fab fa-square-x-twitter fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://stackoverflow.com/users/7877917/dieghernan" title="Stack Overflow" aria-label="Stack Overflow"><i class="fab fa-stack-overflow fs-xl" aria-hidden="true"></i></a></li>
+          </ul>
+        </nav>
+        <p class="mt-2 mb-3">
+          &copy; 2026 dieghernan
+        </p>
+        <!-- Theme attribution -->
+        <p class="chulapa-footer-brand mb-0">
+          Creado con <a href="https://dieghernan.github.io/chulapa2/">el tema de Jekyll <span class="chulapa">chulapa2</span></a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/sidetoc.js"></script>
+  </body>
 </html>

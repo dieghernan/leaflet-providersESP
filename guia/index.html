@@ -1,254 +1,223 @@
 <!doctype html>
-<html lang="es-ES">
-<head>
-    <meta charset="utf-8">
-    <!-- Chulapa Jekyll Theme - v2.3.1.dev -->
+<html lang="es-ES" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
     <!-- MIT License -->
-    <!-- Docs: https://dieghernan.github.io/chulapa -->
-    <!-- Repo: https://github.com/dieghernan/chulapa -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
     <!-- Page build 2026-12-11 -->
     <!-- Jekyll Version 4.4.1 -->
-    <!-- Google structured data -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Guía de uso | Leaflet-providersESP</title>
+    <link rel="canonical" href="https://dieghernan.github.io/leaflet-providersESP/guia/">
+    <meta property="og:url" content="https://dieghernan.github.io/leaflet-providersESP/guia/">
+    <meta name="description" content="De la primera capa a un mapa con varios proveedores - Instalación, ejemplos y opciones de leaflet-providersESP.">
+    <meta property="og:description" content="De la primera capa a un mapa con varios proveedores - Instalación, ejemplos y opciones de leaflet-providersESP.">
+    <meta property="og:title" content="Guía de uso | Leaflet-providersESP">
+    <meta property="og:site_name" content="Leaflet-providersESP">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:image" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg">
+    <meta property="og:image:alt" content="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dhernangomez">
+    <meta name="twitter:creator" content="@dhernangomez">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/leaflet-providersESP/atom.xml" title="Feed Atom">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/leaflet-providersESP/rss.xml" title="Feed RSS">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/leaflet-providersESP/feed.json" title="Feed JSON">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": "https://dieghernan.github.io/leaflet-providersESP/guia/",
-        "isPartOf": {"@id": "https://dieghernan.github.io/leaflet-providersESP/#website"},
-        "breadcrumb": {"@id": "https://dieghernan.github.io/leaflet-providersESP/guia/#breadcrumb"},
-        "name": "Guía de uso",
-        "description": "De la primera capa a un mapa con varios proveedores - Instalación, ejemplos y opciones de leaflet-providersESP.",
-        "inLanguage": "es-ES",
-        "headline": "Guía de uso",
-        "image": "https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg",
-        "author": {"@id": "https://dieghernan.github.io/leaflet-providersESP/#author"},
-        "publisher": {
-          "@type": "Person",
-          "@id": "https://dieghernan.github.io/leaflet-providersESP/#publisher",
-          "name": "dieghernan",
-          "url": "https://dieghernan.github.io/",
-          "image": "https://dieghernan.github.io/assets/img/site/avatar.png"
-        }
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "@id": "https://dieghernan.github.io/leaflet-providersESP/guia/#breadcrumb",
-        "itemListElement": [{
-            "@type": "ListItem",
-            "@id": "https://dieghernan.github.io/leaflet-providersESP/guia/#breadcrumb-1",
-            "position": 1,
-            "name": "Leaflet-providersESP",
-            "item": "https://dieghernan.github.io/leaflet-providersESP/"
-          },{
-            "@type": "ListItem",
-            "@id": "https://dieghernan.github.io/leaflet-providersESP/guia/#breadcrumb-2",
-            "position": 2,
-            "item": "https://dieghernan.github.io/leaflet-providersESP/guia/",
-            "name": "Guía de uso"
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/leaflet-providersESP/guia/",
+            "url": "https://dieghernan.github.io/leaflet-providersESP/guia/",
+            "isPartOf": { "@id": "https://dieghernan.github.io/leaflet-providersESP/#website" },
+            "inLanguage": "es-ES",
+            "name": "Guía de uso",
+            "description": "De la primera capa a un mapa con varios proveedores - Instalación, ejemplos y opciones de leaflet-providersESP.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/leaflet-providersESP/guia/#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/leaflet-providersESP/guia/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/leaflet-providersESP/guia/#breadcrumb-1",
+                "position": 1,
+                "name": "Leaflet-providersESP",
+                "item": "https://dieghernan.github.io/leaflet-providersESP/"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/leaflet-providersESP/guia/#breadcrumb-2",
+                "position": 2,
+                "name": "Guía de uso"
+              }
+            ]
           }
         ]
       }
     </script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://dieghernan.github.io/leaflet-providersESP/#author",
-  "name": "dieghernan",
-  "url": "https://dieghernan.github.io/",
-  "image": "https://dieghernan.github.io/assets/img/site/avatar.png",
-  "homeLocation": {
-    "@type": "Place",
-    "name": "Madrid, Spain"
-  },
-  "sameAs": [
-    "https://dieghernan.github.io/",
-    "https://github.com/dieghernan",
-    "https://orcid.org/0000-0001-8457-4658",
-    "https://fosstodon.org/@dhernangomez",
-    "https://bsky.app/profile/dieghernan.bsky.social",
-    "https://x.com/dhernangomez",
-    "https://stackoverflow.com/users/7877917/dieghernan"
-  ]
-}
-</script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://dieghernan.github.io/leaflet-providersESP/#website",
-        "url": "https://dieghernan.github.io/leaflet-providersESP/",
-        "name": "Leaflet-providersESP",
-        "publisher": {"@id": "https://dieghernan.github.io/leaflet-providersESP/#publisher"}
-      }
-    </script>
-    <title>Guía de uso | Leaflet-providersESP</title>
-    <link rel="canonical" href="https://dieghernan.github.io/leaflet-providersESP/guia/">
-    <!-- Atom feed -->
-    <link href="https://dieghernan.github.io/leaflet-providersESP/atom.xml" type="application/atom+xml" rel="alternate" title="Atom feed Leaflet-providersESP" >
-    <!-- RSS 2.0 feed -->
-    <link href="https://dieghernan.github.io/leaflet-providersESP/rss.xml" type="application/rss+xml" rel="alternate" title="RSS 2.0 feed Leaflet-providersESP" >
-    <link href="https://dieghernan.github.io/leaflet-providersESP/feed.json" type="application/feed+json" rel="alternate" title="JSON Feed Leaflet-providersESP">
-    <!-- Meta tags -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="author" content="dieghernan" >
-    <meta name="copyright" content="dieghernan" >
-    <meta name="description" content="De la primera capa a un mapa con varios proveedores - Instalación, ejemplos y opciones de leaflet-providersESP.">
-    <meta name="thumbnail" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg" >
-    <meta name="robots" content="index, follow">
-    <!-- OpenGraph -->
-    <meta property="og:title" content="Guía de uso | Leaflet-providersESP" >
-    <meta property="og:site_name" content="Leaflet-providersESP" >
-    <meta property="og:url" content="https://dieghernan.github.io/leaflet-providersESP/guia/" >
-    <meta property="og:type" content="website" >
-    <meta property="og:description" content="De la primera capa a un mapa con varios proveedores - Instalación, ejemplos y opciones de leaflet-providersESP." >
-    <meta property="og:locale" content="es_ES">
-    <meta property="og:image" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg" >
-    <meta property="og:image:alt" content="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica." >
-    <meta property="og:image:width" content="1200" >
-    <meta property="og:image:height" content="630" >
-    <meta property="og:image:type" content="image/jpeg" >
-    <!-- Twitter/X Cards -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:description" content="De la primera capa a un mapa con varios proveedores - Instalación, ejemplos y opciones de leaflet-providersESP.">
-    <meta name="twitter:site" content="@dhernangomez" >
-    <meta name="twitter:creator" content="@dhernangomez" >
-    <!-- start custom head snippets -->
-    <!-- this script is inserted before the css stylesheet -->
-    <!-- end custom head snippets -->
-    <!-- CSS -->
-    <!-- Preconnect with Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/css/all.min.css">
-    <link rel="preload" href="/leaflet-providersESP/assets/js/chulapa_script.min.js" as="script" >
-    <link rel="preload" href="/leaflet-providersESP/assets/fonts/Chulapa/Chulapa-Bold_vmod.otf" as="font" type="font/otf" crossorigin>
-    <!-- Theme css (Bootstrap included) -->
-    <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/main.css" >
-    <!-- Highlighter -->
-    <link id="csshigh" rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/highlighter.css" >
-    <!-- Custom css -->
-    <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/custom.css" >
-    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <!-- Preload Chulapa Bold font -->
+    <link rel="preload" href="https://dieghernan.github.io/leaflet-providersESP/assets/fonts/chulapa/Chulapa-Bold.woff2" 
+          as="font" type="font/woff2" crossorigin="anonymous">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B7DT123587"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-B7DT123587');
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-B7DT123587");
     </script>
-<link rel="describedby" type="text/plain" href="/leaflet-providersESP/llms.txt">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
-<!-- Author identity and incoming Webmention discovery -->
-<link rel="author" href="https://dieghernan.github.io/">
-<link rel="me" href="https://github.com/dieghernan">
-<link rel="me" href="https://fosstodon.org/@dhernangomez">
-<meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
-<link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
-<link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
-<link rel="icon" type="image/svg+xml" href="/leaflet-providersESP/assets/icon/favicon.svg">
-<meta name="twitter:title" content="Guía de uso | Leaflet-providersESP">
-<meta name="twitter:image" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg">
-<meta name="twitter:image:alt" content="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.">
-<!-- start custom head snippets -->
-<!-- insert favicons. use https://realfavicongenerator.net/ -->
-<link rel="apple-touch-icon" sizes="180x180" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-16x16.png">
-<link rel="manifest" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/site.webmanifest">
-<link rel="mask-icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/safari-pinned-tab.svg" color="#ff0000">
-<link rel="shortcut icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="leaflet-providersESP">
-<meta name="application-name" content="leaflet-providersESP">
-<meta name="msapplication-TileColor" content="#da532c">
-<meta name="msapplication-config" content="https://dieghernan.github.io/leaflet-providersESP/assets/icon/browserconfig.xml">
-<meta name="theme-color" content="#22272e">
-<!-- end custom head snippets -->
-</head>
-<body class="d-flex flex-column" id="body">
-	<a class="sr-only sr-only-focusable chulapa-skip-link" href="#chulapa-content">Skip to content</a>
-	<nav class="navbar navbar-expand-lg sticky-top navbar-chulapa" aria-label="primary-navigation">
-	<div class="container-fluid mx-md-2">
-			<a class="navbar-brand font-weight-bold" href="https://dieghernan.github.io/leaflet-providersESP/"><i class="fas fa-home mr-1" aria-hidden="true"></i> Leaflet-providersESP</a><button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarToggler" aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon"></span>
-			</button>
-			<div class="collapse navbar-collapse" id="navbarToggler">
-				<ul class="navbar-nav ml-auto"><li class="nav-item">
-						<a class="nav-link  active font-weight-bold" href="https://dieghernan.github.io/leaflet-providersESP/guia/" aria-current="page">Guía de uso<span class="sr-only">(current)</span></a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/leaflet-providersESP/capas/">Capas</a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/leaflet-providersESP/preview/">Vista previa</a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://dieghernan.github.io/leaflet-providersESP/visor/">Visor</a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://github.com/dieghernan/leaflet-providersESP/blob/main/CHANGELOG.md">Cambios</a>
-					</li><li class="nav-item">
-						<a class="nav-link " href="https://github.com/dieghernan/leaflet-providersESP"><i class="fab fa-github mr-1" aria-hidden="true"></i><span class="d-lg-none">GitHub</span><span class="sr-only">GitHub repo of this project</span></a>
-					</li>
-			</ul>
-			</div></div>
-</nav>
-			<div id="chulapa-content" tabindex="-1"></div><div class="h-entry d-flex flex-column flex-fill">
-    <a class="u-url d-none" href="https://dieghernan.github.io/leaflet-providersESP/guia/">Invisible link to canonical for Microformats</a>
-    <img class="u-photo u-featured d-none" src="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg" alt="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.">
-	<main class="d-flex flex-column flex-fill">
-	<header class="text-center header-chulapa"><div class="container-lg mt-2">
-       <div class="row">
-           <div class="col-lg-8 offset-lg-2">
-           <h1 class="p-name">Guía de uso</h1><p class="lead chulapa-subtitle p-summary">De la primera capa a un mapa con varios proveedores</p>
-           <hr class="mb-0">
-			</div>
-		</div>
-	</div>
-</header>
-	<div class="container-lg pb-3 flex-fill">
-		<div class="row pt-2">
-			<div class="col-lg-2 mt-lg-3 small"><span class="p-author h-card d-none" hidden><span class="p-name">dieghernan</span><a class="u-url" href="https://dieghernan.github.io/">dieghernan</a><img class="u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt=""></span></div>
-			<article id="maincontent" class="col-lg-8 mt-3">
-	<button type="button" class="btn btn-primary btn-sm rounded-right position-fixed chulapa-btn-sidebar bs-canvas-anim chulapa-btn-nofocus chulapa-fa-static" id='chulapa-sidetoc-toggle' onclick="openSideBar()" aria-label="Open Sidebar" aria-expanded="false" aria-controls="sideBar" hidden>
-		<i class="fa-solid fa-plus"></i><span class="sr-only">Open Sidebar</span>
-	</button>
-	<div class="bs-canvas bs-canvas-anim bs-canvas-left position-fixed navbar-chulapa h-100" id='sideBar' aria-hidden="true" inert>
-		<p class="pt-2 pb-1 px-3">
-			<button type="button" class="navbar-text close chulapa-btn-nofocus chulapa-fa-static" aria-label="Close" onclick="closeSideBar()">
-				<i class="fa-solid fa-times"></i><span class="sr-only">Close Sidebar</span>
-			</button>
-		</p>
-		<nav class="navbar-nav px-3 my-auto" aria-label="Sidebar table of contents">
-		 <p class="mb-2"><a class="nav-link font-weight-bold lead" href="#">Guía de uso</a></p>
-			<ul class="nav flex-column" id="sidetoc"><li class="nav-item nav d-block"><a href="#instalación" class="nav-link">Instalación</a><ul><li class="nav-item nav d-block"><a href="#vía-cdn" class="nav-link">Vía CDN</a></li><li class="nav-item nav d-block"><a href="#local" class="nav-link">Local</a></li></ul></li><li class="nav-item nav d-block"><a href="#ejemplos" class="nav-link">Ejemplos</a><ul><li class="nav-item nav d-block"><a href="#un-mapa-completo" class="nav-link">Un mapa completo</a></li><li class="nav-item nav d-block"><a href="#varias-capas" class="nav-link">Varias capas</a></li><li class="nav-item nav d-block"><a href="#leaflet-providersesp--leaflet-providers" class="nav-link">leaflet-providersESP + leaflet-providers</a></li></ul></li><li class="nav-item nav d-block"><a href="#elegir-una-capa" class="nav-link">Elegir una capa</a></li><li class="nav-item nav d-block"><a href="#fondos-superposiciones-y-opciones" class="nav-link">Fondos, superposiciones y opciones</a></li><li class="nav-item nav d-block"><a href="#compatibilidad-y-cambios-de-nombres" class="nav-link">Compatibilidad y cambios de nombres</a><ul><li class="nav-item nav d-block"><a href="#nombres-de-variantes-y-deprecaciones" class="nav-link">Nombres de variantes y deprecaciones</a></li></ul></li><li class="nav-item nav d-block"><a href="#si-el-mapa-no-se-ve" class="nav-link">Si el mapa no se ve</a></li><li class="nav-item nav d-block"><a href="#atribución-y-condiciones-de-uso" class="nav-link">Atribución y condiciones de uso</a></li></ul>
-		</nav>   
-	</div>
-			<div class="e-content"><h2 id="instalación">Instalación<a href="#instalación" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Instalación</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+          integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&amp;family=Inter:wght@100..900&amp;family=Inter+Tight:wght@100..900&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/main.css">
+    <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/custom.css">
+    <link rel="describedby" type="text/plain" href="https://dieghernan.github.io/leaflet-providersESP/llms.txt">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
+    <link rel="author" href="https://dieghernan.github.io/">
+    <link rel="me" href="https://github.com/dieghernan">
+    <link rel="me" href="https://fosstodon.org/@dhernangomez">
+    <meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
+    <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
+    <link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
+    <link rel="icon" type="image/svg+xml" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-16x16.png">
+    <link rel="manifest" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/site.webmanifest">
+    <link rel="mask-icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/safari-pinned-tab.svg" color="#ff0000">
+    <link rel="shortcut icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon.ico">
+    <meta name="apple-mobile-web-app-title" content="leaflet-providersESP">
+    <meta name="application-name" content="leaflet-providersESP">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="https://dieghernan.github.io/leaflet-providersESP/assets/icon/browserconfig.xml">
+    <meta name="theme-color" content="#22272e">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Saltar al contenido</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar lg:navbar-expand bg-1 border-bottom" aria-label="Principal">
+        <div class="container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/leaflet-providersESP/">
+            <span><i class="fas fa-home me-1" aria-hidden="true"></i> Leaflet-providersESP</span>
+          </a>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Mostrar u ocultar la navegación">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+                  data-more-label="Más">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><i class="fas fa-home me-1" aria-hidden="true"></i> Leaflet-providersESP</span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar el menú"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start lg:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link active fw-bold" href="https://dieghernan.github.io/leaflet-providersESP/guia/" aria-current="page"><span>Guía de uso</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/capas/"><span>Capas</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/preview/"><span>Vista previa</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/visor/"><span>Visor</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/dieghernan/leaflet-providersESP/blob/main/CHANGELOG.md"><span>Cambios</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/dieghernan/leaflet-providersESP"><span><i class="fab fa-github me-1" aria-hidden="true"></i><span class="lg:d-none" aria-hidden="true">GitHub</span><span class="visually-hidden">GitHub</span></span></a>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+    </header>
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/leaflet-providersESP/guia/" hidden>https://dieghernan.github.io/leaflet-providersESP/guia/</a>
+      <data class="u-photo u-featured" value="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg" hidden></data>
+      <span class="p-author h-card" hidden>
+        <span class="p-name">dieghernan</span>
+        <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
+        <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
+        <span class="p-region">Madrid, Spain</span>
+      </span>
+      <header class="chulapa-header text-center">
+        <div class="container pt-7">
+          <div class="row justify-content-center">
+            <div class="col-12 lg:col-8">
+              <h1 class="p-name fs-4xl">Guía de uso</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">De la primera capa a un mapa con varios proveedores</p>
+              <hr class="mb-0">
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="container">
+        <div class="row justify-content-center">
+          <article class="col-12 lg:col-8 lg:offset-2 py-5">
+            <div class="e-content">
+              <h2 id="instalación" aria-label="Instalación">Instalación<a href="#instalación" class="chulapa-heading-anchor" title="Enlace permanente a Instalación"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Instalación</span></a></h2>
+
 <p>Carga primero el CSS y el <strong>JavaScript</strong> de <strong>Leaflet</strong> y después <strong>leaflet-providersESP</strong>.
-El plugin funciona directamente con <strong>Leaflet</strong>. Cargar <strong>leaflet-providers</strong> es opcional.</p><h3 id="vía-cdn">Vía CDN<a href="#vía-cdn" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Vía CDN</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
+El plugin funciona directamente con <strong>Leaflet</strong>. Cargar <strong>leaflet-providers</strong> es opcional.</p>
+
+<h3 id="vía-cdn" aria-label="Vía CDN">Vía CDN<a href="#vía-cdn" class="chulapa-heading-anchor" title="Enlace permanente a Vía CDN"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Vía CDN</span></a></h3>
+
 <p>Para usar la versión publicada <code class="language-plaintext highlighter-rouge">v1.5.0</code> con <strong>Leaflet</strong> <code class="language-plaintext highlighter-rouge">1.9.4</code>.</p>
+
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">"stylesheet"</span> <span class="na">href=</span><span class="s">"https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"</span><span class="nt">&gt;</span>
 <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
 <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/gh/dieghernan/leaflet-providersESP@v1.5.0/dist/leaflet-providersESP.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
 </code></pre></div></div>
+
 <p>Para seguir el desarrollo en <code class="language-plaintext highlighter-rouge">main</code>, sustituye solo el script del plugin por:</p>
+
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/gh/dieghernan/leaflet-providersESP@main/dist/leaflet-providersESP.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
 </code></pre></div></div>
+
 <p>La URL de <code class="language-plaintext highlighter-rouge">main</code> sigue esa rama y puede cambiar. Para probar los cambios sin
-publicar de tu copia del repositorio, usa los archivos locales.</p><h3 id="local">Local<a href="#local" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Local</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
+publicar de tu copia del repositorio, usa los archivos locales.</p>
+
+<h3 id="local" aria-label="Local">Local<a href="#local" class="chulapa-heading-anchor" title="Enlace permanente a Local"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Local</span></a></h3>
+
 <p>Copia <code class="language-plaintext highlighter-rouge">dist/leaflet-providersESP.min.js</code> junto a tu archivo HTML y sustituye el
 script del plugin en el ejemplo completo de abajo por:</p>
+
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"./leaflet-providersESP.min.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
 </code></pre></div></div>
+
 <p>También puedes copiar <code class="language-plaintext highlighter-rouge">dist/leaflet-providersESP.js</code> y usar
 <code class="language-plaintext highlighter-rouge">src="./leaflet-providersESP.js"</code> para cargar el código sin minificar. Los archivos
 están en <a href="https://github.com/dieghernan/leaflet-providersESP/tree/main/dist">dist/</a>.
-Mantén las referencias al CSS y al JavaScript de <strong>Leaflet</strong> antes del plugin.</p><h2 id="ejemplos">Ejemplos<a href="#ejemplos" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Ejemplos</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2><h3 id="un-mapa-completo">Un mapa completo<a href="#un-mapa-completo" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Un mapa completo</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
+Mantén las referencias al CSS y al JavaScript de <strong>Leaflet</strong> antes del plugin.</p>
+
+<h2 id="ejemplos" aria-label="Ejemplos">Ejemplos<a href="#ejemplos" class="chulapa-heading-anchor" title="Enlace permanente a Ejemplos"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Ejemplos</span></a></h2>
+
+<h3 id="un-mapa-completo" aria-label="Un mapa completo">Un mapa completo<a href="#un-mapa-completo" class="chulapa-heading-anchor" title="Enlace permanente a Un mapa completo"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Un mapa completo</span></a></h3>
+
 <p>Guarda este ejemplo como <code class="language-plaintext highlighter-rouge">index.html</code> y ábrelo en el navegador. El contenedor del
 mapa necesita una altura explícita para ser visible.</p>
+
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">&lt;!doctype html&gt;</span>
 <span class="nt">&lt;html</span> <span class="na">lang=</span><span class="s">"es"</span><span class="nt">&gt;</span>
 <span class="nt">&lt;head&gt;</span>
@@ -272,11 +241,16 @@ mapa necesita una altura explícita para ser visible.</p>
 <span class="nt">&lt;/body&gt;</span>
 <span class="nt">&lt;/html&gt;</span>
 </code></pre></div></div>
-<div id="btndemo1" class="embed-responsive embed-responsive-4by3 my-2 chulapa-rounded-lg border border-primary">
-  <iframe title="Ejemplo interactivo de **Leaflet**" class="embed-responsive-item" src="/leaflet-providersESP/demo/minimal/" allowfullscreen="" loading="lazy"></iframe>
-</div><h3 id="varias-capas">Varias capas<a href="#varias-capas" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Varias capas</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
+
+<div id="btndemo1" class="my-3 rounded-4 overflow-hidden border border-primary">
+  <iframe class="d-block w-100 ratio-4x3" title="Ejemplo interactivo de Leaflet" src="/leaflet-providersESP/demo/minimal/" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+<h3 id="varias-capas" aria-label="Varias capas">Varias capas<a href="#varias-capas" class="chulapa-heading-anchor" title="Enlace permanente a Varias capas"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Varias capas</span></a></h3>
+
 <p>Los siguientes fragmentos sustituyen el contenedor y el script del mapa del
 ejemplo completo. Conserva los estilos y las dependencias del <code class="language-plaintext highlighter-rouge">&lt;head&gt;</code>.</p>
+
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"map"</span><span class="nt">&gt;&lt;/div&gt;</span>
 <span class="nt">&lt;script&gt;</span>
 <span class="kd">var</span> <span class="nx">map2</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nf">map</span><span class="p">(</span><span class="dl">'</span><span class="s1">map</span><span class="dl">'</span><span class="p">,</span> <span class="p">{</span> <span class="na">center</span><span class="p">:</span> <span class="p">[</span><span class="mf">37.053333</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.311389</span><span class="p">],</span>
@@ -286,9 +260,13 @@ ejemplo completo. Conserva los estilos y las dependencias del <code class="langu
 <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">.</span><span class="nf">providerESP</span><span class="p">(</span><span class="dl">'</span><span class="s1">NombresGeograficos</span><span class="dl">'</span><span class="p">).</span><span class="nf">addTo</span><span class="p">(</span><span class="nx">map2</span><span class="p">);</span>
 <span class="nt">&lt;/script&gt;</span>
 </code></pre></div></div>
-<div id="btndemo2" class="embed-responsive embed-responsive-4by3 my-2 chulapa-rounded-lg border border-primary">
-  <iframe title="Ejemplo interactivo de **Leaflet**" class="embed-responsive-item" src="/leaflet-providersESP/demo/overlays/" allowfullscreen="" loading="lazy"></iframe>
-</div><h3 id="leaflet-providersesp--leaflet-providers">leaflet-providersESP + leaflet-providers<a href="#leaflet-providersesp--leaflet-providers" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to leaflet-providersESP + leaflet-providers</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
+
+<div id="btndemo2" class="my-3 rounded-4 overflow-hidden border border-primary">
+  <iframe class="d-block w-100 ratio-4x3" title="Ejemplo interactivo de Leaflet" src="/leaflet-providersESP/demo/overlays/" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+<h3 id="leaflet-providersesp--leaflet-providers" aria-label="leaflet-providersESP + leaflet-providers">leaflet-providersESP + leaflet-providers<a href="#leaflet-providersesp--leaflet-providers" class="chulapa-heading-anchor" title="Enlace permanente a leaflet-providersESP + leaflet-providers"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a leaflet-providersESP + leaflet-providers</span></a></h3>
+
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"map"</span><span class="nt">&gt;&lt;/div&gt;</span>
   <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/npm/leaflet-providers@4.0.0/leaflet-providers.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
 <span class="nt">&lt;script&gt;</span>
@@ -300,30 +278,42 @@ ejemplo completo. Conserva los estilos y las dependencias del <code class="langu
 <span class="nx">L</span><span class="p">.</span><span class="nx">control</span><span class="p">.</span><span class="nf">layers</span><span class="p">(</span><span class="nx">base</span><span class="p">,</span> <span class="nx">over</span><span class="p">,</span> <span class="p">{</span> <span class="na">collapsed</span><span class="p">:</span> <span class="kc">true</span> <span class="p">}).</span><span class="nf">addTo</span><span class="p">(</span><span class="nx">map3</span><span class="p">);</span>
 <span class="nt">&lt;/script&gt;</span>
 </code></pre></div></div>
-<div id="btndemo3" class="embed-responsive embed-responsive-4by3 my-2 chulapa-rounded-lg border border-primary">
-  <iframe title="Ejemplo interactivo de **Leaflet**" class="embed-responsive-item" src="/leaflet-providersESP/demo/leafletproviders/" allowfullscreen="" loading="lazy"></iframe>
-</div><h2 id="elegir-una-capa">Elegir una capa<a href="#elegir-una-capa" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Elegir una capa</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+
+<div id="btndemo3" class="my-3 rounded-4 overflow-hidden border border-primary">
+  <iframe class="d-block w-100 ratio-4x3" title="Ejemplo interactivo de Leaflet" src="/leaflet-providersESP/demo/leafletproviders/" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+<h2 id="elegir-una-capa" aria-label="Elegir una capa">Elegir una capa<a href="#elegir-una-capa" class="chulapa-heading-anchor" title="Enlace permanente a Elegir una capa"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Elegir una capa</span></a></h2>
+
 <p>Cada capa se identifica con <code class="language-plaintext highlighter-rouge">Proveedor.Variante</code>, por ejemplo <code class="language-plaintext highlighter-rouge">IGNBase.Gris</code>.
 Si omites la variante se usa la predeterminada del proveedor: <code class="language-plaintext highlighter-rouge">IGNBase</code> y
 <code class="language-plaintext highlighter-rouge">IGNBase.Todo</code> muestran la misma cartografía, aunque cada llamada crea un objeto
 <strong>Leaflet</strong> distinto.</p>
+
 <p>Busca una capa en el <a href="/leaflet-providersESP/preview/">catálogo</a>, comprueba su
 aspecto y copia su llamada a <code class="language-plaintext highlighter-rouge">L.tileLayer.providerESP()</code>.
 La <a href="/leaflet-providersESP/capas/">referencia de capas</a> explica qué representa
-cada nombre y sus limitaciones de cobertura, escala y disponibilidad.</p><h2 id="fondos-superposiciones-y-opciones">Fondos, superposiciones y opciones<a href="#fondos-superposiciones-y-opciones" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Fondos, superposiciones y opciones</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+cada nombre y sus limitaciones de cobertura, escala y disponibilidad.</p>
+
+<h2 id="fondos-superposiciones-y-opciones" aria-label="Fondos, superposiciones y opciones">Fondos, superposiciones y opciones<a href="#fondos-superposiciones-y-opciones" class="chulapa-heading-anchor" title="Enlace permanente a Fondos, superposiciones y opciones"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Fondos, superposiciones y opciones</span></a></h2>
+
 <p>Un fondo aporta la cartografía principal. Las superposiciones añaden información
 sobre él, como límites administrativos o curvas de nivel. Algunas capas solo
 muestran información a partir de un nivel de zoom o dentro de su cobertura.</p>
+
 <p>Puedes pasar opciones de <strong>Leaflet</strong> como segundo argumento:</p>
+
 <div class="language-js highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">.</span><span class="nf">providerESP</span><span class="p">(</span><span class="dl">'</span><span class="s1">UnidadesAdm.Limites</span><span class="dl">'</span><span class="p">,</span> <span class="p">{</span>
     <span class="na">opacity</span><span class="p">:</span> <span class="mf">0.7</span>
 <span class="p">}).</span><span class="nf">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 </code></pre></div></div>
+
 <p>El <a href="/leaflet-providersESP/visor/">visor</a> muestra un mapa a toda página con una
 franja colapsable. En las pestañas <strong>Fondos</strong> y <strong>Transparencias</strong>, busca y marca
 las capas que quieras incorporar al selector y mostrar directamente en el mapa.
 Un fondo nuevo sustituye al fondo visible. Las transparencias se acumulan.
 La clasificación se deduce de las opciones de transparencia y opacidad del proveedor.</p>
+
 <p>Pulsa el icono de capas apiladas, en la esquina superior derecha, para elegir un fondo
 y activar o desactivar transparencias con el control estándar de <strong>Leaflet</strong>.
 Desmarcar una capa en la franja la retira del selector y del mapa.
@@ -336,127 +326,127 @@ que haya datos en la zona o escala actual. Los avisos <strong>Cargando</strong> 
 carga</strong> describen las peticiones de teselas, tanto en el visor como en Preview.
 En móvil, la franja comienza cerrada. Puedes abrirla y usar <strong>Cerrar y ver mapa</strong>
 para colapsarla sin cambiar tu selección.</p>
+
 <p>El botón <strong>Localizarme</strong>, junto al zoom, solicita tu ubicación únicamente al
 pulsarlo. Para comparar miniaturas y copiar código con o sin el plugin, usa
 <a href="/leaflet-providersESP/preview/">Preview</a>.</p>
+
 <p>La <strong>lupa</strong>, junto a los controles del mapa, abre la búsqueda de direcciones de
 CartoCiudad. Introduce calle, número y municipio, pulsa <strong>Buscar</strong> y elige un
 resultado para centrar el mapa. Puedes cerrar el formulario con <strong>×</strong>, Escape
 o un clic fuera. Las capas seleccionadas se conservan.</p>
+
 <p>En el visor y en Preview, <strong>Restablecer vista inicial</strong> recarga la página y
 recupera el fondo inicial, la posición y el zoom del mapa, los filtros y los
-controles predeterminados. También elimina los marcadores de ubicación y búsqueda.</p><h2 id="compatibilidad-y-cambios-de-nombres">Compatibilidad y cambios de nombres<a href="#compatibilidad-y-cambios-de-nombres" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Compatibilidad y cambios de nombres</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+controles predeterminados. También elimina los marcadores de ubicación y búsqueda.</p>
+
+<h2 id="compatibilidad-y-cambios-de-nombres" aria-label="Compatibilidad y cambios de nombres">Compatibilidad y cambios de nombres<a href="#compatibilidad-y-cambios-de-nombres" class="chulapa-heading-anchor" title="Enlace permanente a Compatibilidad y cambios de nombres"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Compatibilidad y cambios de nombres</span></a></h2>
+
 <p>La API de este plugin es <code class="language-plaintext highlighter-rouge">L.tileLayer.providerESP()</code>. La de <strong>leaflet-providers</strong>
 es <code class="language-plaintext highlighter-rouge">L.tileLayer.provider()</code>. Puedes usar ambas en el mismo mapa. No necesitas
-cargar <strong>leaflet-providers</strong> si solo usas las capas de este proyecto.</p><h3 id="nombres-de-variantes-y-deprecaciones">Nombres de variantes y deprecaciones<a href="#nombres-de-variantes-y-deprecaciones" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Nombres de variantes y deprecaciones</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h3>
+cargar <strong>leaflet-providers</strong> si solo usas las capas de este proyecto.</p>
+
+<h3 id="nombres-de-variantes-y-deprecaciones" aria-label="Nombres de variantes y deprecaciones">Nombres de variantes y deprecaciones<a href="#nombres-de-variantes-y-deprecaciones" class="chulapa-heading-anchor" title="Enlace permanente a Nombres de variantes y deprecaciones"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Nombres de variantes y deprecaciones</span></a></h3>
+
 <p>Desde la versión 1.4.0, los nombres recomendados son
 <code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosNordeste</code> y <code class="language-plaintext highlighter-rouge">Geofisica.HazardArea2002</code> (mapa NCSE-02 de
 2002). Los nombres anteriores, <code class="language-plaintext highlighter-rouge">CaminoDeSantiago.CaminosCatalanes</code> y
 <code class="language-plaintext highlighter-rouge">Geofisica.HazardArea</code>, siguen funcionando como alias de las mismas capas.</p>
+
 <p>Las demás variantes de <code class="language-plaintext highlighter-rouge">Copernicus</code> usan los servicios oficiales de EEA y conservan
 sus nombres y los productos de 2012/2015. La cobertura sigue los productos europeos.
 <code class="language-plaintext highlighter-rouge">ForestLeaf</code> solicita EPSG:4326 automáticamente, también en el mapa Mercator
 predeterminado de <strong>Leaflet</strong>. Las otras variantes usan EPSG:3857. Las peticiones
 combinan las resoluciones o las capas ráster y vectoriales disponibles para que el
 servicio seleccione la representación adecuada según la escala.</p>
+
 <p><code class="language-plaintext highlighter-rouge">Copernicus.RiparianGreen</code> está deprecada: el servicio no está disponible y no se
 ha identificado un WMS oficial equivalente. La llamada sigue admitida por
 compatibilidad y muestra un aviso en la consola una vez por página. Esta variante
-ya no se incluye en las listas de capas disponibles ni en las previsualizaciones.</p><h2 id="si-el-mapa-no-se-ve">Si el mapa no se ve<a href="#si-el-mapa-no-se-ve" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Si el mapa no se ve</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+ya no se incluye en las listas de capas disponibles ni en las previsualizaciones.</p>
+
+<h2 id="si-el-mapa-no-se-ve" aria-label="Si el mapa no se ve">Si el mapa no se ve<a href="#si-el-mapa-no-se-ve" class="chulapa-heading-anchor" title="Enlace permanente a Si el mapa no se ve"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Si el mapa no se ve</span></a></h2>
+
 <ul>
- <li>Comprueba que el contenedor tiene altura y que cargas el CSS de <strong>Leaflet</strong>.</li>
- <li>Carga el <strong>JavaScript</strong> de <strong>Leaflet</strong> antes del plugin y crea el mapa después del
+  <li>Comprueba que el contenedor tiene altura y que cargas el CSS de <strong>Leaflet</strong>.</li>
+  <li>Carga el <strong>JavaScript</strong> de <strong>Leaflet</strong> antes del plugin y crea el mapa después del
 contenedor HTML.</li>
- <li>Acércate a la zona de cobertura: una capa puede no tener datos en todo el
+  <li>Acércate a la zona de cobertura: una capa puede no tener datos en todo el
 territorio o a todas las escalas.</li>
- <li>Consulta la consola y la pestaña de red del navegador. Una petición fallida
+  <li>Consulta la consola y la pestaña de red del navegador. Una petición fallida
 puede deberse al servicio remoto, a sus condiciones de acceso o a CORS.</li>
- <li>Si una capa transparente parece vacía, añade un fondo y prueba a acercarte
+  <li>Si una capa transparente parece vacía, añade un fondo y prueba a acercarte
 a su zona de cobertura.</li>
-</ul><h2 id="atribución-y-condiciones-de-uso">Atribución y condiciones de uso<a href="#atribución-y-condiciones-de-uso" class="chulapa-header-link ml-2 chulapaDateSocial" title="Permalink"><span class="sr-only">Permalink to Atribución y condiciones de uso</span><i class="fas fa-link fa-2xs align-middle" aria-hidden="true"></i></a></h2>
+</ul>
+
+<h2 id="atribución-y-condiciones-de-uso" aria-label="Atribución y condiciones de uso">Atribución y condiciones de uso<a href="#atribución-y-condiciones-de-uso" class="chulapa-heading-anchor" title="Enlace permanente a Atribución y condiciones de uso"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Atribución y condiciones de uso</span></a></h2>
+
 <p>Mantén visible el control de atribución de <strong>Leaflet</strong>. El plugin incorpora la
 atribución configurada para cada capa, pero debes consultar las condiciones del
 organismo antes de reutilizar sus mapas. La licencia MIT del código no sustituye
 las condiciones de los servicios cartográficos.</p>
+
 <p>La presencia de una capa en el catálogo no garantiza su disponibilidad. Consulta
 las <a href="https://github.com/dieghernan/leaflet-providersESP/blob/main/CHANGELOG.md">incidencias conocidas</a>
 y la <a href="https://github.com/dieghernan/leaflet-providersESP/blob/main/dev/audit/capabilities-audit.md">auditoría de servicios</a>
 para conocer las comprobaciones realizadas y sus fechas.</p>
-</div></article>
-		</div>
-	</div>
-	</main></div>
-  <!-- Footer -->
-  <footer class="footer-chulapa text-center mt-0 pt-3">
-    <div class="container">
-      <div class="row">
-        <div class="col-xl-10 offset-xl-1">
-          <nav aria-label="Footer links" class="d-flex flex-wrap justify-content-center">
-            <a href="https://dieghernan.github.io/" title="footerdieghernan" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fas fa-blog fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">dieghernan</span>
-            </a>
-            <a href="https://github.com/dieghernan/leaflet-providersESP" title="footerGitHub" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fab fa-github fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">GitHub</span>
-            </a>
-            <a href="https://orcid.org/0000-0001-8457-4658" title="footerORCID" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa-brands fa-orcid fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">ORCID</span>
-            </a>
-            <a href="https://fosstodon.org/@dhernangomez" title="footerMastodon" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa-brands fa-mastodon fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Mastodon</span>
-            </a>
-            <a href="https://bsky.app/profile/dieghernan.bsky.social" title="footerBluesky" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fa-brands fa-square-bluesky fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Bluesky</span>
-            </a>
-            <a href="https://x.com/dhernangomez" title="footerTwitter/X" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fab fa-square-x-twitter fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Twitter/X</span>
-            </a>
-            <a href="https://stackoverflow.com/users/7877917/dieghernan" title="footerStack Overflow" class="chulapa-footer-sociallink lead">
-              <span class="fa-stack fa-lg" aria-hidden="true">
-                <i class="fa fa-circle fa-stack-2x"></i>
-                <i class="fab fa-stack-overflow fa-stack-1x fa-inverse"></i>
-              </span>
-              <span class="sr-only">Stack Overflow</span>
-            </a>
-          </nav>
-          <p class="mt-2 mb-3">&copy; 2026 dieghernan</p>
-          <!-- Do not remove this in order to give attributions -->
-          <p class="chulapa-footer-brand">Powered by <a href="https://dieghernan.github.io/chulapa"> <span class="chulapa">Chulapa</span> Jekyll Theme</a></p>
-          <!-- End attributions -->
+
+            </div>
+          </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>En esta página
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">En esta página</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar el índice"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Índice lateral">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#instalación" class="nav-link">Instalación</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#vía-cdn" class="nav-link">Vía CDN</a></li><li class="nav-item d-block"><a href="#local" class="nav-link">Local</a></li></ul></li><li class="nav-item d-block"><a href="#ejemplos" class="nav-link">Ejemplos</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#un-mapa-completo" class="nav-link">Un mapa completo</a></li><li class="nav-item d-block"><a href="#varias-capas" class="nav-link">Varias capas</a></li><li class="nav-item d-block"><a href="#leaflet-providersesp--leaflet-providers" class="nav-link">leaflet-providersESP + leaflet-providers</a></li></ul></li><li class="nav-item d-block"><a href="#elegir-una-capa" class="nav-link">Elegir una capa</a></li><li class="nav-item d-block"><a href="#fondos-superposiciones-y-opciones" class="nav-link">Fondos, superposiciones y opciones</a></li><li class="nav-item d-block"><a href="#compatibilidad-y-cambios-de-nombres" class="nav-link">Compatibilidad y cambios de nombres</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#nombres-de-variantes-y-deprecaciones" class="nav-link">Nombres de variantes y deprecaciones</a></li></ul></li><li class="nav-item d-block"><a href="#si-el-mapa-no-se-ve" class="nav-link">Si el mapa no se ve</a></li><li class="nav-item d-block"><a href="#atribución-y-condiciones-de-uso" class="nav-link">Atribución y condiciones de uso</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
         </div>
       </div>
-    </div>
-  </footer>
-  <!-- Footer -->
-<!-- JS, Popper.js, and jQuery -->
-	  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
-  <script src="/leaflet-providersESP/assets/js/chulapa_script.min.js"></script>
-	<!-- start custom scripts to be placed at the bottom of the page -->
-<!-- end custom bottom scripts -->
-	</body>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-6">
+      <div class="container text-center">
+        <nav aria-label="Enlaces del pie de página">
+          <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-2">
+            <li><a class="d-flex" href="https://dieghernan.github.io/" title="dieghernan" aria-label="dieghernan"><i class="fas fa-blog fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://github.com/dieghernan/leaflet-providersESP" title="GitHub" aria-label="GitHub"><i class="fab fa-github fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://orcid.org/0000-0001-8457-4658" title="ORCID" aria-label="ORCID"><i class="fa-brands fa-orcid fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://fosstodon.org/@dhernangomez" title="Mastodon" aria-label="Mastodon"><i class="fa-brands fa-mastodon fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://bsky.app/profile/dieghernan.bsky.social" title="Bluesky" aria-label="Bluesky"><i class="fa-brands fa-square-bluesky fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://x.com/dhernangomez" title="Twitter/X" aria-label="Twitter/X"><i class="fab fa-square-x-twitter fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://stackoverflow.com/users/7877917/dieghernan" title="Stack Overflow" aria-label="Stack Overflow"><i class="fab fa-stack-overflow fs-xl" aria-hidden="true"></i></a></li>
+          </ul>
+        </nav>
+        <p class="mt-2 mb-3">
+          &copy; 2026 dieghernan
+        </p>
+        <!-- Theme attribution -->
+        <p class="chulapa-footer-brand mb-0">
+          Creado con <a href="https://dieghernan.github.io/chulapa2/">el tema de Jekyll <span class="chulapa">chulapa2</span></a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/sidetoc.js"></script>
+    <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
+            data-label="Copiar el código"
+            data-copied="¡Copiado!"
+            data-copied-spoken="Código copiado en el portapapeles"
+            data-failed="No se pudo copiar"
+            data-failed-spoken="No se pudo copiar el código"></script>
+  </body>
 </html>

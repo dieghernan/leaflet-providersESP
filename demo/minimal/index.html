@@ -1,98 +1,117 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-ES" prefix="og: https://ogp.me/ns#">
   <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ejemplo mínimo | Leaflet-providersESP</title>
-<meta name="description" content="Ejemplo de aplicación del plugin">
-<meta name="theme-color" content="#22272e">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://dieghernan.github.io/leaflet-providersESP/demo/minimal/">
-<meta property="og:title" content="Ejemplo mínimo | Leaflet-providersESP">
-<meta property="og:site_name" content="Leaflet-providersESP">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://dieghernan.github.io/leaflet-providersESP/demo/minimal/">
-<meta property="og:description" content="Ejemplo de aplicación del plugin">
-<meta property="og:locale" content="es_ES">
-<meta property="og:image" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@dhernangomez">
-<meta name="twitter:creator" content="@dhernangomez">
-<meta name="twitter:title" content="Ejemplo mínimo | Leaflet-providersESP">
-<meta name="twitter:description" content="Ejemplo de aplicación del plugin">
-<meta name="twitter:image" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg">
-<meta name="twitter:image:alt" content="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.">
-<link rel="icon" type="image/svg+xml" href="/leaflet-providersESP/assets/icon/favicon.svg">
-<link rel="icon" type="image/x-icon" href="/leaflet-providersESP/assets/icon/favicon.ico">
-<link rel="apple-touch-icon" href="/leaflet-providersESP/assets/icon/apple-touch-icon.png">
-  <style>
-    html, body, #map { height: 100%; width: 100%; margin: 0; }
-    .demo-fullscreen { position: absolute; top: 10px; right: 10px; z-index: 1000; display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid #0003; border-radius: 4px; background: white; color: #22272e; }
-    .demo-embedded .leaflet-top.leaflet-right { top: 50px; }
-    .demo-fullscreen:hover { background: #f6f8fa; }
-    .demo-fullscreen:focus-visible { outline: 3px solid #0969da; }
-    .demo-fullscreen[hidden] { display: none; }
-  </style>
-  <link rel="describedby" type="text/plain" href="/leaflet-providersESP/llms.txt">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
-<!-- Author identity and incoming Webmention discovery -->
-<link rel="author" href="https://dieghernan.github.io/">
-<link rel="me" href="https://github.com/dieghernan">
-<link rel="me" href="https://fosstodon.org/@dhernangomez">
-<meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
-<link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
-<link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
-<link rel="icon" type="image/svg+xml" href="/leaflet-providersESP/assets/icon/favicon.svg">
-<!-- start custom head snippets -->
-<!-- insert favicons. use https://realfavicongenerator.net/ -->
-<link rel="apple-touch-icon" sizes="180x180" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-16x16.png">
-<link rel="manifest" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/site.webmanifest">
-<link rel="mask-icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/safari-pinned-tab.svg" color="#ff0000">
-<link rel="shortcut icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon.ico">
-<meta name="apple-mobile-web-app-title" content="leaflet-providersESP">
-<meta name="application-name" content="leaflet-providersESP">
-<meta name="msapplication-TileColor" content="#da532c">
-<meta name="msapplication-config" content="https://dieghernan.github.io/leaflet-providersESP/assets/icon/browserconfig.xml">
-<meta name="theme-color" content="#22272e">
-<!-- Load Leaflet -->
-	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-	<!-- Install leaflet-providersESP -->
-	<script src="/leaflet-providersESP/dist/leaflet-providersESP.min.js"></script>
-<!-- Easy Button -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.css">
-		<script src="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.js"></script>
-<!-- end custom head snippets -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejemplo mínimo | Leaflet-providersESP</title>
+    <meta name="description" content="Ejemplo de aplicación del plugin">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dieghernan.github.io/leaflet-providersESP/demo/minimal/">
+    <meta property="og:title" content="Ejemplo mínimo | Leaflet-providersESP">
+    <meta property="og:site_name" content="Leaflet-providersESP">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dieghernan.github.io/leaflet-providersESP/demo/minimal/">
+    <meta property="og:description" content="Ejemplo de aplicación del plugin">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:image" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dhernangomez">
+    <meta name="twitter:creator" content="@dhernangomez">
+    <meta name="twitter:title" content="Ejemplo mínimo | Leaflet-providersESP">
+    <meta name="twitter:description" content="Ejemplo de aplicación del plugin">
+    <meta name="twitter:image" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg">
+    <meta name="twitter:image:alt" content="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.">
+    <style>
+      html, body, #map { height: 100%; width: 100%; margin: 0; }
+      .demo-fullscreen { position: absolute; top: 10px; right: 10px; z-index: 1000; display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid #0003; border-radius: 4px; background: white; color: #22272e; }
+      .demo-embedded .leaflet-top.leaflet-right { top: 50px; }
+      .demo-fullscreen:hover { background: #f6f8fa; }
+      .demo-fullscreen:focus-visible { outline: 3px solid #0969da; }
+      .demo-fullscreen[hidden] { display: none; }
+    </style>
+    <link rel="describedby" type="text/plain" href="https://dieghernan.github.io/leaflet-providersESP/llms.txt">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
+    <link rel="author" href="https://dieghernan.github.io/">
+    <link rel="me" href="https://github.com/dieghernan">
+    <link rel="me" href="https://fosstodon.org/@dhernangomez">
+    <meta name="fediverse:creator" content="@dhernangomez@fosstodon.org">
+    <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention">
+    <link rel="pingback" href="https://webmention.io/dieghernan.github.io/xmlrpc">
+    <link rel="icon" type="image/svg+xml" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon-16x16.png">
+    <link rel="manifest" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/site.webmanifest">
+    <link rel="mask-icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/safari-pinned-tab.svg" color="#ff0000">
+    <link rel="shortcut icon" href="https://dieghernan.github.io/leaflet-providersESP/assets/icon/favicon.ico">
+    <meta name="apple-mobile-web-app-title" content="leaflet-providersESP">
+    <meta name="application-name" content="leaflet-providersESP">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="https://dieghernan.github.io/leaflet-providersESP/assets/icon/browserconfig.xml">
+    <meta name="theme-color" content="#22272e">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://dieghernan.github.io/leaflet-providersESP/dist/leaflet-providersESP.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.css">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.js"></script>
+
 </head>
- <body class="h-entry">
+
+  <body class="h-entry">
     <a class="u-url" href="https://dieghernan.github.io/leaflet-providersESP/demo/minimal/" hidden></a>
-<span class="p-name d-none" hidden>Ejemplo mínimo</span>
-<span class="p-author h-card d-none" hidden><span class="p-name">dieghernan</span><a class="u-url" href="https://dieghernan.github.io/">dieghernan</a><img class="u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt=""></span>
+<span class="p-name" hidden>Ejemplo mínimo</span>
+
+<span class="p-author h-card" hidden>
+  <span class="p-name">dieghernan</span>
+  <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
+  <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
+  <span class="p-region">Madrid, Spain</span>
+</span>
+
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "@id": "https://dieghernan.github.io/leaflet-providersESP/demo/minimal/#app",
+  
   "author": {
   "@id": "https://dieghernan.github.io/leaflet-providersESP/#author",
+  
   "@type": "Person",
+  
   "name": "Diego Hernangómez",
+  
   "url": "https://dieghernan.github.io/",
+  
   "sameAs": "https://orcid.org/0000-0001-8457-4658"
+  
 }
 ,
   "isBasedOn": {
+  
   "@type": "SoftwareSourceCode",
   "@id": "https://dieghernan.github.io/leaflet-providersESP/#source-code",
+  
+  
+  
+  
   "codeRepository": "https://github.com/dieghernan/leaflet-providersESP",
+  
+  
+  
   "programmingLanguage": "JavaScript",
+  
+  
+  
+  
+  
   "license": "https://opensource.org/licenses/MIT",
+  
+  
   "name": "leaflet-providersESP"
 }
 ,
@@ -101,13 +120,22 @@
   "url": "https://dieghernan.github.io/leaflet-providersESP/demo/minimal/",
   "image": "https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg",
   "inLanguage": "es-ES",
+  
   "applicationCategory": "ReferenceApplication",
+  
   "operatingSystem": "Any",
+  
   "browserRequirements": "Requiere un navegador web con JavaScript habilitado.",
+  
   "isAccessibleForFree": true,
+  
   "offers": {"@type":"Offer","price":0,"priceCurrency":"EUR"}
+  
 }
+
 </script>
+
+
     <a id="demo-fullscreen" class="demo-fullscreen" href="/leaflet-providersESP/demo/minimal/" target="_top" title="Abrir el mapa a toda ventana" aria-label="Abrir el mapa a toda ventana" hidden>
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
     </a>
@@ -117,7 +145,10 @@
 	<script>
 var mymap = L.map('map').setView([40.4166, -3.7038400], 12);
 L.tileLayer.providerESP('IGNBase.Todo').addTo(mymap);
+
 	</script>
-    <script src="/leaflet-providersESP/js/demo-controls.js"></script>
- </body>
+
+
+    <script src="https://dieghernan.github.io/leaflet-providersESP/js/demo-controls.js"></script>
+  </body>
 </html>
