@@ -1,0 +1,63 @@
+/* Shared presentation for the viewer and the layer preview. */
+.map-screen { display: flex; flex-direction: column; height: 100vh; height: 100dvh; margin: 0; overflow: hidden; }
+.map-screen > .chulapa-navbar { flex-shrink: 0; }
+.map-workspace, .map-workspace * { box-sizing: border-box; }
+.map-workspace {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  color: var(--bs-fg-body, #22272e);
+  font: 14px/1.4 var(--bs-body-font-family, system-ui);
+}
+.map-panel {
+  background: var(--bs-bg-body, white);
+  border: 1px solid var(--bs-border-subtle, #ddd);
+  border-radius: var(--bs-radius-2, 5px);
+  box-shadow: var(--bs-box-shadow-sm, 0 0 15px #0003);
+  padding: .5rem;
+}
+.map-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem .5rem; }
+.map-heading h1 { flex: 1 1 10rem; min-width: 0; margin: 0; font-size: 14px; line-height: 1.2; }
+.map-heading a { color: var(--bs-link-color, #0969da); }
+.map-workspace .form-control {
+  --bs-control-min-height: 2rem;
+  --bs-control-font-size: .8125rem;
+  --bs-control-padding-y: .1875rem;
+  --bs-control-padding-x: .5rem;
+  --bs-control-border-color: color-mix(in srgb, var(--bs-border-emphasized) 85%, var(--bs-fg-body));
+  min-height: 2rem;
+}
+.map-workspace .btn-sm {
+  --bs-btn-font-size: .75rem;
+  --bs-btn-padding-x: .5rem;
+  --bs-btn-padding-y: .1875rem;
+  min-height: 1.75rem;
+}
+.map-workspace :focus-visible { outline: 3px solid var(--bs-link-color, #0969da); outline-offset: 2px; }
+.map-layer-badge {
+  flex: none;
+  margin-inline-start: auto;
+  padding: 1px 4px;
+  border-radius: var(--bs-radius-2, 3px);
+  background: var(--bs-bg-2, #e6e9ec);
+  color: var(--bs-fg-2, #4d555c);
+  font-size: 10px;
+  font-weight: 700;
+}
+.is-visible .map-layer-badge, .preview-card:has(input:checked) .map-layer-badge {
+  background: var(--bs-success-bg-subtle, #dceee3);
+  color: var(--bs-success-fg-emphasis, #215d42);
+}
+.map-feedback {
+  margin: 0;
+  padding: .5rem .75rem;
+  background: var(--bs-success-bg-subtle, #e5f1eb);
+  color: var(--bs-success-fg-emphasis, #215a3e);
+  border: 1px solid var(--bs-success-border, #81ab94);
+  border-radius: var(--bs-radius-2, 3px);
+  box-shadow: var(--bs-box-shadow-sm, 0 2px 12px #0003);
+  font-size: 12px;
+  font-weight: 700;
+}
+.map-feedback:empty { display: none; }

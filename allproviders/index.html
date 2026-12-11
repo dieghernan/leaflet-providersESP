@@ -107,9 +107,10 @@
     <meta name="msapplication-config" content="https://dieghernan.github.io/leaflet-providersESP/assets/icon/browserconfig.xml">
     <meta name="theme-color" content="#22272e">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/map-ui.css">
     <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/map-app.css">
   </head>
-  <body class="map-page h-entry" id="body">
+  <body class="map-screen map-page h-entry" id="body">
     <a class="u-url" href="https://dieghernan.github.io/leaflet-providersESP/allproviders/" hidden></a>
 <span class="p-name" hidden>Todas las capas</span>
 
@@ -119,6 +120,48 @@
   <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
   <span class="p-region">Madrid, Spain</span>
 </span>
+
+    <a class="visually-hidden-focusable" href="#viewer-content">Saltar al contenido</a>
+    
+<nav class="chulapa-navbar navbar lg:navbar-expand bg-1 border-bottom" aria-label="Principal">
+  <div class="container">
+    <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/leaflet-providersESP/">
+      <span><i class="fas fa-home me-1" aria-hidden="true"></i> Leaflet-providersESP</span>
+    </a>
+    <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Mostrar u ocultar la navegación">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+            data-more-label="Más">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="primary-menu-title"><span><i class="fas fa-home me-1" aria-hidden="true"></i> Leaflet-providersESP</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar el menú"></button>
+      </div>
+      <div class="drawer-body">
+        <ul class="navbar-nav text-start lg:ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/guia/"><span>Guía de uso</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/capas/"><span>Capas</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/preview/"><span>Vista previa</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/visor/"><span>Visor</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="https://github.com/dieghernan/leaflet-providersESP/blob/main/CHANGELOG.md"><span>Cambios</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="https://github.com/dieghernan/leaflet-providersESP"><span><i class="fab fa-github me-1" aria-hidden="true"></i><span class="lg:d-none" aria-hidden="true">GitHub</span><span class="visually-hidden">GitHub</span></span></a>
+          </li>
+        </ul>
+      </div>
+    </dialog>
+  </div>
+</nav>
 
     <script type="application/ld+json">
 {
@@ -290,45 +333,43 @@
 
 
 
-    <main class="map-app" data-service="">
-  <h1 class="visually-hidden">Todas las capas</h1>
-  <nav class="map-toolbar" aria-label="Navegación del visor">
-    <a href="/leaflet-providersESP/">Inicio</a>
-    <a href="/leaflet-providersESP/guia/">Guía de uso</a>
-    <a href="/leaflet-providersESP/capas/">Referencia de capas</a>
-    <a href="/leaflet-providersESP/preview/">Vista previa y código</a>
-    <button class="map-reset" type="button" data-reset-map title="Recarga la página y restablece las capas, la búsqueda y el mapa">Restablecer vista inicial</button>
-    <span class="fw-bold">leaflet-providersESP · Visor</span>
-  </nav>
-  <details id="viewer-controls" class="viewer-controls" open>
-    <summary>Añadir o quitar capas del selector <span id="registered-count" aria-live="polite" aria-atomic="true"></span></summary>
-    <div class="viewer-controls-content">
-      <div class="ribbon-heading">
-        <div class="ribbon-tabs" role="tablist" aria-label="Tipo de capa">
-          <button id="backgrounds-tab" type="button" role="tab" aria-selected="true" aria-controls="backgrounds-panel" tabindex="0">Fondos</button>
-          <button id="overlays-tab" type="button" role="tab" aria-selected="false" aria-controls="overlays-panel" tabindex="-1">Transparencias</button>
+    <main id="viewer-content" class="map-workspace map-app" tabindex="-1" data-service="">
+  <section class="map-panel viewer-panel">
+    <div class="map-heading">
+  <h1><a href="/leaflet-providersESP/">leaflet-providersESP</a> · Todas las capas</h1>
+  <button class="btn-outline theme-primary btn-sm" type="button" data-reset-map title="Recarga la página y restablece las capas, la búsqueda y el mapa">Restablecer vista inicial</button>
+</div>
+
+    <details id="viewer-controls" class="viewer-controls" open>
+      <summary>Añadir o quitar capas del selector <span id="registered-count" aria-live="polite" aria-atomic="true"></span></summary>
+      <div class="viewer-controls-content">
+        <div class="ribbon-heading">
+          <div class="ribbon-tabs" role="tablist" aria-label="Tipo de capa">
+            <button id="backgrounds-tab" type="button" role="tab" aria-selected="true" aria-controls="backgrounds-panel" tabindex="0">Fondos</button>
+            <button id="overlays-tab" type="button" role="tab" aria-selected="false" aria-controls="overlays-panel" tabindex="-1">Transparencias</button>
+          </div>
+          <div class="ribbon-filters">
+            <label class="visually-hidden" for="layer-search">Buscar capas</label>
+            <input id="layer-search" class="form-control form-control-sm" type="search" placeholder="Buscar capas…">
+            <label class="visually-hidden" for="service-filter">Servicio</label>
+            <select id="service-filter" class="form-control form-control-sm">
+              <option value="">WMS y WMTS</option>
+              <option>WMS</option>
+              <option>WMTS</option>
+            </select>
+          </div>
         </div>
-        <div class="ribbon-filters">
-          <label class="visually-hidden" for="layer-search">Buscar capas</label>
-          <input id="layer-search" type="search" placeholder="Buscar capas…">
-          <label class="visually-hidden" for="service-filter">Servicio</label>
-          <select id="service-filter">
-            <option value="">WMS y WMTS</option>
-            <option>WMS</option>
-            <option>WMTS</option>
-          </select>
-        </div>
+        <ol class="ribbon-help"><li><strong>Marcada = en el selector.</strong> Al añadirla también se activa; los fondos se sustituyen y las transparencias se acumulan.</li><li><strong>Activa = habilitada en el mapa.</strong> Usa el icono de capas apiladas para cambiarla. Puede no tener datos en esta zona o escala.</li></ol>
+        <div id="backgrounds-panel" class="ribbon-panel border border-1 rounded-2 p-2" role="tabpanel" aria-labelledby="backgrounds-tab"></div>
+        <div id="overlays-panel" class="ribbon-panel border border-1 rounded-2 p-2" role="tabpanel" aria-labelledby="overlays-tab" hidden></div>
+        <div class="ribbon-footer"><p id="layer-count" role="status" aria-live="polite"></p><button id="close-ribbon" class="btn-outline theme-primary btn-sm" type="button">Cerrar y ver mapa</button></div>
       </div>
-      <ol class="ribbon-help"><li><strong>Marcada = en el selector.</strong> Al añadirla también se activa; los fondos se sustituyen y las transparencias se acumulan.</li><li><strong>Activa = habilitada en el mapa.</strong> Usa el icono de capas apiladas para cambiarla. Puede no tener datos en esta zona o escala.</li></ol>
-      <div id="backgrounds-panel" class="ribbon-panel border border-1 rounded-2 p-2" role="tabpanel" aria-labelledby="backgrounds-tab"></div>
-      <div id="overlays-panel" class="ribbon-panel border border-1 rounded-2 p-2" role="tabpanel" aria-labelledby="overlays-tab" hidden></div>
-      <div class="ribbon-footer"><p id="layer-count" role="status" aria-live="polite"></p><button id="close-ribbon" type="button">Cerrar y ver mapa</button></div>
-    </div>
-  </details>
+    </details>
+  </section>
   <section class="map-stage" aria-label="Vista del mapa">
     <div id="map" role="region" aria-label="Mapa de España" tabindex="0"></div>
     <div class="map-messages"><p id="tile-status" class="map-status" role="status" aria-live="polite" aria-atomic="true"></p><p id="map-status" class="map-status" role="status" aria-live="polite"></p></div>
-    <p id="layer-feedback" class="layer-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p id="layer-feedback" class="map-feedback layer-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>
 </main>
 
