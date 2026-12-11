@@ -308,10 +308,16 @@
           <button id="backgrounds-tab" type="button" role="tab" aria-selected="true" aria-controls="backgrounds-panel" tabindex="0">Fondos</button>
           <button id="overlays-tab" type="button" role="tab" aria-selected="false" aria-controls="overlays-panel" tabindex="-1">Transparencias</button>
         </div>
-        <label class="visually-hidden" for="layer-search">Buscar capas</label>
-        <input id="layer-search" type="search" placeholder="Buscar capas…">
-        <label class="visually-hidden" for="service-filter">Servicio</label>
-        <select id="service-filter"><option value="">WMS y WMTS</option><option>WMS</option><option>WMTS</option></select>
+        <div class="ribbon-filters">
+          <label class="visually-hidden" for="layer-search">Buscar capas</label>
+          <input id="layer-search" type="search" placeholder="Buscar capas…">
+          <label class="visually-hidden" for="service-filter">Servicio</label>
+          <select id="service-filter">
+            <option value="">WMS y WMTS</option>
+            <option>WMS</option>
+            <option>WMTS</option>
+          </select>
+        </div>
       </div>
       <ol class="ribbon-help"><li><strong>Marcada = en el selector.</strong> Al añadirla también se activa; los fondos se sustituyen y las transparencias se acumulan.</li><li><strong>Activa = habilitada en el mapa.</strong> Usa el icono de capas apiladas para cambiarla. Puede no tener datos en esta zona o escala.</li></ol>
       <div id="backgrounds-panel" class="ribbon-panel" role="tabpanel" aria-labelledby="backgrounds-tab"></div>
