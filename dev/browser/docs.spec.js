@@ -142,12 +142,16 @@ test('open ribbon leaves room for the map controls on small screens', async({ pa
 test('native stack button opens on click and closes explicitly, with Escape or outside click', async({ page }) => {
 	await page.goto('/viewer.html');
 	const toggle = page.locator('.leaflet-control-layers-toggle');
+	const title = page.getByRole('heading', { name: 'Capas del mapa' });
+	await expect(title).toBeHidden();
 	await expect(toggle.locator('.layer-count-badge')).toHaveText('1');
 	await expect(toggle).toHaveCSS('background-image', /layers(?:-2x)?\.png/);
 	await toggle.hover();
 	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 	await toggle.click();
 	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+	await expect(title).toBeVisible();
+	await expect(page.getByRole('region', { name: 'Capas del mapa' })).toBeVisible();
 	await page.getByRole('button', { name: 'Cerrar capas',
 		exact: true }).click();
 	await expect(toggle).toBeFocused();
@@ -253,8 +257,22 @@ test('geolocation runs only on demand and handles success and permission denial'
 	await page.goto('/viewer.html');
 	expect(await page.evaluate(() => window.locationCalls)).toBe(0);
 	await page.locator('#locate').click();
-	await expect(page.locator('#map-status')).toHaveText('Ubicación encontrada.');
+	const status = page.locator('#map-status');
+	await expect(status).toHaveText('Ubicación encontrada.');
 	expect(await page.evaluate(() => window.locationCalls)).toBe(1);
+
+	await page.setViewportSize({ width: 320,
+		height: 568 });
+	const attribution = page.locator('.leaflet-control-attribution');
+	await attribution.evaluate((node) => {
+		node.append(' | Instituto Geográfico Nacional · Centro Nacional de Información Geográfica · Cartografía de referencia');
+	});
+	await expect.poll(async() => {
+		const credits = await attribution.boundingBox();
+		const message = await status.boundingBox();
+		return credits.y - (message.y + message.height);
+	}).toBeGreaterThanOrEqual(5);
+
 	await page.evaluate(() => {
 		navigator.geolocation.getCurrentPosition = (success, failure) => failure({ code: 1 });
 	});
