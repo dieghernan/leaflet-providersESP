@@ -1,8 +1,8 @@
 <a class="preview-skip" href="#preview-search">Ir a las capas</a>
-<main id="preview-content" tabindex="-1">
+<main id="preview-content" class="map-workspace" tabindex="-1">
   <div id="preview-map" role="region" aria-label="Mapa de España con las capas seleccionadas" tabindex="0"></div>
-  <section id="preview-info" aria-label="Código de las capas activas">
-    <div class="preview-title-row"><h1><a href="{{ '/' | relative_url }}">leaflet-providersESP</a> · Vista previa</h1><button type="button" data-reset-map title="Recarga la página y restablece las capas, la búsqueda y el mapa">Restablecer vista inicial</button></div>
+  <section id="preview-info" class="map-panel" aria-label="Código de las capas activas">
+    {% include map-heading.html title='Vista previa' %}
     <p>Miniaturas de todas las capas disponibles, sincronizadas con el mapa.</p>
     <p id="preview-load-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <details id="preview-code" open>
@@ -10,21 +10,21 @@
       <p id="preview-base-active"></p>
       <p class="preview-load-note">Una capa activa puede no tener datos en esta zona o escala.</p>
       <section class="preview-code-block" aria-labelledby="plugin-heading">
-        <div class="preview-code-heading"><h2 id="plugin-heading">Con el plugin</h2><button id="preview-copy-plugin" type="button" aria-label="Copiar código con plugin">Copiar código con plugin</button></div>
+        <div class="preview-code-heading"><h2 id="plugin-heading">Con el plugin</h2><button id="preview-copy-plugin" class="btn-outline theme-primary btn-sm" type="button" aria-label="Copiar código con plugin">Copiar código con plugin</button></div>
         <pre tabindex="0" aria-label="Código con plugin"><code id="preview-plugin"></code></pre>
       </section>
       <section class="preview-code-block" aria-labelledby="native-heading">
-        <div class="preview-code-heading"><h2 id="native-heading">Sin el plugin · JavaScript</h2><button id="preview-copy" type="button" aria-label="Copiar código sin plugin">Copiar código sin plugin</button></div>
+        <div class="preview-code-heading"><h2 id="native-heading">Sin el plugin · JavaScript</h2><button id="preview-copy" class="btn-outline theme-primary btn-sm" type="button" aria-label="Copiar código sin plugin">Copiar código sin plugin</button></div>
         <pre tabindex="0" aria-label="Código sin plugin"><code id="preview-native"></code></pre>
       </section>
     </details>
   </section>
-  <aside id="preview-layers" aria-label="Capas disponibles">
-    <label for="preview-search">Buscar capa</label>
-    <input id="preview-search" type="search" placeholder="IGN, PNOA, IDErioja…">
+  <aside id="preview-layers" class="map-panel" aria-label="Capas disponibles">
+    <label for="preview-search">Buscar capas</label>
+    <input id="preview-search" class="form-control form-control-sm" type="search" placeholder="Buscar capas…">
     <p id="preview-count" role="status" aria-live="polite"></p>
-    <div id="preview-empty" hidden><p role="status" aria-live="polite">No se han encontrado capas con ese nombre.</p><p>Prueba con otro nombre o borra la búsqueda para ver todas las capas.</p><button id="preview-clear-search" type="button">Borrar búsqueda</button></div>
+    <div id="preview-empty" hidden><p role="status" aria-live="polite">No se han encontrado capas con ese nombre.</p><p>Prueba con otro nombre o borra la búsqueda para ver todas las capas.</p><button id="preview-clear-search" class="btn-outline theme-primary btn-sm" type="button">Borrar búsqueda</button></div>
     <div id="preview-list"></div>
   </aside>
-  <span id="preview-status" role="status" aria-live="polite" aria-atomic="true"></span>
+  <span id="preview-status" class="map-feedback" role="status" aria-live="polite" aria-atomic="true"></span>
 </main>

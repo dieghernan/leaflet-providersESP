@@ -138,7 +138,7 @@
 		const label = document.createElement('label'); label.className = 'ribbon-layer'; label.title = entry.name;
 		const input = document.createElement('input'); input.type = 'checkbox'; input.setAttribute('aria-label', 'Incluir ' + entry.name); entry.input = input;
 		const name = document.createElement('span'); name.textContent = entry.name;
-		const visible = document.createElement('small'); visible.className = 'layer-visible'; visible.id = 'membership-' + entries.indexOf(entry); visible.hidden = true; entry.visible = visible; input.setAttribute('aria-describedby', visible.id);
+		const visible = document.createElement('small'); visible.className = 'map-layer-badge layer-visible'; visible.id = 'membership-' + entries.indexOf(entry); visible.hidden = true; entry.visible = visible; input.setAttribute('aria-describedby', visible.id);
 		label.append(input, name, visible); entry.row = label;
 		const opacityControl = document.createElement('label'); opacityControl.className = 'layer-opacity'; opacityControl.hidden = true;
 		const opacity = document.createElement('input'); opacity.type = 'range'; opacity.min = '0'; opacity.max = '100'; opacity.step = '5'; opacity.value = String(Math.round((providerOpts(entry.name).options.opacity ?? 1) * 100));

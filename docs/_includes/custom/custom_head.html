@@ -31,6 +31,7 @@
     <script src="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.js"></script>
 {%- elsif page.layout == 'map-app' or page.layout == 'preview' %}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="{{ '/assets/css/map-ui.css' | absolute_url }}">
     {%- if page.layout == 'map-app' %}
     <link rel="stylesheet" href="{{ '/assets/css/map-app.css' | absolute_url }}">
     {%- else %}

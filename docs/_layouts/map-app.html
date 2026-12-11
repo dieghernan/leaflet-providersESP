@@ -3,8 +3,10 @@
 <!doctype html>
 <html lang="{{ page_language | escape }}" data-bs-theme="{{ main_mode }}" prefix="og: https://ogp.me/ns#">
   {% include head.html %}
-  <body class="map-page h-entry" id="body">
+  <body class="map-screen map-page h-entry" id="body">
     {% include custom/page-identity.html %}
+    <a class="visually-hidden-focusable" href="#viewer-content">{{ ui.skip_to_content | escape }}</a>
+    {% include navbar.html %}
     {% include map-application.html %}
     {% include map-app.html %}
     <script src="{{ '/js/reset-map.js' | absolute_url }}"></script>

@@ -156,7 +156,7 @@
 			input.setAttribute('aria-describedby', tileStatus.id);
 			input.addEventListener('change', () => choose(entry));
 			const name = document.createElement('span'); name.className = 'preview-name'; name.textContent = entry.name; caption.title = entry.name;
-			const indicator = document.createElement('span'); indicator.className = 'preview-active'; indicator.textContent = 'Activa'; indicator.setAttribute('aria-hidden', 'true');
+			const indicator = document.createElement('span'); indicator.className = 'map-layer-badge preview-active'; indicator.textContent = 'Activa'; indicator.setAttribute('aria-hidden', 'true');
 			caption.append(input, name, indicator); card.append(canvas, tileStatus, caption); list.append(card); entry.card = card;
 			observer.observe(card);
 		}
