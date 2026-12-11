@@ -164,8 +164,9 @@ El número sobre el icono indica cuántas capas hay en el selector. La etiqueta
 que está disponible, pero desactivada. Ninguna de las dos etiquetas garantiza
 que haya datos en la zona o escala actual. Los avisos **Cargando** y **Error de
 carga** describen las peticiones de teselas, tanto en el visor como en la vista
-previa. En móvil, la franja comienza cerrada. Puedes abrirla y usar **Cerrar y
-ver mapa** para colapsarla sin cambiar tu selección.
+previa. La franja comienza plegada. Selecciona **Añadir o quitar capas del
+selector** para abrirla o plegarla. En móvil también puedes usar **Cerrar y ver
+mapa** para plegarla. Tu selección se conserva.
 
 El botón **Localizarme**, junto al zoom, solicita tu ubicación únicamente al
 pulsarlo. Para comparar miniaturas y copiar código con o sin el plugin, usa la

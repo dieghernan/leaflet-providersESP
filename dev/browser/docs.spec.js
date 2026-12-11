@@ -3,6 +3,7 @@ const tile = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQV
 
 test('opacity supports keyboard input and preserves its value when a layer is added again', async({ page }) => {
 	await page.goto('/viewer.html');
+	await page.locator('#viewer-controls summary').click();
 	await page.locator('#layer-search').fill('IGNBase.Todo');
 	const slider = page.getByRole('slider', { name: 'Opacidad de IGNBase.Todo',
 		exact: true });
@@ -32,6 +33,7 @@ test('ribbon activates layers, replaces backgrounds and accumulates transparenci
 	await page.goto('/viewer.html');
 	await expect(page.locator('#registered-count')).toContainText('1 en el selector');
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(1);
+	await page.locator('#viewer-controls summary').click();
 	await page.locator('#layer-search').fill('IGNBase.Gris');
 	await page.getByRole('checkbox', { name: 'Incluir IGNBase.Gris',
 		exact: true }).check();
@@ -86,27 +88,29 @@ test('ribbon activates layers, replaces backgrounds and accumulates transparenci
 	expect(errors).toEqual([]);
 });
 
-test('ribbon collapses to give space to the map on mobile and landscape', async({ page }) => {
-	for (const size of [
+test('the ribbon starts folded and can be opened and closed at every viewport', async({ page }) => {
+	for (const viewport of [
 		{ width: 390,
 			height: 844 }, { width: 844,
-			height: 390 }
+			height: 390 }, { width: 1440,
+			height: 900 }
 	]) {
-		await page.setViewportSize(size);
+		await page.setViewportSize(viewport);
 		await page.goto('/viewer.html');
-		if (size.width <= 600) {
-			await expect(page.locator('#layer-search')).not.toBeVisible();
-			await page.locator('#viewer-controls summary').click();
-		}
-		const before = await page.locator('#map').boundingBox();
-		await page.locator('#viewer-controls summary').click();
-		await expect(page.locator('#layer-search')).not.toBeVisible();
-		const after = await page.locator('#map').boundingBox();
-		expect(after.height).toBeGreaterThan(before.height + 50);
-		expect(after.height).toBeGreaterThan(size.height - 100);
-		expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight)).toBe(true);
-		await expect(page.getByRole('button', { name: 'Localizarme',
-			exact: true })).toBeVisible();
+		const ribbon = page.locator('#viewer-controls');
+		const summary = ribbon.locator('summary');
+		const map = page.locator('#map');
+		await expect(ribbon).toHaveJSProperty('open', false);
+		await expect(page.locator('#layer-search')).toBeHidden();
+		const folded = await map.boundingBox();
+		await summary.press('Enter');
+		await expect(page.locator('#layer-search')).toBeVisible();
+		const open = await map.boundingBox();
+		expect(open.height).toBeLessThan(folded.height);
+		await summary.press('Enter');
+		await expect(ribbon).toHaveJSProperty('open', false);
+		await expect(page.locator('#layer-search')).toBeHidden();
+		expect((await map.boundingBox()).height).toBeCloseTo(folded.height);
 	}
 });
 
@@ -119,7 +123,7 @@ test('open ribbon leaves room for the map controls on small screens', async({ pa
 		await page.setViewportSize(viewport);
 		await page.goto('/viewer.html');
 		const ribbon = page.locator('#viewer-controls');
-		if (await ribbon.getAttribute('open') === null) await ribbon.locator('summary').click();
+		await ribbon.locator('summary').click();
 
 		const search = await page.locator('#layer-search').boundingBox();
 		const service = await page.locator('#service-filter').boundingBox();
@@ -163,7 +167,7 @@ test('native stack button opens on click and closes explicitly, with Escape or o
 	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 	await page.keyboard.press('Enter');
 	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-	await page.locator('#layer-search').click();
+	await page.locator('.map-heading h1').click();
 	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
@@ -171,6 +175,7 @@ test('registration feedback is temporary and visible state follows Leaflet indep
 	await page.goto('/viewer.html');
 	const count = page.locator('#registered-count');
 	await expect(count).toHaveAttribute('aria-live', 'polite');
+	await page.locator('#viewer-controls summary').click();
 	await page.locator('#layer-search').fill('IGNBase.Gris');
 	const include = page.getByRole('checkbox', { name: 'Incluir IGNBase.Gris',
 		exact: true });
@@ -224,6 +229,7 @@ test('mobile ribbon close button preserves selection and returns focus to its su
 
 test('service filters and keyboard tabs preserve registered layers', async({ page }) => {
 	await page.goto('/wms.html');
+	await page.locator('#viewer-controls summary').click();
 	await expect(page.locator('#service-filter')).toHaveValue('WMS');
 	await expect(page.getByRole('checkbox', { name: 'Incluir IGNBase.Todo',
 		exact: true })).not.toBeVisible();
@@ -238,6 +244,7 @@ test('service filters and keyboard tabs preserve registered layers', async({ pag
 	await expect(page.locator('#registered-count')).toContainText('2 en el selector');
 	await expect(page.locator('.leaflet-control-layers label').filter({ hasText: /^\s*UnidadesAdm.Limites\s*$/ })).toHaveCount(1);
 	await page.goto('/wmts.html');
+	await page.locator('#viewer-controls summary').click();
 	await expect(page.locator('#service-filter')).toHaveValue('WMTS');
 	await expect(page.getByRole('checkbox', { name: 'Incluir IGNBase.Todo',
 		exact: true })).toBeVisible();

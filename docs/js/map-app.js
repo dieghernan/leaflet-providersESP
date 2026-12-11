@@ -173,10 +173,9 @@
 	}
 	map.on('layeradd layerremove', renderLayerStates);
 	const ribbon = document.getElementById('viewer-controls');
-	ribbon.open = !window.matchMedia('(max-width: 600px)').matches;
 	document.getElementById('close-ribbon').addEventListener('click', () => {
-		document.getElementById('viewer-controls').open = false;
-		document.querySelector('#viewer-controls summary').focus();
+		ribbon.open = false;
+		ribbon.querySelector('summary').focus();
 	});
 	function filter() {
 		for (const entry of entries) {

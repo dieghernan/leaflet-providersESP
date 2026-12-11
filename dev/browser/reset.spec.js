@@ -35,6 +35,7 @@ test('viewer reset restores layers, map, filters and controls even during an add
 	await page.locator('#locate').click();
 	await expect(page.locator('#map-status')).toHaveText('Ubicación encontrada.');
 	await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(1);
+	await page.locator('#viewer-controls summary').click();
 	await page.locator('#layer-search').fill('IGNBase.Gris');
 	await page.getByRole('checkbox', { name: 'Incluir IGNBase.Gris',
 		exact: true }).check();
@@ -49,6 +50,8 @@ test('viewer reset restores layers, map, filters and controls even during an add
 	await expect(page.locator('#address-form')).toHaveAttribute('aria-busy', 'true');
 	await reset(page);
 	await expect(page.locator('#registered-count')).toContainText('1 en el selector');
+	await expect(page.locator('#viewer-controls')).toHaveJSProperty('open', false);
+	await page.locator('#viewer-controls summary').click();
 	await expect(page.locator('#layer-search')).toHaveValue('');
 	await expect(page.locator('#service-filter')).toHaveValue('');
 	await expect(page.locator('#backgrounds-tab')).toHaveAttribute('aria-selected', 'true');

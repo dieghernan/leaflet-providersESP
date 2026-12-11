@@ -29,7 +29,7 @@ test('address control opens rightwards on click and closes with its button or Es
 		exact: true }).click();
 	await expect(toggle).toBeFocused();
 	await toggle.click();
-	await page.locator('#layer-search').click();
+	await page.locator('.map-heading h1').click();
 	await expect(page.locator('#address-panel')).not.toBeVisible();
 });
 
