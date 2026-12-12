@@ -207,8 +207,11 @@
 		const bottomInset = Math.max(0, window.innerHeight - vh - offsetTop);
 		catalog.style.setProperty('--catalog-viewport-height', vh + 'px');
 		catalog.style.setProperty('--catalog-viewport-bottom', bottomInset + 'px');
-		// Keyboard is likely open when the visual viewport is much smaller than the layout viewport.
-		const keyboardOpen = catalog.open && vh < window.innerHeight * 0.8;
+		// Undo pinch zoom and keep the panel expanded through the keyboard's closing animation.
+		const visibleRatio = vh * viewport.scale / window.innerHeight;
+		const keyboardOpening = document.activeElement === search && visibleRatio < 0.8;
+		const viewportStillReduced = catalog.classList.contains('keyboard-open') && visibleRatio < 0.95;
+		const keyboardOpen = catalog.open && compact.matches && (keyboardOpening || viewportStillReduced);
 		catalog.classList.toggle('keyboard-open', keyboardOpen);
 	}
 
@@ -261,16 +264,13 @@
 	});
 	viewport?.addEventListener('resize', fitCatalog);
 	viewport?.addEventListener('scroll', fitCatalog);
-	// Refit when the search field is focused (keyboard opens) or blurred (keyboard closes).
 	search.addEventListener('focus', () => {
 		fitCatalog();
 		requestAnimationFrame(() => {
 			fitCatalog();
-			search.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+			search.scrollIntoView({ block: 'nearest',
+				inline: 'nearest' });
 		});
-	});
-	search.addEventListener('blur', () => {
-		window.setTimeout(fitCatalog, 180);
 	});
 	map.on('layeradd layerremove', () => {
 		renderLayerStates();

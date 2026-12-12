@@ -139,6 +139,43 @@ test('the catalog opens beside the map on desktop and overlays it on compact scr
 	}
 });
 
+test('the mobile catalog expands for the keyboard and keeps its height until the viewport recovers', async({ page }) => {
+	await page.setViewportSize({ width: 390,
+		height: 844 });
+	await page.goto('/viewer.html');
+	await page.locator('#catalog-toggle').click();
+	const catalog = page.locator('#viewer-controls');
+	const close = page.locator('#close-catalog');
+	const search = page.locator('#layer-search');
+	const resizeVisualViewport = (height, scale = 1) => page.evaluate(([height, scale]) => {
+		const viewport = window.visualViewport;
+		Object.defineProperties(viewport, {
+			height: { configurable: true,
+				value: height },
+			scale: { configurable: true,
+				value: scale }
+		});
+		viewport.dispatchEvent(new Event('resize'));
+	}, [height, scale]);
+
+	await expect(close).toBeFocused();
+	await resizeVisualViewport(470);
+	await expect(catalog).toHaveCSS('height', '422px');
+	await resizeVisualViewport(844);
+	await search.focus();
+	await resizeVisualViewport(422, 2);
+	await expect(catalog).not.toHaveClass(/keyboard-open/);
+
+	await resizeVisualViewport(470);
+	await expect(catalog).toHaveCSS('height', '470px');
+	await close.focus();
+	await expect(close).toBeFocused();
+	await resizeVisualViewport(735);
+	await expect(catalog).toHaveCSS('height', '735px');
+	await resizeVisualViewport(844);
+	await expect(catalog).toHaveCSS('height', '422px');
+});
+
 test('the catalog switches between layers already in the native selector', async({ page }) => {
 	await page.goto('/viewer.html');
 	await page.locator('#catalog-toggle').click();
