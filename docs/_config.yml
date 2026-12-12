@@ -1,27 +1,16 @@
-# Sitio del proyecto. Compilar con docs/ como directorio de trabajo.
-remote_theme: dieghernan/chulapa2
-repository: dieghernan/leaflet-providersESP
-url: https://dieghernan.github.io
-baseurl: /leaflet-providersESP
+# Configuración de Leaflet-providersESP con Chulapa2. Compilar desde docs/.
+# https://dieghernan.github.io/chulapa2/docs/configuration
 
-lang: es-ES
-social_locale: es_ES
-timezone: Europe/Madrid
+# =============================================================================
+# 1. Identidad del sitio
+# =============================================================================
+
 title: Leaflet-providersESP
-title_separator: '|'
-subtitle: Cartografía pública de España para Leaflet
 description: >-
   Mapas base, ortofotos y capas WMS y WMTS de organismos públicos de España para Leaflet. Explora proveedores y copia el código para tu mapa.
-
-social_image: /assets/social-preview.jpg
-social_image_alt: Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.
-social_image_width: 1200
-social_image_height: 630
-social_image_type: image/jpeg
-
-x_handle: dhernangomez
-fa_version: 7
-gtag_id: G-B7DT123587
+subtitle: Cartografía pública de España para Leaflet
+title_separator: '|'
+lang: es-ES
 
 author:
   name: dieghernan
@@ -31,47 +20,35 @@ author:
   x_handle: dhernangomez
   links:
     - url: https://dieghernan.github.io/
-      icon: fas fa-blog
+      icon: bi bi-journal-text
       label: Web personal
     - url: https://github.com/dieghernan
-      icon: fab fa-github
+      icon: bi bi-github
       label: GitHub
     - url: https://orcid.org/0000-0001-8457-4658
       icon: fa-brands fa-orcid
       label: ORCID
     - url: https://fosstodon.org/@dhernangomez
-      icon: fa-brands fa-mastodon
+      icon: bi bi-mastodon
       label: Mastodon
     - url: https://bsky.app/profile/dieghernan.bsky.social
-      icon: fa-brands fa-square-bluesky
+      icon: bi bi-bluesky
       label: Bluesky
     - url: https://x.com/dhernangomez
-      icon: fab fa-square-x-twitter
+      icon: bi bi-twitter-x
       label: Twitter/X
     - url: https://stackoverflow.com/users/7877917/dieghernan
-      icon: fab fa-stack-overflow
+      icon: bi bi-stack-overflow
       label: Stack Overflow
 
-publisher:
-  type: Person
-  name: dieghernan
-  url: https://dieghernan.github.io/
-  image: https://dieghernan.github.io/assets/img/site/avatar.png
-
-google_fonts:
-  - url: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap
-  - url: https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap
-
-chulapa-skin:
-  skin: gitdev
-  vars:
-    font-mono: Fira Code
-  highlight: github
+# =============================================================================
+# 2. Navegación y apariencia
+# =============================================================================
 
 navbar:
   expand: lg
   brand:
-    title: '<i class="fas fa-home me-1" aria-hidden="true"></i> Leaflet-providersESP'
+    title: '<i class="bi bi-house-fill me-1" aria-hidden="true"></i> Leaflet-providersESP'
 
   nav:
     - title: Guía de uso
@@ -84,27 +61,68 @@ navbar:
       url: /visor/
     - title: Cambios
       url: https://github.com/dieghernan/leaflet-providersESP/blob/main/CHANGELOG.md
-    - title: <i class="fab fa-github me-1" aria-hidden="true"></i><span class="lg:d-none" aria-hidden="true">GitHub</span><span class="visually-hidden">GitHub</span>
+    - title: <i class="bi bi-github me-1" aria-hidden="true"></i><span class="lg:d-none" aria-hidden="true">GitHub</span><span class="visually-hidden">GitHub</span>
       url: https://github.com/dieghernan/leaflet-providersESP
 
 footer:
   links:
-  - label: Blog
-    url:   https://dieghernan.github.io/
-    icon:  bi bi-journal-text
-  - label: GitHub
-    icon:  bi bi-github
-    url:   https://github.com/dieghernan/
-  - url:   https://x.com/dhernangomez
-    icon:  bi bi-twitter-x
-    label: Twitter/X
-  - url:   https://fosstodon.org/@dhernangomez
-    icon:  bi bi-mastodon
-    label: Mastodon
-  - url:   https://bsky.app/profile/dieghernan.bsky.social
-    icon:  bi bi-bluesky
-    label: Bluesky
+    - label: Blog
+      url: https://dieghernan.github.io/
+      icon: bi bi-journal-text
+    - label: GitHub
+      icon: bi bi-github
+      url: https://github.com/dieghernan/
+    - url: https://x.com/dhernangomez
+      icon: bi bi-twitter-x
+      label: Twitter/X
+    - url: https://fosstodon.org/@dhernangomez
+      icon: bi bi-mastodon
+      label: Mastodon
+    - url: https://bsky.app/profile/dieghernan.bsky.social
+      icon: bi bi-bluesky
+      label: Bluesky
 
+google_fonts:
+  - url: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap
+  - url: https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap
+
+chulapa-skin:
+  skin: gitdev
+  vars:
+    font-mono: Fira Code
+  highlight: github
+
+# =============================================================================
+# 3. Configuración avanzada
+# =============================================================================
+
+remote_theme: dieghernan/chulapa2
+repository: dieghernan/leaflet-providersESP
+url: https://dieghernan.github.io
+baseurl: /leaflet-providersESP
+timezone: Europe/Madrid
+
+# Metadatos para compartir y datos estructurados.
+x_handle: dhernangomez
+social_image: /assets/social-preview.jpg
+social_image_alt: Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica.
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/jpeg
+social_locale: es_ES
+publisher:
+  type: Person
+  name: dieghernan
+  url: https://dieghernan.github.io/
+  image: https://dieghernan.github.io/assets/img/site/avatar.png
+
+# Font Awesome proporciona el icono de ORCID.
+fa_version: 7
+
+# Analítica.
+gtag_id: G-B7DT123587
+
+# Valores predeterminados de las páginas.
 defaults:
   - scope:
       path: ""
@@ -117,6 +135,7 @@ defaults:
       include_on_search: false
       include_on_feed: false
 
+# Jekyll.
 plugins:
   - jekyll-remote-theme
   - jekyll-github-metadata
