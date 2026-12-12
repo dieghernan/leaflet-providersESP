@@ -1,32 +1,35 @@
 <main id="viewer-content" class="map-workspace map-app" tabindex="-1" data-service="{{ page.map_service | default: '' }}">
-  <section class="map-panel viewer-panel">
-    {% include map-heading.html title=page.title %}
-    <details id="viewer-controls" class="viewer-controls">
-      <summary>Añadir o quitar capas del selector <span id="registered-count" aria-live="polite" aria-atomic="true"></span></summary>
-      <div class="viewer-controls-content">
-        <div class="ribbon-heading">
-          <div class="ribbon-tabs" role="tablist" aria-label="Tipo de capa">
-            <button id="backgrounds-tab" type="button" role="tab" aria-selected="true" aria-controls="backgrounds-panel" tabindex="0">Fondos</button>
-            <button id="overlays-tab" type="button" role="tab" aria-selected="false" aria-controls="overlays-panel" tabindex="-1">Transparencias</button>
-          </div>
-          <div class="ribbon-filters">
-            <label class="visually-hidden" for="layer-search">Buscar capas</label>
-            <input id="layer-search" class="form-control form-control-sm" type="search" placeholder="Buscar capas…">
-            <label class="visually-hidden" for="service-filter">Servicio</label>
-            <select id="service-filter" class="form-control form-control-sm">
-              <option value="">WMS y WMTS</option>
-              <option>WMS</option>
-              <option>WMTS</option>
-            </select>
-          </div>
-        </div>
-        <ol class="ribbon-help"><li><strong>Marcada = en el selector.</strong> Al añadirla también se activa; los fondos se sustituyen y las transparencias se acumulan.</li><li><strong>Activa = habilitada en el mapa.</strong> Usa el icono de capas apiladas para cambiarla. Puede no tener datos en esta zona o escala.</li></ol>
-        <div id="backgrounds-panel" class="ribbon-panel border border-1 rounded-2 p-2" role="tabpanel" aria-labelledby="backgrounds-tab"></div>
-        <div id="overlays-panel" class="ribbon-panel border border-1 rounded-2 p-2" role="tabpanel" aria-labelledby="overlays-tab" hidden></div>
-        <div class="ribbon-footer"><p id="layer-count" role="status" aria-live="polite"></p><button id="close-ribbon" class="btn-outline theme-primary btn-sm" type="button">Cerrar y ver mapa</button></div>
+  <header class="viewer-toolbar">
+    <h1>{{ page.title | escape }}</h1>
+    <button id="catalog-toggle" class="btn-solid theme-primary btn-sm" type="button" aria-expanded="false" aria-controls="viewer-controls">Capas</button>
+    <button class="btn-outline theme-primary btn-sm" type="button" data-reset-map aria-label="Restablecer vista inicial" title="Restablecer vista inicial">Restablecer</button>
+  </header>
+  <dialog id="viewer-controls" class="layer-catalog" aria-labelledby="catalog-title">
+    <header class="catalog-header">
+      <div>
+        <h2 id="catalog-title">Catálogo de capas</h2>
+        <p id="registered-count" aria-live="polite" aria-atomic="true"></p>
       </div>
-    </details>
-  </section>
+      <button id="close-catalog" class="btn-outline theme-primary btn-sm" type="button" autofocus>Volver al mapa</button>
+    </header>
+    <div class="catalog-tabs" role="tablist" aria-label="Tipo de capa">
+      <button id="backgrounds-tab" type="button" role="tab" aria-selected="true" aria-controls="backgrounds-panel" tabindex="0">Fondos</button>
+      <button id="overlays-tab" type="button" role="tab" aria-selected="false" aria-controls="overlays-panel" tabindex="-1">Transparencias</button>
+    </div>
+    <div class="catalog-filters">
+      <label class="visually-hidden" for="layer-search">Buscar capas</label>
+      <input id="layer-search" class="form-control form-control-sm" type="search" placeholder="Buscar capas…">
+      <label class="visually-hidden" for="service-filter">Servicio</label>
+      <select id="service-filter" class="form-control form-control-sm">
+        <option value="">WMS y WMTS</option>
+        <option>WMS</option>
+        <option>WMTS</option>
+      </select>
+    </div>
+    <p id="layer-count" role="status" aria-live="polite"></p>
+    <div id="backgrounds-panel" class="catalog-list" role="tabpanel" aria-labelledby="backgrounds-tab"></div>
+    <div id="overlays-panel" class="catalog-list" role="tabpanel" aria-labelledby="overlays-tab" hidden></div>
+  </dialog>
   <section class="map-stage" aria-label="Vista del mapa">
     <div id="map" role="region" aria-label="Mapa de España" tabindex="0"></div>
     <div class="map-messages"><p id="tile-status" class="map-status" role="status" aria-live="polite" aria-atomic="true"></p><p id="map-status" class="map-status" role="status" aria-live="polite"></p></div>

@@ -35,7 +35,7 @@ test('viewer reset restores layers, map, filters and controls even during an add
 	await page.locator('#locate').click();
 	await expect(page.locator('#map-status')).toHaveText('Ubicación encontrada.');
 	await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(1);
-	await page.locator('#viewer-controls summary').click();
+	await page.locator('#catalog-toggle').click();
 	await page.locator('#layer-search').fill('IGNBase.Gris');
 	await page.getByRole('checkbox', { name: 'Incluir IGNBase.Gris',
 		exact: true }).check();
@@ -51,11 +51,11 @@ test('viewer reset restores layers, map, filters and controls even during an add
 	await reset(page);
 	await expect(page.locator('#registered-count')).toContainText('1 en el selector');
 	await expect(page.locator('#viewer-controls')).toHaveJSProperty('open', false);
-	await page.locator('#viewer-controls summary').click();
+	await page.locator('#catalog-toggle').click();
 	await expect(page.locator('#layer-search')).toHaveValue('');
 	await expect(page.locator('#service-filter')).toHaveValue('');
 	await expect(page.locator('#backgrounds-tab')).toHaveAttribute('aria-selected', 'true');
-	await expect(page.locator('.ribbon-layer input:checked')).toHaveCount(1);
+	await expect(page.locator('.catalog-layer input:checked')).toHaveCount(1);
 	await expect(page.getByRole('checkbox', { name: 'Incluir IGNBase.Todo',
 		exact: true })).toBeChecked();
 	await expect(page.locator('#address-panel')).not.toBeVisible();
@@ -103,18 +103,19 @@ test('preview reset clears URL filtering, selected layers and code panel state',
 	await expect(page.locator('#preview-base-active')).toHaveText('Fondo activo: IGNBase.Gris');
 });
 
-test('reset keeps the current service page and mobile ribbon defaults', async({ page }) => {
+test('reset keeps the current service page and mobile catalog defaults', async({ page }) => {
 	await page.setViewportSize({ width: 390,
 		height: 844 });
 	for (const service of ['wms', 'wmts']) {
 		await page.goto('/' + service + '.html');
-		await page.locator('#viewer-controls summary').click();
+		await page.locator('#catalog-toggle').click();
 		await page.locator('#service-filter').selectOption('');
 		await page.locator('#layer-search').fill('IGN');
+		await page.locator('#close-catalog').click();
 		await reset(page);
 		expect(new URL(page.url()).pathname).toBe('/' + service + '.html');
 		await expect(page.locator('#layer-search')).not.toBeVisible();
-		await page.locator('#viewer-controls summary').click();
+		await page.locator('#catalog-toggle').click();
 		await expect(page.locator('#service-filter')).toHaveValue(service.toUpperCase());
 		await expect(page.locator('#layer-search')).toHaveValue('');
 	}

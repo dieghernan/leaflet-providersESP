@@ -3,7 +3,7 @@ const tile = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQV
 
 test('opacity supports keyboard input and preserves its value when a layer is added again', async({ page }) => {
 	await page.goto('/viewer.html');
-	await page.locator('#viewer-controls summary').click();
+	await page.locator('#catalog-toggle').click();
 	await page.locator('#layer-search').fill('IGNBase.Todo');
 	const slider = page.getByRole('slider', { name: 'Opacidad de IGNBase.Todo',
 		exact: true });
@@ -27,13 +27,13 @@ test.beforeEach(async({ page }, testInfo) => {
 		body: tile }));
 });
 
-test('ribbon activates layers, replaces backgrounds and accumulates transparencies', async({ page }) => {
+test('catalog adds and activates layers, replaces backgrounds and accumulates transparencies', async({ page }) => {
 	const errors = [];
 	page.on('pageerror', (error) => errors.push(error.message));
 	await page.goto('/viewer.html');
 	await expect(page.locator('#registered-count')).toContainText('1 en el selector');
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(1);
-	await page.locator('#viewer-controls summary').click();
+	await page.locator('#catalog-toggle').click();
 	await page.locator('#layer-search').fill('IGNBase.Gris');
 	await page.getByRole('checkbox', { name: 'Incluir IGNBase.Gris',
 		exact: true }).check();
@@ -88,59 +88,73 @@ test('ribbon activates layers, replaces backgrounds and accumulates transparenci
 	expect(errors).toEqual([]);
 });
 
-test('the ribbon starts folded and can be opened and closed at every viewport', async({ page }) => {
+test('the catalog opens beside the map on desktop and overlays it on compact screens', async({ page }) => {
 	for (const viewport of [
-		{ width: 390,
+		{ width: 320,
+			height: 568 }, { width: 390,
 			height: 844 }, { width: 844,
 			height: 390 }, { width: 1440,
 			height: 900 }
 	]) {
 		await page.setViewportSize(viewport);
 		await page.goto('/viewer.html');
-		const ribbon = page.locator('#viewer-controls');
-		const summary = ribbon.locator('summary');
+		const catalog = page.locator('#viewer-controls');
+		const toggle = page.locator('#catalog-toggle');
+		const close = page.locator('#close-catalog');
 		const map = page.locator('#map');
-		await expect(ribbon).toHaveJSProperty('open', false);
-		await expect(page.locator('#layer-search')).toBeHidden();
+		await expect(catalog).toHaveJSProperty('open', false);
 		const folded = await map.boundingBox();
-		await summary.press('Enter');
-		await expect(page.locator('#layer-search')).toBeVisible();
+		await toggle.press('Enter');
+		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+		await expect(close).toBeFocused();
 		const open = await map.boundingBox();
-		expect(open.height).toBeLessThan(folded.height);
-		await summary.press('Enter');
-		await expect(ribbon).toHaveJSProperty('open', false);
-		await expect(page.locator('#layer-search')).toBeHidden();
-		expect((await map.boundingBox()).height).toBeCloseTo(folded.height);
+		const panel = await catalog.boundingBox();
+		expect(open.height).toBeCloseTo(folded.height);
+		if (viewport.width === 1440) {
+			expect(open.width).toBeLessThan(folded.width);
+			expect(panel.x).toBeCloseTo(open.x + open.width);
+		} else {
+			expect(open.width).toBeCloseTo(folded.width);
+			expect(panel.width).toBeCloseTo(viewport.width);
+			expect(panel.y + panel.height).toBeCloseTo(viewport.height);
+		}
+		const closeBounds = await close.boundingBox();
+		const scroll = await page.locator('#backgrounds-panel').evaluate((list) => {
+			list.scrollTop = list.scrollHeight;
+			return list.scrollTop;
+		});
+		expect(scroll).toBeGreaterThan(0);
+		expect(await close.boundingBox()).toEqual(closeBounds);
+		await page.keyboard.press('Escape');
+		await expect(catalog).toHaveJSProperty('open', false);
+		await expect(toggle).toBeFocused();
+		expect(await map.boundingBox()).toEqual(folded);
 	}
 });
 
-test('open ribbon leaves room for the map controls on small screens', async({ page }) => {
-	for (const viewport of [
-		{ width: 320,
-			height: 568 }, { width: 640,
-			height: 320 }
-	]) {
-		await page.setViewportSize(viewport);
-		await page.goto('/viewer.html');
-		const ribbon = page.locator('#viewer-controls');
-		await ribbon.locator('summary').click();
-
-		const search = await page.locator('#layer-search').boundingBox();
-		const service = await page.locator('#service-filter').boundingBox();
-		expect(search.y).toBeCloseTo(service.y, 0);
-		expect(search.height).toBeCloseTo(service.height, 0);
-		await page.locator('#layer-search').fill('IGNBase.Todo');
-		await expect(page.getByRole('slider', { name: 'Opacidad de IGNBase.Todo',
-			exact: true })).toBeVisible();
-
-		const map = await page.locator('#map').boundingBox();
-		const address = await page.getByRole('button', { name: 'Buscar dirección',
-			exact: true }).boundingBox();
-		expect(address.y + address.height).toBeLessThanOrEqual(map.y + map.height);
-		expect(map.y + map.height).toBeLessThanOrEqual(viewport.height);
-		await page.getByRole('button', { name: 'Cerrar y ver mapa' }).click();
-		await expect(ribbon.locator('summary')).toBeFocused();
-	}
+test('the catalog switches between layers already in the native selector', async({ page }) => {
+	await page.goto('/viewer.html');
+	await page.locator('#catalog-toggle').click();
+	await expect(page.locator('#backgrounds-panel .catalog-layer').first()).toHaveText(/IGNBase.Todo/);
+	await page.locator('#layer-search').fill('IGNBase.Gris');
+	await page.getByRole('checkbox', { name: 'Incluir IGNBase.Gris' }).check();
+	await page.locator('#layer-search').fill('IGNBase.Todo');
+	await page.getByRole('button', { name: 'Mostrar IGNBase.Todo' }).click();
+	await expect(page.getByRole('checkbox', { name: 'Incluir IGNBase.Todo',
+		exact: true })).toBeFocused();
+	await page.getByRole('tab', { name: 'Transparencias' }).click();
+	await page.locator('#layer-search').fill('UnidadesAdm.Limites');
+	const overlay = page.getByRole('checkbox', { name: 'Incluir UnidadesAdm.Limites',
+		exact: true });
+	await overlay.check();
+	await page.getByRole('button', { name: 'Ocultar UnidadesAdm.Limites' }).click();
+	await expect(overlay).toBeChecked();
+	await expect(page.locator('.leaflet-tile-container')).toHaveCount(1);
+	await page.getByRole('button', { name: 'Mostrar UnidadesAdm.Limites' }).click();
+	await expect(page.locator('.leaflet-tile-container')).toHaveCount(2);
+	await page.getByRole('button', { name: 'Volver al mapa' }).click();
+	await page.locator('.leaflet-control-layers-toggle').click();
+	await expect(page.locator('.leaflet-control-layers input:checked')).toHaveCount(2);
 });
 
 test('native stack button opens on click and closes explicitly, with Escape or outside click', async({ page }) => {
@@ -167,7 +181,7 @@ test('native stack button opens on click and closes explicitly, with Escape or o
 	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 	await page.keyboard.press('Enter');
 	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-	await page.locator('.map-heading h1').click();
+	await page.locator('.viewer-toolbar h1').click();
 	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
@@ -175,11 +189,11 @@ test('registration feedback is temporary and visible state follows Leaflet indep
 	await page.goto('/viewer.html');
 	const count = page.locator('#registered-count');
 	await expect(count).toHaveAttribute('aria-live', 'polite');
-	await page.locator('#viewer-controls summary').click();
+	await page.locator('#catalog-toggle').click();
 	await page.locator('#layer-search').fill('IGNBase.Gris');
 	const include = page.getByRole('checkbox', { name: 'Incluir IGNBase.Gris',
 		exact: true });
-	const row = page.locator('.ribbon-layer').filter({ has: include });
+	const row = page.locator('.catalog-item').filter({ has: include });
 	await include.check();
 	await expect(page.locator('#layer-feedback')).toHaveText('Capa añadida al selector y activada.');
 	await expect(count).toHaveClass(/count-updated/);
@@ -208,28 +222,28 @@ test('registration feedback is temporary and visible state follows Leaflet indep
 	await expect(page.locator('#layers-hint')).not.toBeVisible();
 });
 
-test('mobile ribbon close button preserves selection and returns focus to its summary', async({ page }) => {
+test('mobile catalog keeps its selection and returns focus to Capas', async({ page }) => {
 	await page.setViewportSize({ width: 390,
 		height: 844 });
 	await page.goto('/viewer.html');
 	await expect(page.locator('#layer-search')).not.toBeVisible();
-	await page.locator('#viewer-controls summary').click();
+	await page.locator('#catalog-toggle').click();
 	await page.locator('#layer-search').fill('IGNBase.Gris');
 	await page.getByRole('checkbox', { name: 'Incluir IGNBase.Gris',
 		exact: true }).check();
-	await page.getByRole('button', { name: 'Cerrar y ver mapa',
+	await page.getByRole('button', { name: 'Volver al mapa',
 		exact: true }).click();
 	await expect(page.locator('#layer-search')).not.toBeVisible();
-	await expect(page.locator('#viewer-controls summary')).toBeFocused();
+	await expect(page.locator('#catalog-toggle')).toBeFocused();
 	await expect(page.locator('.layer-count-badge')).toHaveText('2');
-	await page.locator('#viewer-controls summary').click();
+	await page.locator('#catalog-toggle').click();
 	await expect(page.getByRole('checkbox', { name: 'Incluir IGNBase.Gris',
 		exact: true })).toBeChecked();
 });
 
 test('service filters and keyboard tabs preserve registered layers', async({ page }) => {
 	await page.goto('/wms.html');
-	await page.locator('#viewer-controls summary').click();
+	await page.locator('#catalog-toggle').click();
 	await expect(page.locator('#service-filter')).toHaveValue('WMS');
 	await expect(page.getByRole('checkbox', { name: 'Incluir IGNBase.Todo',
 		exact: true })).not.toBeVisible();
@@ -244,7 +258,7 @@ test('service filters and keyboard tabs preserve registered layers', async({ pag
 	await expect(page.locator('#registered-count')).toContainText('2 en el selector');
 	await expect(page.locator('.leaflet-control-layers label').filter({ hasText: /^\s*UnidadesAdm.Limites\s*$/ })).toHaveCount(1);
 	await page.goto('/wmts.html');
-	await page.locator('#viewer-controls summary').click();
+	await page.locator('#catalog-toggle').click();
 	await expect(page.locator('#service-filter')).toHaveValue('WMTS');
 	await expect(page.getByRole('checkbox', { name: 'Incluir IGNBase.Todo',
 		exact: true })).toBeVisible();

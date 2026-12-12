@@ -31,13 +31,14 @@ const mapHeading = fs.readFileSync(path.join(root, 'docs/_includes/map-heading.h
 
 function mapApplication(service = '') {
 	const fragment = fs.readFileSync(path.join(root, 'docs/_includes/map-app.html'), 'utf8')
-		.replace('{% include map-heading.html title=page.title %}', mapHeading.replace('{{ include.title | escape }}', 'Visor de mapas'))
+		.replace('{{ page.title | escape }}', 'Visor de mapas')
 		.replace(/\{\{\s*'([^']*)'\s*\|\s*relative_url\s*\}\}/g, '$1')
 		.replace(/\{\{ page\.map_service[^}]*\}\}/g, service);
 	return { body: '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/map-ui.css"><link rel="stylesheet" href="/map-app.css"></head><body class="map-screen map-page">' + fragment + '<script src="/reset-map.js"></script><script src="/leaflet.js"></script><script src="/providers.js"></script><script src="/layer-status.js"></script><script src="/address-search.js"></script><script src="/map-app.js"></script></body></html>',
 		contentType: 'text/html' };
 }
 files.set('/viewer.html', mapApplication());
+files.set('/allproviders.html', mapApplication());
 files.set('/wms.html', mapApplication('WMS'));
 files.set('/wmts.html', mapApplication('WMTS'));
 files.set('/preview.html', { body: '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/map-ui.css"><link rel="stylesheet" href="/preview.css"></head><body class="map-screen preview-page">' + fs.readFileSync(path.join(root, 'docs/_includes/preview.html'), 'utf8')

@@ -31,7 +31,7 @@ for (const mode of ['viewer', 'preview']) {
 		release();
 		await expect(status).toBeEmpty();
 		await expect(map).toHaveAttribute('aria-busy', 'false');
-		if (viewer) await page.locator('#viewer-controls summary').click();
+		if (viewer) await page.locator('#catalog-toggle').click();
 		await page.locator(viewer
 			? '#layer-search'
 			: '#preview-search').fill('IGNBase.Gris');

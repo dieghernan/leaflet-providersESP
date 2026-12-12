@@ -148,25 +148,26 @@ L.tileLayer.providerESP('UnidadesAdm.Limites', {
 }).addTo(map);
 ```
 
-El [visor]({{ '/visor/' | relative_url }}) muestra un mapa a toda página con una
-franja colapsable. En las pestañas **Fondos** y **Transparencias**, busca y marca
-las capas que quieras incorporar al selector y mostrar directamente en el mapa.
-Un fondo nuevo sustituye al fondo visible. Las transparencias se acumulan.
-La clasificación se deduce de las opciones de transparencia y opacidad del proveedor.
+En el [visor]({{ '/visor/' | relative_url }}), pulsa **Capas** para abrir el
+catálogo. En escritorio se abre al lado del mapa y en móvil aparece sobre él.
+En **Fondos** y **Transparencias** puedes buscar por nombre y filtrar por
+servicio WMS o WMTS.
 
-Pulsa el icono de capas apiladas, en la esquina superior derecha, para elegir un fondo
-y activar o desactivar transparencias con el control estándar de **Leaflet**.
-Desmarcar una capa en la franja la retira del selector y del mapa.
-Puedes colapsar la franja para dedicar más espacio al mapa.
-El selector se abre al hacer clic y se cierra con **×**, Escape o un clic fuera.
-El número sobre el icono indica cuántas capas hay en el selector. La etiqueta
-**Activa** identifica una capa habilitada en el mapa. **En el selector** indica
-que está disponible, pero desactivada. Ninguna de las dos etiquetas garantiza
-que haya datos en la zona o escala actual. Los avisos **Cargando** y **Error de
-carga** describen las peticiones de teselas, tanto en el visor como en la vista
-previa. La franja comienza plegada. Selecciona **Añadir o quitar capas del
-selector** para abrirla o plegarla. En móvil también puedes usar **Cerrar y ver
-mapa** para plegarla. Tu selección se conserva.
+Marca una capa para añadirla al selector y activarla. Un fondo nuevo sustituye
+al anterior y las transparencias se acumulan. Usa **Mostrar** u **Ocultar**
+para cambiar la visibilidad de las capas ya añadidas. Las capas activas
+permiten ajustar su opacidad. Desmarcar una capa la retira del mapa y del
+selector. Pulsa **Volver al mapa** o Escape para cerrar el catálogo y conservar
+tu selección.
+
+El icono de capas apiladas en la esquina superior derecha abre el selector
+estándar de **Leaflet**. Su contador indica cuántas capas has añadido. Desde
+ahí también puedes elegir un fondo y mostrar u ocultar transparencias. Para
+cerrar el selector, pulsa **×**, Escape o fuera del control.
+
+Una capa activa puede carecer de datos en la zona o escala actual. Los avisos
+**Cargando** y **Error de carga** describen las peticiones de teselas, tanto en
+el visor como en la vista previa.
 
 El botón **Localizarme**, junto al zoom, solicita tu ubicación únicamente al
 pulsarlo. Para comparar miniaturas y copiar código con o sin el plugin, usa la
@@ -177,9 +178,10 @@ CartoCiudad. Introduce calle, número y municipio, pulsa **Buscar** y elige un
 resultado para centrar el mapa. Puedes cerrar el formulario con **×**, Escape
 o un clic fuera. Las capas seleccionadas se conservan.
 
-En el visor y en la vista previa, **Restablecer vista inicial** recarga la página y
-recupera el fondo inicial, la posición y el zoom del mapa, los filtros y los
-controles predeterminados. También elimina los marcadores de ubicación y búsqueda.
+En el visor, **Restablecer** recarga la página y recupera el fondo inicial, la
+posición y el zoom del mapa, los filtros y los controles predeterminados.
+También elimina los marcadores de ubicación y búsqueda. En la vista previa,
+el botón se llama **Restablecer vista inicial**.
 
 ## Compatibilidad y cambios de nombres
 
