@@ -202,8 +202,14 @@
 
 	function fitCatalog() {
 		if (!viewport) return;
-		catalog.style.setProperty('--catalog-viewport-height', viewport.height + 'px');
-		catalog.style.setProperty('--catalog-viewport-bottom', Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) + 'px');
+		const vh = viewport.height;
+		const offsetTop = viewport.offsetTop;
+		const bottomInset = Math.max(0, window.innerHeight - vh - offsetTop);
+		catalog.style.setProperty('--catalog-viewport-height', vh + 'px');
+		catalog.style.setProperty('--catalog-viewport-bottom', bottomInset + 'px');
+		// Keyboard is likely open when the visual viewport is much smaller than the layout viewport.
+		const keyboardOpen = catalog.open && vh < window.innerHeight * 0.8;
+		catalog.classList.toggle('keyboard-open', keyboardOpen);
 	}
 
 	function prioritizeActive() {
@@ -223,10 +229,12 @@
 		if (compact.matches) catalog.showModal();
 		else catalog.show();
 		catalogToggle.setAttribute('aria-expanded', 'true');
+		fitCatalog();
 	}
 
 	function closeCatalog() {
 		catalog.close();
+		catalog.classList.remove('keyboard-open');
 		catalogToggle.setAttribute('aria-expanded', 'false');
 		catalogToggle.focus();
 	}
@@ -253,6 +261,17 @@
 	});
 	viewport?.addEventListener('resize', fitCatalog);
 	viewport?.addEventListener('scroll', fitCatalog);
+	// Refit when the search field is focused (keyboard opens) or blurred (keyboard closes).
+	search.addEventListener('focus', () => {
+		fitCatalog();
+		requestAnimationFrame(() => {
+			fitCatalog();
+			search.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+		});
+	});
+	search.addEventListener('blur', () => {
+		window.setTimeout(fitCatalog, 180);
+	});
 	map.on('layeradd layerremove', () => {
 		renderLayerStates();
 		if (catalog.open) prioritizeActive();

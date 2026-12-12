@@ -12,7 +12,7 @@
     <description>Mapas base, ortofotos y capas WMS y WMTS de organismos públicos de España para Leaflet. Explora proveedores y copia el código para tu mapa.</description>
     <language>es-ES</language>
     <copyright>(c) 2026, dieghernan</copyright>
-    <lastBuildDate>Sat, 12 Dec 2026 09:47:32 +0100</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 10:03:01 +0100</lastBuildDate>
     <category>blog</category>
     <ttl>60</ttl>
     <atom:link href="https://dieghernan.github.io/leaflet-providersESP/rss.xml" rel="self" type="application/rss+xml" />

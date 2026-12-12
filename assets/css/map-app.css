@@ -141,6 +141,13 @@
     box-shadow: 0 -4px 24px #0003;
     font-size: 1rem;
   }
+  /* When the virtual keyboard is open, use the full visual viewport height
+     so the search field stays reachable above the keyboard. */
+  .layer-catalog.keyboard-open {
+    height: var(--catalog-viewport-height, 100dvh);
+    max-height: none;
+    border-radius: 0;
+  }
   .layer-catalog::backdrop { background: #0004; }
   .catalog-filters .form-control { min-height: 2.75rem; font-size: 1rem; }
 }
