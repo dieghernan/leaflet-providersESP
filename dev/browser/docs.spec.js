@@ -91,6 +91,7 @@ test('catalog adds and activates layers, replaces backgrounds and accumulates tr
 test('the catalog opens beside the map on desktop and overlays it on compact screens', async({ page }) => {
 	for (const viewport of [
 		{ width: 320,
+			height: 480 }, { width: 320,
 			height: 568 }, { width: 390,
 			height: 844 }, { width: 844,
 			height: 390 }, { width: 1440,
@@ -117,9 +118,15 @@ test('the catalog opens beside the map on desktop and overlays it on compact scr
 			expect(open.width).toBeCloseTo(folded.width);
 			expect(panel.width).toBeCloseTo(viewport.width);
 			expect(panel.y + panel.height).toBeCloseTo(viewport.height);
+			const expectedHeight = viewport.width > viewport.height
+				? viewport.height
+				: viewport.height / 2;
+			expect(panel.height).toBeCloseTo(expectedHeight);
 		}
 		const closeBounds = await close.boundingBox();
-		const scroll = await page.locator('#backgrounds-panel').evaluate((list) => {
+		const list = page.locator('#backgrounds-panel');
+		expect((await list.boundingBox()).height).toBeGreaterThanOrEqual(44);
+		const scroll = await list.evaluate((list) => {
 			list.scrollTop = list.scrollHeight;
 			return list.scrollTop;
 		});
