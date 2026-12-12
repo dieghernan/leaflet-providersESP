@@ -65,15 +65,34 @@
 	service.value = document.querySelector('.map-app').dataset.service;
 	const entries = [];
 	const registered = new Map();
+	function showLayer(entry, layer) {
+		if (!entry.overlay) {
+			for (const other of entries) {
+				const previous = registered.get(other.name);
+				if (!other.overlay && previous && previous !== layer && map.hasLayer(previous)) map.removeLayer(previous);
+			}
+		}
+		layer.addTo(map);
+	}
+
 	function renderLayerStates() {
 		const enabled = entries.filter((entry) => registered.has(entry.name) && map.hasLayer(registered.get(entry.name)));
 		for (const entry of entries) {
 			const active = enabled.includes(entry);
-			entry.row.classList.toggle('is-visible', active); entry.visible.hidden = !registered.has(entry.name);
+			const included = registered.has(entry.name);
+			entry.item.classList.toggle('is-visible', active);
+			entry.visible.hidden = !included;
+			entry.visible.classList.toggle('visually-hidden', !active);
 			entry.visible.textContent = active
 				? 'Activa'
 				: 'En el selector';
 			entry.opacityControl.hidden = !active;
+			entry.action.hidden = !included || active && !entry.overlay;
+			const action = active
+				? 'Ocultar'
+				: 'Mostrar';
+			entry.action.textContent = action;
+			entry.action.setAttribute('aria-label', action + ' ' + entry.name);
 		}
 		const loading = enabled.filter((entry) => entry.load?.loading);
 		const failed = enabled.filter((entry) => entry.load?.error);
@@ -100,18 +119,12 @@
 				? 1
 				: 0);
 			layer.setOpacity(Number(entry.opacity.value) / 100);
-			if (!entry.overlay) {
-				for (const other of entries) {
-					const previous = registered.get(other.name);
-					if (!other.overlay && previous && previous !== layer && map.hasLayer(previous)) map.removeLayer(previous);
-				}
-			}
-			layer.addTo(map);
+			showLayer(entry, layer);
 		} else {
 			const layer = registered.get(entry.name);
 			map.removeLayer(layer); control.removeLayer(layer); registered.delete(entry.name);
 		}
-		document.getElementById('registered-count').textContent = '· ' + registered.size + ' en el selector';
+		document.getElementById('registered-count').textContent = registered.size + ' en el selector';
 		badge.textContent = registered.size;
 		renderLayerStates();
 		if (userAction) {
@@ -148,18 +161,28 @@
 	}
 	entries.sort((a, b) => a.name.localeCompare(b.name));
 	for (const entry of entries) {
-		const label = document.createElement('label'); label.className = 'ribbon-layer'; label.title = entry.name;
+		const label = document.createElement('label'); label.className = 'catalog-layer'; label.title = 'Incluir ' + entry.name + ' en el selector';
 		const input = document.createElement('input'); input.type = 'checkbox'; input.setAttribute('aria-label', 'Incluir ' + entry.name); entry.input = input;
 		const name = document.createElement('span'); name.textContent = entry.name;
 		const visible = document.createElement('small'); visible.className = 'map-layer-badge layer-visible'; visible.id = 'membership-' + entries.indexOf(entry); visible.hidden = true; entry.visible = visible; input.setAttribute('aria-describedby', visible.id);
-		label.append(input, name, visible); entry.row = label;
+		label.append(input, name, visible);
+		const action = document.createElement('button');
+		action.type = 'button'; action.className = 'catalog-action btn-outline theme-primary btn-sm'; action.hidden = true;
+		action.addEventListener('click', () => {
+			const layer = registered.get(entry.name);
+			if (map.hasLayer(layer)) map.removeLayer(layer);
+			else showLayer(entry, layer);
+			if (action.hidden) input.focus();
+		});
+		entry.action = action;
+		const row = document.createElement('div'); row.className = 'catalog-row'; row.append(label, action);
 		const opacityControl = document.createElement('label'); opacityControl.className = 'layer-opacity'; opacityControl.hidden = true;
 		const opacity = document.createElement('input'); opacity.type = 'range'; opacity.min = '0'; opacity.max = '100'; opacity.step = '5'; opacity.value = String(Math.round((providerOpts(entry.name).options.opacity ?? 1) * 100));
 		opacity.setAttribute('aria-label', 'Opacidad de ' + entry.name);
 		const percentage = document.createElement('output'); percentage.textContent = opacity.value + '%';
 		opacity.setAttribute('aria-valuetext', percentage.textContent);
 		opacityControl.append('Opacidad ', opacity, percentage);
-		const item = document.createElement('div'); item.append(label, opacityControl);
+		const item = document.createElement('div'); item.className = 'catalog-item'; item.append(row, opacityControl);
 		entry.opacityControl = opacityControl; entry.opacity = opacity;
 		opacity.addEventListener('input', () => {
 			percentage.textContent = opacity.value + '%'; opacity.setAttribute('aria-valuetext', percentage.textContent);
@@ -171,22 +194,83 @@
 		input.addEventListener('change', () => register(entry, true));
 		entry.item = item;
 	}
-	map.on('layeradd layerremove', renderLayerStates);
-	const ribbon = document.getElementById('viewer-controls');
-	document.getElementById('close-ribbon').addEventListener('click', () => {
-		ribbon.open = false;
-		ribbon.querySelector('summary').focus();
+	const catalog = document.getElementById('viewer-controls');
+	const catalogToggle = document.getElementById('catalog-toggle');
+	const closeCatalogButton = document.getElementById('close-catalog');
+	const compact = window.matchMedia('(max-width: 760px), (max-height: 500px)');
+	const viewport = window.visualViewport;
+
+	function fitCatalog() {
+		if (!viewport) return;
+		catalog.style.setProperty('--catalog-viewport-height', viewport.height + 'px');
+		catalog.style.setProperty('--catalog-viewport-bottom', Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) + 'px');
+	}
+
+	function prioritizeActive() {
+		const panel = document.getElementById(currentTab + '-panel');
+		const focused = document.activeElement;
+		const items = entries.map((entry) => entry.item).filter((item) => item.parentElement === panel);
+		items.sort((a, b) => Number(b.classList.contains('is-visible')) - Number(a.classList.contains('is-visible')));
+		items.forEach((item, index) => {
+			if (item !== panel.children[index]) panel.insertBefore(item, panel.children[index]);
+		});
+		if (panel.contains(focused) && focused !== document.activeElement) focused.focus();
+	}
+
+	function openCatalog() {
+		fitCatalog();
+		prioritizeActive();
+		if (compact.matches) catalog.showModal();
+		else catalog.show();
+		catalogToggle.setAttribute('aria-expanded', 'true');
+	}
+
+	function closeCatalog() {
+		catalog.close();
+		catalogToggle.setAttribute('aria-expanded', 'false');
+		catalogToggle.focus();
+	}
+
+	catalogToggle.addEventListener('click', () => {
+		if (catalog.open) closeCatalog();
+		else openCatalog();
+	});
+	closeCatalogButton.addEventListener('click', closeCatalog);
+	catalog.addEventListener('cancel', (event) => {
+		event.preventDefault();
+		closeCatalog();
+	});
+	catalog.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			closeCatalog();
+		}
+	});
+	compact.addEventListener('change', () => {
+		if (!catalog.open) return;
+		catalog.close();
+		openCatalog();
+	});
+	viewport?.addEventListener('resize', fitCatalog);
+	viewport?.addEventListener('scroll', fitCatalog);
+	map.on('layeradd layerremove', () => {
+		renderLayerStates();
+		if (catalog.open) prioritizeActive();
 	});
 	function filter() {
+		const query = normalize(search.value.trim());
 		for (const entry of entries) {
-			entry.row.hidden = !normalize(entry.name).includes(normalize(search.value.trim())) || Boolean(service.value && entry.service !== service.value);
-			entry.item.hidden = entry.row.hidden;
+			entry.item.hidden = !normalize(entry.name).includes(query) || Boolean(service.value && entry.service !== service.value);
 		}
 		const overlays = currentTab === 'overlays';
-		const count = entries.filter((entry) => entry.overlay === overlays && !entry.row.hidden).length;
-		document.getElementById('layer-count').textContent = count + (overlays
+		const count = entries.filter((entry) => entry.overlay === overlays && !entry.item.hidden).length;
+		const category = overlays
 			? ' transparencias disponibles'
-			: ' fondos disponibles');
+			: ' fondos disponibles';
+		document.getElementById('layer-count').textContent = count === 0
+			? 'No hay capas con estos filtros.'
+			: count + category;
+		document.getElementById(currentTab + '-panel').scrollTop = 0;
 	}
 	function activateTab(name) {
 		currentTab = name;
@@ -198,6 +282,7 @@
 			document.getElementById(tab + '-panel').hidden = !selected;
 		}
 		filter();
+		prioritizeActive();
 	}
 	for (const tab of ['backgrounds', 'overlays']) {
 		const button = document.getElementById(tab + '-tab');

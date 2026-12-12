@@ -11,7 +11,7 @@
 				const index = [...select.options].findIndex((option) => option.defaultSelected);
 				select.selectedIndex = Math.max(0, index);
 			}
-			for (const panel of document.querySelectorAll('#preview-info, #preview-list, .preview-code-block pre, .ribbon-panel, .leaflet-control-layers-list')) {
+			for (const panel of document.querySelectorAll('#preview-info, #preview-list, .preview-code-block pre, .catalog-list, .leaflet-control-layers-list')) {
 				panel.scrollTop = 0; panel.scrollLeft = 0;
 			}
 			window.scrollTo(0, 0);

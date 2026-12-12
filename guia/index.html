@@ -308,25 +308,26 @@ muestran información a partir de un nivel de zoom o dentro de su cobertura.</p>
 <span class="p">}).</span><span class="nf">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 </code></pre></div></div>
 
-<p>El <a href="/leaflet-providersESP/visor/">visor</a> muestra un mapa a toda página con una
-franja colapsable. En las pestañas <strong>Fondos</strong> y <strong>Transparencias</strong>, busca y marca
-las capas que quieras incorporar al selector y mostrar directamente en el mapa.
-Un fondo nuevo sustituye al fondo visible. Las transparencias se acumulan.
-La clasificación se deduce de las opciones de transparencia y opacidad del proveedor.</p>
+<p>En el <a href="/leaflet-providersESP/visor/">visor</a>, pulsa <strong>Capas</strong> para abrir el
+catálogo. En escritorio se abre al lado del mapa y en móvil aparece sobre él.
+En <strong>Fondos</strong> y <strong>Transparencias</strong> puedes buscar por nombre y filtrar por
+servicio WMS o WMTS.</p>
 
-<p>Pulsa el icono de capas apiladas, en la esquina superior derecha, para elegir un fondo
-y activar o desactivar transparencias con el control estándar de <strong>Leaflet</strong>.
-Desmarcar una capa en la franja la retira del selector y del mapa.
-Puedes colapsar la franja para dedicar más espacio al mapa.
-El selector se abre al hacer clic y se cierra con <strong>×</strong>, Escape o un clic fuera.
-El número sobre el icono indica cuántas capas hay en el selector. La etiqueta
-<strong>Activa</strong> identifica una capa habilitada en el mapa. <strong>En el selector</strong> indica
-que está disponible, pero desactivada. Ninguna de las dos etiquetas garantiza
-que haya datos en la zona o escala actual. Los avisos <strong>Cargando</strong> y <strong>Error de
-carga</strong> describen las peticiones de teselas, tanto en el visor como en la vista
-previa. La franja comienza plegada. Selecciona <strong>Añadir o quitar capas del
-selector</strong> para abrirla o plegarla. En móvil también puedes usar <strong>Cerrar y ver
-mapa</strong> para plegarla. Tu selección se conserva.</p>
+<p>Marca una capa para añadirla al selector y activarla. Un fondo nuevo sustituye
+al anterior y las transparencias se acumulan. Usa <strong>Mostrar</strong> u <strong>Ocultar</strong>
+para cambiar la visibilidad de las capas ya añadidas. Las capas activas
+permiten ajustar su opacidad. Desmarcar una capa la retira del mapa y del
+selector. Pulsa <strong>Volver al mapa</strong> o Escape para cerrar el catálogo y conservar
+tu selección.</p>
+
+<p>El icono de capas apiladas en la esquina superior derecha abre el selector
+estándar de <strong>Leaflet</strong>. Su contador indica cuántas capas has añadido. Desde
+ahí también puedes elegir un fondo y mostrar u ocultar transparencias. Para
+cerrar el selector, pulsa <strong>×</strong>, Escape o fuera del control.</p>
+
+<p>Una capa activa puede carecer de datos en la zona o escala actual. Los avisos
+<strong>Cargando</strong> y <strong>Error de carga</strong> describen las peticiones de teselas, tanto en
+el visor como en la vista previa.</p>
 
 <p>El botón <strong>Localizarme</strong>, junto al zoom, solicita tu ubicación únicamente al
 pulsarlo. Para comparar miniaturas y copiar código con o sin el plugin, usa la
@@ -337,9 +338,10 @@ CartoCiudad. Introduce calle, número y municipio, pulsa <strong>Buscar</strong>
 resultado para centrar el mapa. Puedes cerrar el formulario con <strong>×</strong>, Escape
 o un clic fuera. Las capas seleccionadas se conservan.</p>
 
-<p>En el visor y en la vista previa, <strong>Restablecer vista inicial</strong> recarga la página y
-recupera el fondo inicial, la posición y el zoom del mapa, los filtros y los
-controles predeterminados. También elimina los marcadores de ubicación y búsqueda.</p>
+<p>En el visor, <strong>Restablecer</strong> recarga la página y recupera el fondo inicial, la
+posición y el zoom del mapa, los filtros y los controles predeterminados.
+También elimina los marcadores de ubicación y búsqueda. En la vista previa,
+el botón se llama <strong>Restablecer vista inicial</strong>.</p>
 
 <h2 id="compatibilidad-y-cambios-de-nombres" aria-label="Compatibilidad y cambios de nombres">Compatibilidad y cambios de nombres<a href="#compatibilidad-y-cambios-de-nombres" class="chulapa-heading-anchor" title="Enlace permanente a Compatibilidad y cambios de nombres"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Compatibilidad y cambios de nombres</span></a></h2>
 
