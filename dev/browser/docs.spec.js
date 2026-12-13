@@ -7,49 +7,70 @@ test.beforeEach(async({ page }, testInfo) => {
 		body: tile }));
 });
 
-const catalogRadio = (page, name) => page.getByRole('radio', { name,
-	exact: true });
 const catalogCheckbox = (page, name) => page.getByRole('checkbox', { name,
 	exact: true });
+const nativeInput = (page, name) => page.locator('.leaflet-control-layers label').filter({ hasText: new RegExp('^\\s*' + name.replace('.', '\\.') + '\\s*$') })
+	.locator('input');
 
-async function addOverlay(page, name) {
-	await page.getByRole('tab', { name: 'Transparencias' }).click();
+async function addLayer(page, tab, name) {
+	await page.getByRole('tab', { name: tab }).click();
 	await page.locator('#layer-search').fill(name);
 	await catalogCheckbox(page, name).check();
 }
 
-test('one background at a time, transparencies on top and no native layer control', async({ page }) => {
+test('added layers join Leaflet\'s control, which keeps one background visible', async({ page }) => {
 	const errors = [];
 	page.on('pageerror', (error) => errors.push(error.message));
 	await page.goto('/viewer.html');
-	await expect(page.locator('.leaflet-control-layers')).toHaveCount(0);
+	await expect(page.locator('.layer-count-badge')).toHaveText('1');
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(1);
 	await page.locator('#catalog-toggle').click();
-	await expect(page.locator('#my-map-count')).toHaveText('1');
-	await page.locator('#layer-search').fill('IGNBase');
-	await expect(catalogRadio(page, 'IGNBase.Todo')).toBeChecked();
-	await catalogRadio(page, 'IGNBase.Gris').check();
-	await expect(catalogRadio(page, 'IGNBase.Todo')).not.toBeChecked();
+	await addLayer(page, 'Fondos', 'IGNBase.Gris');
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(1);
-	await expect(page.locator('#my-map-count')).toHaveText('1');
-	await addOverlay(page, 'UnidadesAdm.Limites');
-	await addOverlay(page, 'UnidadesAdm.Unidades');
+	await expect(page.locator('.layer-count-badge')).toHaveText('2');
+	await page.locator('.leaflet-control-layers-toggle').click();
+	await expect(nativeInput(page, 'IGNBase.Gris')).toBeChecked();
+	await expect(nativeInput(page, 'IGNBase.Todo')).not.toBeChecked();
+	await addLayer(page, 'Transparencias', 'UnidadesAdm.Limites');
+	await addLayer(page, 'Transparencias', 'UnidadesAdm.Unidades');
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(3);
-	await expect(page.locator('#my-map-count')).toHaveText('3');
+	await addLayer(page, 'Fondos', 'PNOA.MaximaActualidad');
+	await expect(page.locator('#my-map-count')).toHaveText('5');
+	await page.locator('.leaflet-control-layers-toggle').click();
+	await nativeInput(page, 'IGNBase.Todo').check();
+	await expect(nativeInput(page, 'PNOA.MaximaActualidad')).not.toBeChecked();
+	await expect(nativeInput(page, 'UnidadesAdm.Limites')).toBeChecked();
+	await expect(page.locator('.leaflet-tile-container')).toHaveCount(3);
 	const zIndexes = await page.locator('.leaflet-tile-container').evaluateAll((containers) => containers.map((container) => Number(container.parentElement.style.zIndex)));
 	expect(zIndexes.filter((value) => value === 0)).toHaveLength(1);
 	expect(zIndexes.filter((value) => value === 1)).toHaveLength(2);
-	await page.getByRole('tab', { name: /Tu mapa/ }).click();
-	await expect(page.locator('.catalog-filters')).toBeHidden();
-	await expect(page.locator('#my-map-list .my-map-name')).toHaveText(['UnidadesAdm.Unidades', 'UnidadesAdm.Limites', 'IGNBase.Gris']);
-	await expect(page.locator('#my-map-empty')).toBeHidden();
-	await page.getByRole('tab', { name: 'Transparencias' }).click();
-	await page.locator('#layer-search').fill('UnidadesAdm.Limites');
-	await catalogCheckbox(page, 'UnidadesAdm.Limites').uncheck();
+	await nativeInput(page, 'UnidadesAdm.Limites').uncheck();
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(2);
-	await expect(page.locator('#my-map-count')).toHaveText('2');
+	await page.getByRole('tab', { name: /Tu mapa/ }).click();
+	await expect(page.locator('#my-map-list .my-map-name')).toHaveText(['UnidadesAdm.Unidades', 'UnidadesAdm.Limites', 'IGNBase.Todo', 'IGNBase.Gris', 'PNOA.MaximaActualidad']);
+	await expect(page.getByRole('button', { name: 'Mostrar UnidadesAdm.Limites' })).toBeVisible();
+	await addLayer(page, 'Transparencias', 'UnidadesAdm.Limites');
+	await catalogCheckbox(page, 'UnidadesAdm.Limites').uncheck();
+	await expect(nativeInput(page, 'UnidadesAdm.Limites')).toHaveCount(0);
+	await expect(page.locator('#my-map-count')).toHaveText('4');
 	await expect(page.locator('textarea, #copy-code, #expand-code')).toHaveCount(0);
 	expect(errors).toEqual([]);
+});
+
+test('removing the visible background shows another one and the last background stays', async({ page }) => {
+	await page.goto('/viewer.html');
+	await page.locator('#catalog-toggle').click();
+	await addLayer(page, 'Fondos', 'IGNBase.Gris');
+	await page.locator('#layer-search').fill('IGNBase.Gris');
+	await catalogCheckbox(page, 'IGNBase.Gris').uncheck();
+	await expect(page.locator('#layer-feedback')).toHaveText('IGNBase.Gris quitada de tu mapa.');
+	await expect(page.locator('.leaflet-tile-container')).toHaveCount(1);
+	await page.locator('#layer-search').fill('IGNBase.Todo');
+	await catalogCheckbox(page, 'IGNBase.Todo').click();
+	await expect(catalogCheckbox(page, 'IGNBase.Todo')).toBeChecked();
+	await expect(page.locator('#layer-feedback')).toHaveText('Tu mapa necesita al menos un fondo.');
+	await page.getByRole('tab', { name: /Tu mapa/ }).click();
+	await expect(page.getByRole('button', { name: 'Quitar IGNBase.Todo' })).toHaveCount(0);
 });
 
 test('opacity lives in Tu mapa, supports the keyboard and survives removing a layer', async({ page }) => {
@@ -63,7 +84,7 @@ test('opacity lives in Tu mapa, supports the keyboard and survives removing a la
 	await page.keyboard.press('ArrowLeft');
 	await expect(slider).toHaveAttribute('aria-valuetext', '95%');
 	await expect(page.locator('.leaflet-layer').first()).toHaveCSS('opacity', '0.95');
-	await addOverlay(page, 'UnidadesAdm.Limites');
+	await addLayer(page, 'Transparencias', 'UnidadesAdm.Limites');
 	await page.getByRole('tab', { name: /Tu mapa/ }).click();
 	const overlay = page.getByRole('slider', { name: 'Opacidad de UnidadesAdm.Limites',
 		exact: true });
@@ -72,13 +93,13 @@ test('opacity lives in Tu mapa, supports the keyboard and survives removing a la
 	await expect(overlay).toHaveValue('0');
 	await page.getByRole('button', { name: 'Quitar UnidadesAdm.Limites' }).click();
 	await expect(overlay).toHaveCount(0);
-	await addOverlay(page, 'UnidadesAdm.Limites');
+	await addLayer(page, 'Transparencias', 'UnidadesAdm.Limites');
 	await page.getByRole('tab', { name: /Tu mapa/ }).click();
 	await expect(overlay).toHaveValue('0');
 	await expect(slider).toHaveValue('95');
 });
 
-test('Tu mapa hides, shows and removes transparencies and keeps keyboard focus', async({ page }) => {
+test('Tu mapa shows, hides and removes layers and keeps keyboard focus', async({ page }) => {
 	await page.goto('/viewer.html');
 	await page.locator('#catalog-toggle').click();
 	await page.getByRole('tab', { name: /Tu mapa/ }).click();
@@ -89,25 +110,56 @@ test('Tu mapa hides, shows and removes transparencies and keeps keyboard focus',
 	await page.locator('#layer-search').fill('UnidadesAdm');
 	await catalogCheckbox(page, 'UnidadesAdm.Limites').check();
 	await catalogCheckbox(page, 'UnidadesAdm.Unidades').check();
+	await addLayer(page, 'Fondos', 'IGNBase.Gris');
 	await page.getByRole('tab', { name: /Tu mapa/ }).click();
 	await page.getByRole('button', { name: 'Ocultar UnidadesAdm.Limites' }).click();
 	await expect(page.getByRole('button', { name: 'Mostrar UnidadesAdm.Limites' })).toBeFocused();
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(2);
 	await page.getByRole('tab', { name: 'Transparencias' }).click();
+	await page.locator('#layer-search').fill('UnidadesAdm.Limites');
 	const hidden = page.locator('.catalog-item').filter({ has: catalogCheckbox(page, 'UnidadesAdm.Limites') });
 	await expect(catalogCheckbox(page, 'UnidadesAdm.Limites')).toBeChecked();
 	await expect(hidden.locator('.map-layer-badge')).toHaveText('Oculta');
 	await page.getByRole('tab', { name: /Tu mapa/ }).click();
 	await page.getByRole('button', { name: 'Mostrar UnidadesAdm.Limites' }).click();
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(3);
+	await page.getByRole('button', { name: 'Mostrar IGNBase.Todo' }).click();
+	await expect(page.getByRole('slider', { name: 'Opacidad de IGNBase.Todo' })).toBeFocused();
+	await page.locator('.leaflet-control-layers-toggle').click();
+	await expect(nativeInput(page, 'IGNBase.Todo')).toBeChecked();
 	await page.getByRole('button', { name: 'Quitar UnidadesAdm.Limites' }).click();
-	await expect(page.getByRole('button', { name: 'Quitar UnidadesAdm.Unidades' })).toBeFocused();
+	await expect(page.getByRole('button', { name: 'Quitar IGNBase.Todo' })).toBeFocused();
 	await page.keyboard.press('Enter');
-	await expect(page.getByRole('button', { name: 'Cambiar el fondo' })).toBeFocused();
-	await expect(page.locator('#my-map-empty')).toBeVisible();
+	await expect(page.getByRole('slider', { name: 'Opacidad de IGNBase.Gris' })).toBeFocused();
+	await expect(page.getByRole('button', { name: 'Quitar IGNBase.Gris' })).toHaveCount(0);
+	await expect(page.locator('.leaflet-tile-container')).toHaveCount(2);
+});
+
+test('native stack button opens on click and closes explicitly, with Escape or outside click', async({ page }) => {
+	await page.goto('/viewer.html');
+	const toggle = page.locator('.leaflet-control-layers-toggle');
+	const title = page.getByRole('heading', { name: 'Tu mapa' });
+	await expect(title).toBeHidden();
+	await expect(toggle.locator('.layer-count-badge')).toHaveText('1');
+	await expect(toggle).toHaveCSS('background-image', /layers(?:-2x)?\.png/);
+	await toggle.hover();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+	await toggle.click();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+	await expect(title).toBeVisible();
+	await page.getByRole('button', { name: 'Cerrar capas',
+		exact: true }).click();
+	await expect(toggle).toBeFocused();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+	await page.keyboard.press('Space');
+	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+	await page.keyboard.press('Escape');
+	await expect(toggle).toBeFocused();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 	await page.keyboard.press('Enter');
-	await expect(page.getByRole('tab', { name: 'Fondos' })).toHaveAttribute('aria-selected', 'true');
-	await expect(catalogRadio(page, 'IGNBase.Todo')).toBeFocused();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+	await page.locator('.viewer-toolbar h1').click();
+	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('the catalog opens beside the map on desktop and overlays it on compact screens', async({ page }) => {
@@ -198,25 +250,26 @@ test('the mobile catalog expands for the keyboard and keeps its height until the
 	await expect(catalog).toHaveCSS('height', '422px');
 });
 
-test('feedback is temporary and catalog badges describe the composition', async({ page }) => {
+test('feedback is temporary and catalog badges follow Leaflet visibility', async({ page }) => {
 	await page.goto('/viewer.html');
 	await page.locator('#catalog-toggle').click();
 	await page.locator('#layer-search').fill('IGNBase');
-	const todo = page.locator('.catalog-item').filter({ has: catalogRadio(page, 'IGNBase.Todo') });
-	await expect(todo.locator('.map-layer-badge')).toHaveText('Fondo actual');
-	await catalogRadio(page, 'IGNBase.Gris').check();
-	await expect(page.locator('#layer-feedback')).toHaveText('Fondo cambiado a IGNBase.Gris.');
-	await expect(todo).not.toHaveClass(/is-added/);
-	await expect(todo.locator('.map-layer-badge')).toBeHidden();
+	const todo = page.locator('.catalog-item').filter({ has: catalogCheckbox(page, 'IGNBase.Todo') });
+	await expect(todo.locator('.map-layer-badge')).toHaveText('Visible');
+	await catalogCheckbox(page, 'IGNBase.Gris').check();
+	await expect(page.locator('#layer-feedback')).toHaveText('IGNBase.Gris añadida a tu mapa.');
+	await expect(page.locator('#layers-hint')).toBeVisible();
+	await expect(todo).toHaveClass(/is-added/);
+	await expect(todo.locator('.map-layer-badge')).toHaveText('Oculta');
 	await expect(page.locator('#layer-feedback')).toBeEmpty({ timeout: 3500 });
-	await addOverlay(page, 'UnidadesAdm.Limites');
-	const row = page.locator('.catalog-item').filter({ has: catalogCheckbox(page, 'UnidadesAdm.Limites') });
-	await expect(page.locator('#layer-feedback')).toHaveText('UnidadesAdm.Limites añadida a tu mapa.');
-	await expect(row).toHaveClass(/is-added/);
-	await expect(row.locator('.map-layer-badge')).toHaveText('En tu mapa');
-	await catalogCheckbox(page, 'UnidadesAdm.Limites').uncheck();
-	await expect(page.locator('#layer-feedback')).toHaveText('UnidadesAdm.Limites quitada de tu mapa.');
-	await expect(row).not.toHaveClass(/is-added/);
+	await page.locator('.leaflet-control-layers-toggle').click();
+	await expect(page.locator('#layers-hint')).not.toBeVisible();
+	await nativeInput(page, 'IGNBase.Todo').check();
+	await expect(todo.locator('.map-layer-badge')).toHaveText('Visible');
+	await catalogCheckbox(page, 'IGNBase.Gris').uncheck();
+	await expect(page.locator('#layer-feedback')).toHaveText('IGNBase.Gris quitada de tu mapa.');
+	await catalogCheckbox(page, 'IGNBase.Gris').check();
+	await expect(page.locator('#layers-hint')).not.toBeVisible();
 });
 
 test('mobile catalog keeps its selection and returns focus to Capas', async({ page }) => {
@@ -226,20 +279,21 @@ test('mobile catalog keeps its selection and returns focus to Capas', async({ pa
 	await expect(page.locator('#layer-search')).not.toBeVisible();
 	await page.locator('#catalog-toggle').click();
 	await page.locator('#layer-search').fill('IGNBase.Gris');
-	await catalogRadio(page, 'IGNBase.Gris').check();
+	await catalogCheckbox(page, 'IGNBase.Gris').check();
 	await page.getByRole('button', { name: 'Volver al mapa',
 		exact: true }).click();
 	await expect(page.locator('#layer-search')).not.toBeVisible();
 	await expect(page.locator('#catalog-toggle')).toBeFocused();
+	await expect(page.locator('.layer-count-badge')).toHaveText('2');
 	await page.locator('#catalog-toggle').click();
-	await expect(catalogRadio(page, 'IGNBase.Gris')).toBeChecked();
+	await expect(catalogCheckbox(page, 'IGNBase.Gris')).toBeChecked();
 });
 
 test('the service filter comes from the URL and keyboard tabs cycle through the composition', async({ page }) => {
 	await page.goto('/viewer.html?servicio=WMS');
 	await page.locator('#catalog-toggle').click();
 	await expect(page.locator('#service-filter')).toHaveValue('WMS');
-	await expect(catalogRadio(page, 'IGNBase.Todo')).not.toBeVisible();
+	await expect(catalogCheckbox(page, 'IGNBase.Todo')).not.toBeVisible();
 	await page.getByRole('tab', { name: 'Fondos' }).focus();
 	await page.keyboard.press('ArrowRight');
 	await expect(page.getByRole('tab', { name: 'Transparencias' })).toBeFocused();
@@ -259,7 +313,7 @@ test('the service filter comes from the URL and keyboard tabs cycle through the 
 	await page.goto('/viewer.html?servicio=WMTS');
 	await page.locator('#catalog-toggle').click();
 	await expect(page.locator('#service-filter')).toHaveValue('WMTS');
-	await expect(catalogRadio(page, 'IGNBase.Todo')).toBeVisible();
+	await expect(catalogCheckbox(page, 'IGNBase.Todo')).toBeVisible();
 	await page.goto('/viewer.html?servicio=otro');
 	await expect(page.locator('#service-filter')).toHaveValue('');
 });

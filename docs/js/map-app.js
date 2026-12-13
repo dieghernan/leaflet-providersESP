@@ -10,6 +10,59 @@
 	L.control.zoom({ zoomInTitle: 'Acercar',
 		zoomOutTitle: 'Alejar' }).addTo(map);
 
+	// Leaflet's native control lists the layers of the map and keeps a single background visible.
+	// The viewer sets its own z-indexes: backgrounds at 0 and transparencies above them.
+	const control = L.control.layers({}, {}, { collapsed: true,
+		autoZIndex: false }).addTo(map);
+	const layersPanel = control.getContainer();
+	const toggle = layersPanel.querySelector('.leaflet-control-layers-toggle');
+	toggle.title = 'Cambiar entre las capas de tu mapa'; toggle.setAttribute('aria-label', 'Cambiar entre las capas de tu mapa');
+	const toggleBadge = document.createElement('span'); toggleBadge.className = 'layer-count-badge'; toggleBadge.setAttribute('aria-hidden', 'true'); toggle.append(toggleBadge);
+	const hint = document.createElement('p'); hint.id = 'layers-hint'; hint.className = 'layers-hint'; hint.setAttribute('role', 'tooltip'); hint.hidden = true;
+	hint.textContent = 'Aquí puedes cambiar de fondo y mostrar u ocultar transparencias.'; layersPanel.append(hint);
+	let hintShown = false;
+	let hintTimer;
+	function hideHint() {
+		hint.hidden = true; toggle.removeAttribute('aria-describedby'); window.clearTimeout(hintTimer);
+	}
+	toggle.addEventListener('click', hideHint);
+	L.DomEvent.off(layersPanel, 'mouseenter mouseleave');
+	const layersList = layersPanel.querySelector('.leaflet-control-layers-list');
+	layersList.id = 'leaflet-layer-options';
+	layersList.setAttribute('aria-labelledby', 'leaflet-layer-title');
+	toggle.setAttribute('aria-controls', 'leaflet-layer-options'); toggle.setAttribute('aria-expanded', 'false');
+	new MutationObserver(() => {
+		toggle.setAttribute('aria-expanded', String(layersPanel.classList.contains('leaflet-control-layers-expanded')));
+	}).observe(layersPanel, { attributes: true,
+		attributeFilter: ['class'] });
+	toggle.addEventListener('keydown', (event) => {
+		if (event.key === ' ') {
+			event.preventDefault(); control.expand();
+		}
+	});
+	const layersHeader = document.createElement('div');
+	layersHeader.className = 'layers-header';
+	const layersTitle = document.createElement('h2');
+	layersTitle.id = 'leaflet-layer-title';
+	layersTitle.textContent = 'Tu mapa';
+	const closeLayersButton = document.createElement('button');
+	closeLayersButton.type = 'button';
+	closeLayersButton.className = 'layers-close';
+	closeLayersButton.setAttribute('aria-label', 'Cerrar capas');
+	closeLayersButton.textContent = '×';
+	layersHeader.append(layersTitle, closeLayersButton);
+	layersPanel.prepend(layersHeader);
+	function closeLayers() {
+		control.collapse(); toggle.focus();
+	}
+	closeLayersButton.addEventListener('click', closeLayers);
+	document.addEventListener('click', (event) => {
+		if (!layersPanel.contains(event.target)) control.collapse();
+	}, true);
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && layersPanel.classList.contains('leaflet-control-layers-expanded')) closeLayers();
+	});
+
 	const search = document.getElementById('layer-search');
 	const service = document.getElementById('service-filter');
 	const requestedService = new URLSearchParams(window.location.search).get('servicio');
@@ -26,10 +79,11 @@
 	let currentTab = 'backgrounds';
 	let feedbackTimer;
 
-	// The composition: one background and the transparencies added on top of it, in order.
+	// Tu mapa: the layers added from the catalog, in order. Visibility is read from Leaflet.
 	const entries = [];
-	let background;
-	const overlays = [];
+	const added = [];
+	const shown = (entry) => Boolean(entry.layer && map.hasLayer(entry.layer));
+	const addedBackgrounds = () => added.filter((entry) => !entry.overlay);
 
 	function announce(message) {
 		feedback.textContent = message;
@@ -52,9 +106,9 @@
 	}
 
 	function renderLayerStates() {
-		const shown = entries.filter((entry) => entry.layer && map.hasLayer(entry.layer));
-		const loading = shown.filter((entry) => entry.load.loading);
-		const failed = shown.filter((entry) => entry.load.error);
+		const visible = entries.filter(shown);
+		const loading = visible.filter((entry) => entry.load.loading);
+		const failed = visible.filter((entry) => entry.load.error);
 		document.getElementById('map').setAttribute('aria-busy', String(loading.length > 0));
 		const message = failed.length
 			? 'Error de carga: ' + failed.map((entry) => entry.name).join(', ') + '. Algunas teselas no han podido cargarse.'
@@ -66,8 +120,8 @@
 	}
 
 	function opacityControl(entry) {
-		const control = document.createElement('label');
-		control.className = 'layer-opacity';
+		const opacity = document.createElement('label');
+		opacity.className = 'layer-opacity';
 		const range = document.createElement('input');
 		range.type = 'range'; range.min = '0'; range.max = '100'; range.step = '5';
 		range.value = String(entry.opacity);
@@ -82,8 +136,8 @@
 			range.setAttribute('aria-valuetext', percentage.textContent);
 			entry.layer?.setOpacity(entry.opacity / 100);
 		});
-		control.append('Opacidad ', range, percentage);
-		return control;
+		opacity.append('Opacidad ', range, percentage);
+		return opacity;
 	}
 
 	function actionButton(text, label, focusKey, onClick) {
@@ -98,9 +152,10 @@
 	}
 
 	function myMapItem(entry) {
+		const visible = shown(entry);
 		const item = document.createElement('li');
 		item.className = 'my-map-item';
-		item.classList.toggle('is-hidden', Boolean(entry.hidden));
+		item.classList.toggle('is-hidden', !visible);
 		const row = document.createElement('div');
 		row.className = 'my-map-row';
 		const name = document.createElement('span');
@@ -109,10 +164,12 @@
 		const kind = document.createElement('small');
 		kind.className = 'map-layer-badge';
 		kind.textContent = entry.overlay
-			? entry.hidden
-				? 'Oculta'
-				: 'Transparencia'
-			: 'Fondo';
+			? visible
+				? 'Transparencia'
+				: 'Transparencia oculta'
+			: visible
+				? 'Fondo visible'
+				: 'Fondo';
 		const title = document.createElement('div');
 		title.className = 'my-map-title';
 		title.append(name, ' ', kind);
@@ -120,86 +177,113 @@
 		actions.className = 'my-map-actions';
 		row.append(title, actions);
 		if (entry.overlay) {
-			const visibility = entry.hidden
-				? 'Mostrar'
-				: 'Ocultar';
-			actions.append(
-				actionButton(visibility, visibility + ' ' + entry.name, 'visibility:' + entry.name, () => toggleOverlay(entry)),
-				actionButton('Quitar', 'Quitar ' + entry.name, 'remove:' + entry.name, () => removeOverlay(entry, true))
-			);
-		} else {
-			actions.append(actionButton('Cambiar', 'Cambiar el fondo', 'change', () => {
-				search.value = '';
-				activateTab('backgrounds');
-				entry.input.focus();
+			const visibility = visible
+				? 'Ocultar'
+				: 'Mostrar';
+			actions.append(actionButton(visibility, visibility + ' ' + entry.name, 'visibility:' + entry.name, () => {
+				if (visible) map.removeLayer(entry.layer);
+				else entry.layer.addTo(map);
 			}));
+		} else if (!visible) {
+			actions.append(actionButton('Mostrar', 'Mostrar ' + entry.name, 'visibility:' + entry.name, () => showBackground(entry)));
+		}
+		if (entry.overlay || addedBackgrounds().length > 1) {
+			actions.append(actionButton('Quitar', 'Quitar ' + entry.name, 'remove:' + entry.name, () => removeLayer(entry, true)));
 		}
 		item.append(row, opacityControl(entry));
 		return item;
+	}
+
+	function myMapOrder() {
+		const overlays = added.filter((entry) => entry.overlay).reverse();
+		const backgrounds = addedBackgrounds().sort((a, b) => Number(shown(b)) - Number(shown(a)));
+		return overlays.concat(backgrounds);
 	}
 
 	function renderComposition(focusKey) {
 		const restore = focusKey ?? (myMapList.contains(document.activeElement)
 			? document.activeElement.dataset.focusKey
 			: undefined);
-		myMapList.replaceChildren(...[...overlays].reverse().map(myMapItem), myMapItem(background));
-		myMapEmpty.hidden = overlays.length > 0;
-		myMapCount.textContent = String(overlays.length + 1);
+		myMapList.replaceChildren(...myMapOrder().map(myMapItem));
+		myMapEmpty.hidden = added.some((entry) => entry.overlay);
+		myMapCount.textContent = String(added.length);
+		toggleBadge.textContent = String(added.length);
 		for (const entry of entries) {
-			const added = entry === background || overlays.includes(entry);
-			entry.input.checked = added;
-			entry.item.classList.toggle('is-added', added);
-			entry.badge.hidden = !added;
-			entry.badge.textContent = entry.overlay
-				? entry.hidden
-					? 'Oculta'
-					: 'En tu mapa'
-				: 'Fondo actual';
+			const included = added.includes(entry);
+			entry.input.checked = included;
+			entry.item.classList.toggle('is-added', included);
+			entry.badge.hidden = !included;
+			entry.badge.textContent = shown(entry)
+				? 'Visible'
+				: 'Oculta';
 		}
 		if (restore) {
-			const target = [...myMapList.querySelectorAll('[data-focus-key]')].find((element) => element.dataset.focusKey === restore);
+			// A button can disappear after its action; the same layer's opacity slider is the closest control.
+			const keys = [restore, 'opacity:' + restore.slice(restore.indexOf(':') + 1)];
+			const controls = [...myMapList.querySelectorAll('[data-focus-key]')];
+			const target = keys.map((key) => controls.find((element) => element.dataset.focusKey === key)).find(Boolean);
 			(target ?? document.getElementById('my-map-tab')).focus();
 		}
 		renderLayerStates();
 	}
 
-	function setBackground(entry, userAction = false) {
-		if (entry === background) return;
-		if (background) map.removeLayer(background.layer);
-		background = entry;
-		layerFor(entry).addTo(map);
-		renderComposition();
-		if (userAction) announce('Fondo cambiado a ' + entry.name + '.');
+	// Programmatic changes follow the same rule as the native control: one visible background.
+	function showBackground(entry) {
+		for (const other of addedBackgrounds()) {
+			if (other !== entry && shown(other)) map.removeLayer(other.layer);
+		}
+		entry.layer.addTo(map);
 	}
 
-	function addOverlay(entry) {
-		entry.hidden = false;
-		overlays.push(entry);
-		layerFor(entry).addTo(map);
+	function addLayer(entry, userAction = false) {
+		added.push(entry);
+		const layer = layerFor(entry);
+		if (entry.overlay) {
+			control.addOverlay(layer, entry.name);
+			layer.addTo(map);
+		} else {
+			control.addBaseLayer(layer, entry.name);
+			showBackground(entry);
+		}
 		renderComposition();
+		if (!userAction) return;
 		announce(entry.name + ' añadida a tu mapa.');
+		if (!hintShown && added.length > 1) {
+			hintShown = true; hint.hidden = false; toggle.setAttribute('aria-describedby', hint.id); hintTimer = window.setTimeout(hideHint, 4000);
+		}
 	}
 
-	function removeOverlay(entry, fromMyMap = false) {
-		const index = overlays.indexOf(entry);
-		overlays.splice(index, 1);
+	function removeLayer(entry, fromMyMap = false) {
+		const backgrounds = addedBackgrounds();
+		if (!entry.overlay && backgrounds.length === 1) {
+			entry.input.checked = true;
+			announce('Tu mapa necesita al menos un fondo.');
+			return;
+		}
+		const order = myMapOrder();
+		const position = order.indexOf(entry);
+		const wasShown = shown(entry);
+		added.splice(added.indexOf(entry), 1);
+		control.removeLayer(entry.layer);
 		map.removeLayer(entry.layer);
+		if (!entry.overlay && wasShown) showBackground(addedBackgrounds().at(-1));
 		// Keep the keyboard on a nearby control instead of losing focus with the removed row.
-		const nextFocus = fromMyMap
-			? overlays.length
-				? 'remove:' + overlays[Math.max(0, index - 1)].name
-				: 'change'
-			: undefined;
+		let nextFocus;
+		if (fromMyMap) {
+			const remaining = myMapOrder();
+			const neighbour = remaining[Math.min(position, remaining.length - 1)];
+			nextFocus = neighbour && (neighbour.overlay || addedBackgrounds().length > 1)
+				? 'remove:' + neighbour.name
+				: 'opacity:' + neighbour.name;
+		}
 		renderComposition(nextFocus);
 		announce(entry.name + ' quitada de tu mapa.');
 	}
 
-	function toggleOverlay(entry) {
-		entry.hidden = !entry.hidden;
-		if (entry.hidden) map.removeLayer(entry.layer);
-		else entry.layer.addTo(map);
-		renderComposition();
-	}
+	// The native control changes visibility directly; Tu mapa and the catalog follow Leaflet.
+	map.on('layeradd layerremove', (event) => {
+		if (entries.some((entry) => entry.layer === event.layer)) renderComposition();
+	});
 
 	for (const [provider, definition] of Object.entries(providersESP)) {
 		for (const variant of definition.variants
@@ -223,10 +307,7 @@
 		const label = document.createElement('label');
 		label.className = 'catalog-layer';
 		const input = document.createElement('input');
-		input.type = entry.overlay
-			? 'checkbox'
-			: 'radio';
-		if (!entry.overlay) input.name = 'background';
+		input.type = 'checkbox';
 		const name = document.createElement('span');
 		name.textContent = entry.name;
 		// The badge describes the state without becoming part of the layer's accessible name.
@@ -237,9 +318,8 @@
 		input.setAttribute('aria-describedby', badge.id);
 		label.append(input, name);
 		input.addEventListener('change', () => {
-			if (!entry.overlay) setBackground(entry, true);
-			else if (input.checked) addOverlay(entry);
-			else removeOverlay(entry);
+			if (input.checked) addLayer(entry, true);
+			else removeLayer(entry);
 		});
 		const item = document.createElement('div');
 		item.className = 'catalog-item';
@@ -389,14 +469,17 @@
 		});
 	});
 
-	new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById('map'));
+	new ResizeObserver(() => {
+		map.invalidateSize();
+		layersPanel.style.setProperty('--layers-height', Math.max(60, map.getSize().y - 65) + 'px');
+	}).observe(document.getElementById('map'));
 	const attribution = map.attributionControl.getContainer();
 	const messages = document.querySelector('.map-messages');
 	new ResizeObserver(() => {
 		messages.style.setProperty('--map-attribution-height', attribution.offsetHeight + 'px');
 	}).observe(attribution);
 
-	setBackground(entries.find((entry) => entry.name === 'IGNBase.Todo'));
+	addLayer(entries.find((entry) => entry.name === 'IGNBase.Todo'));
 	status.textContent = '';
 	filter();
 
@@ -434,5 +517,5 @@
 		return container;
 	};
 	locate.addTo(map);
-	window.addAddressSearch(map, () => {});
+	window.addAddressSearch(map, () => control.collapse());
 })();

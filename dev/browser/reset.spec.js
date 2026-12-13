@@ -37,7 +37,7 @@ test('viewer reset restores layers, map, filters and controls even during an add
 	await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(1);
 	await page.locator('#catalog-toggle').click();
 	await page.locator('#layer-search').fill('IGNBase.Gris');
-	await page.getByRole('radio', { name: 'IGNBase.Gris',
+	await page.getByRole('checkbox', { name: 'IGNBase.Gris',
 		exact: true }).check();
 	await page.getByRole('tab', { name: 'Transparencias' }).click();
 	await page.locator('#layer-search').fill('UnidadesAdm.Limites');
@@ -56,7 +56,7 @@ test('viewer reset restores layers, map, filters and controls even during an add
 	await expect(page.locator('#backgrounds-tab')).toHaveAttribute('aria-selected', 'true');
 	await expect(page.locator('#my-map-count')).toHaveText('1');
 	await expect(page.locator('.catalog-layer input:checked')).toHaveCount(1);
-	await expect(page.getByRole('radio', { name: 'IGNBase.Todo',
+	await expect(page.getByRole('checkbox', { name: 'IGNBase.Todo',
 		exact: true })).toBeChecked();
 	await expect(page.locator('#address-panel')).not.toBeVisible();
 	await expect(page.locator('#address-query')).toHaveValue('');
@@ -64,6 +64,10 @@ test('viewer reset restores layers, map, filters and controls even during an add
 	await expect(page.locator('.leaflet-marker-icon, .leaflet-overlay-pane path')).toHaveCount(0);
 	await expect(page.locator('#map .leaflet-tile').first()).toHaveAttribute('src', firstTile);
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(1);
+	await page.locator('.leaflet-control-layers-toggle').click();
+	await expect(page.locator('.leaflet-control-layers input')).toHaveCount(1);
+	await page.getByRole('button', { name: 'Cerrar capas',
+		exact: true }).click();
 	await page.locator('#address-toggle').click();
 	await expect(page.locator('#address-query')).toBeFocused();
 	expect(errors).toEqual([]);

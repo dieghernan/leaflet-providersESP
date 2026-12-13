@@ -154,9 +154,10 @@ L.tileLayer.providerESP('UnidadesAdm.Limites', {
 - La [vista previa]({{ '/preview/' | relative_url }}) muestra miniaturas de
   todas las capas y copia su código, con o sin el plugin.
 - El [visor]({{ '/visor/' | relative_url }}) sirve para componer tu mapa a
-  pantalla completa: elige un fondo, añade transparencias encima y ajusta su
-  opacidad en **Tu mapa**. La ubicación y la búsqueda de direcciones de
-  CartoCiudad solo envían peticiones cuando pulsas sus botones.
+  pantalla completa: añade fondos y transparencias, cambia entre ellos con el
+  control de capas estándar de **Leaflet** y ajusta su opacidad en **Tu mapa**.
+  La ubicación y la búsqueda de direcciones de CartoCiudad solo envían
+  peticiones cuando pulsas sus botones.
 
 ## Compatibilidad y cambios de nombres
 
