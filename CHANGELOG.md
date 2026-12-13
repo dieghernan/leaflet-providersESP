@@ -2,6 +2,7 @@
 
 ## Changed
 
+- The viewer normalizes the longitude of saved links and exported code after panning past the antimeridian, keeps coverage checks right on other world copies, and exports the map with its maximum zoom of 22.
 - The map viewer saves the composition in the URL hash (view, backgrounds, transparencies, order, opacity and visibility), so a copied link reopens the same map. **Tu mapa** adds **Copiar enlace**, up and down buttons to reorder transparencies, and **Ver código** with and without the plugin (#30).
 - **Restablecer** becomes **Empezar de nuevo**, with less visual weight, and asks for confirmation before discarding a composition (#30).
 - On compact screens the layer panel is a non-modal sheet, so the map stays visible and usable while composing (#30).
