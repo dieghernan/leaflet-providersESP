@@ -106,3 +106,16 @@ test('address search reports empty or failed responses and ignores stale request
 	await expect(page.locator('#address-status')).toHaveText('Dirección localizada.');
 	await expect(page.locator('.leaflet-popup-content img')).toHaveCount(0);
 });
+
+test('text fields use 16 px text on phones so iOS does not zoom when they get focus', async({ page }) => {
+	await page.setViewportSize({ width: 375,
+		height: 812 });
+	const size = (selector) => page.locator(selector).evaluate((field) => parseFloat(getComputedStyle(field).fontSize));
+	await page.goto('/viewer.html');
+	await page.getByRole('button', { name: 'Buscar dirección',
+		exact: true }).click();
+	await expect(page.locator('#address-query')).toBeFocused();
+	for (const selector of ['#address-query', '#layer-search', '#service-filter']) expect(await size(selector)).toBeGreaterThanOrEqual(16);
+	await page.goto('/preview.html');
+	expect(await size('#preview-search')).toBeGreaterThanOrEqual(16);
+});

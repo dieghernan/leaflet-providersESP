@@ -2,6 +2,7 @@
 
 ## Changed
 
+- Text fields in the viewer and the preview use 16 px text on phones and touch screens, so iOS Safari no longer zooms the page when the address search opens or a search field gets focus. The address search controls are 44 px tall there, and its placeholder is shorter so it fits.
 - The viewer normalizes the longitude of saved links and exported code after panning past the antimeridian, keeps coverage checks right on other world copies, and exports the map with its maximum zoom of 22.
 - The map viewer saves the composition in the URL hash (view, backgrounds, transparencies, order, opacity and visibility), so a copied link reopens the same map. **Tu mapa** adds **Copiar enlace**, up and down buttons to reorder transparencies, and **Ver código** with and without the plugin (#30).
 - **Restablecer** becomes **Empezar de nuevo**, with less visual weight, and asks for confirmation before discarding a composition (#30).
