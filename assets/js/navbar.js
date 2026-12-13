@@ -9,11 +9,13 @@ if (header) {
 // Android, take the navbar background and follow the color mode. A
 // theme-color tag written by the site wins.
 const navbar = header?.querySelector(".chulapa-navbar");
-if (navbar && !document.querySelector('meta[name="theme-color"]')) {
+if (navbar && !document.querySelector('meta[name="theme-color" i]')) {
   const themeColor = document.createElement("meta");
   themeColor.name = "theme-color";
   // Painting the computed color turns any CSS color, such as oklch(), into sRGB.
-  const pixel = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1;
+  const pixel = canvas.getContext("2d", { willReadFrequently: true });
   const syncThemeColor = () => {
     pixel.clearRect(0, 0, 1, 1);
     pixel.fillStyle = getComputedStyle(navbar).backgroundColor;
@@ -27,6 +29,8 @@ if (navbar && !document.querySelector('meta[name="theme-color"]')) {
     if (!themeColor.isConnected) document.head.append(themeColor);
   };
   syncThemeColor();
+  // The navbar's styles may still be loading when the module first runs.
+  window.addEventListener("load", syncThemeColor, { once: true });
   new MutationObserver(syncThemeColor).observe(document.documentElement, { attributeFilter: ["data-bs-theme"] });
 }
 

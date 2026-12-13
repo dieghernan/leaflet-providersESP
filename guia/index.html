@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-12 -->
+    <!-- Page build 2026-12-13 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,9 +65,8 @@
         ]
       }
     </script>
-    <!-- Preload Chulapa Bold font -->
-    <link rel="preload" href="https://dieghernan.github.io/leaflet-providersESP/assets/fonts/chulapa/Chulapa-Bold.woff2" 
-          as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="https://dieghernan.github.io/leaflet-providersESP/assets/fonts/chulapa/Chulapa-Bold.woff2" as="font" type="font/woff2"
+          crossorigin>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B7DT123587"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -268,7 +267,7 @@ ejemplo completo. Conserva los estilos y las dependencias del <code class="langu
 <h3 id="leaflet-providersesp--leaflet-providers" aria-label="leaflet-providersESP + leaflet-providers">leaflet-providersESP + leaflet-providers<a href="#leaflet-providersesp--leaflet-providers" class="chulapa-heading-anchor" title="Enlace permanente a leaflet-providersESP + leaflet-providers"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a leaflet-providersESP + leaflet-providers</span></a></h3>
 
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"map"</span><span class="nt">&gt;&lt;/div&gt;</span>
-  <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/npm/leaflet-providers@4.0.0/leaflet-providers.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://cdn.jsdelivr.net/npm/leaflet-providers@4.0.0/leaflet-providers.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
 <span class="nt">&lt;script&gt;</span>
 <span class="kd">var</span> <span class="nx">map3</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nf">map</span><span class="p">(</span><span class="dl">'</span><span class="s1">map</span><span class="dl">'</span><span class="p">,</span> <span class="p">{</span> <span class="na">center</span><span class="p">:</span> <span class="p">[</span><span class="mf">38.8</span><span class="p">,</span> <span class="o">-</span><span class="mf">5.3</span><span class="p">],</span>
 	<span class="na">zoom</span><span class="p">:</span> <span class="mi">5</span> <span class="p">});</span>
@@ -290,16 +289,17 @@ Si omites la variante se usa la predeterminada del proveedor: <code class="langu
 <code class="language-plaintext highlighter-rouge">IGNBase.Todo</code> muestran la misma cartografía, aunque cada llamada crea un objeto
 <strong>Leaflet</strong> distinto.</p>
 
-<p>Busca una capa en el <a href="/leaflet-providersESP/preview/">catálogo</a>, comprueba su
-aspecto y copia su llamada a <code class="language-plaintext highlighter-rouge">L.tileLayer.providerESP()</code>.
+<p>Busca una capa en la <a href="/leaflet-providersESP/preview/">vista previa</a>, comprueba
+su aspecto y copia su llamada a <code class="language-plaintext highlighter-rouge">L.tileLayer.providerESP()</code>.
 La <a href="/leaflet-providersESP/capas/">referencia de capas</a> explica qué representa
 cada nombre y sus limitaciones de cobertura, escala y disponibilidad.</p>
 
-<h2 id="fondos-superposiciones-y-opciones" aria-label="Fondos, superposiciones y opciones">Fondos, superposiciones y opciones<a href="#fondos-superposiciones-y-opciones" class="chulapa-heading-anchor" title="Enlace permanente a Fondos, superposiciones y opciones"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Fondos, superposiciones y opciones</span></a></h2>
+<h2 id="fondos-transparencias-y-opciones" aria-label="Fondos, transparencias y opciones">Fondos, transparencias y opciones<a href="#fondos-transparencias-y-opciones" class="chulapa-heading-anchor" title="Enlace permanente a Fondos, transparencias y opciones"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Fondos, transparencias y opciones</span></a></h2>
 
-<p>Un fondo aporta la cartografía principal. Las superposiciones añaden información
-sobre él, como límites administrativos o curvas de nivel. Algunas capas solo
-muestran información a partir de un nivel de zoom o dentro de su cobertura.</p>
+<p>Un fondo aporta la cartografía principal. Las transparencias (superposiciones en
+<strong>Leaflet</strong>) añaden información sobre él, como límites administrativos o curvas
+de nivel. Algunas capas solo muestran información a partir de un nivel de zoom
+o dentro de su cobertura.</p>
 
 <p>Puedes pasar opciones de <strong>Leaflet</strong> como segundo argumento:</p>
 
@@ -308,40 +308,17 @@ muestran información a partir de un nivel de zoom o dentro de su cobertura.</p>
 <span class="p">}).</span><span class="nf">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 </code></pre></div></div>
 
-<p>En el <a href="/leaflet-providersESP/visor/">visor</a>, pulsa <strong>Capas</strong> para abrir el
-catálogo. En escritorio se abre al lado del mapa y en móvil aparece sobre él.
-En <strong>Fondos</strong> y <strong>Transparencias</strong> puedes buscar por nombre y filtrar por
-servicio WMS o WMTS.</p>
+<h2 id="probar-capas-sin-programar" aria-label="Probar capas sin programar">Probar capas sin programar<a href="#probar-capas-sin-programar" class="chulapa-heading-anchor" title="Enlace permanente a Probar capas sin programar"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Probar capas sin programar</span></a></h2>
 
-<p>Marca una capa para añadirla al selector y activarla. Un fondo nuevo sustituye
-al anterior y las transparencias se acumulan. Usa <strong>Mostrar</strong> u <strong>Ocultar</strong>
-para cambiar la visibilidad de las capas ya añadidas. Las capas activas
-permiten ajustar su opacidad. Desmarcar una capa la retira del mapa y del
-selector. Pulsa <strong>Volver al mapa</strong> o Escape para cerrar el catálogo y conservar
-tu selección.</p>
-
-<p>El icono de capas apiladas en la esquina superior derecha abre el selector
-estándar de <strong>Leaflet</strong>. Su contador indica cuántas capas has añadido. Desde
-ahí también puedes elegir un fondo y mostrar u ocultar transparencias. Para
-cerrar el selector, pulsa <strong>×</strong>, Escape o fuera del control.</p>
-
-<p>Una capa activa puede carecer de datos en la zona o escala actual. Los avisos
-<strong>Cargando</strong> y <strong>Error de carga</strong> describen las peticiones de teselas, tanto en
-el visor como en la vista previa.</p>
-
-<p>El botón <strong>Localizarme</strong>, junto al zoom, solicita tu ubicación únicamente al
-pulsarlo. Para comparar miniaturas y copiar código con o sin el plugin, usa la
-<a href="/leaflet-providersESP/preview/">vista previa</a>.</p>
-
-<p>La <strong>lupa</strong>, junto a los controles del mapa, abre la búsqueda de direcciones de
-CartoCiudad. Introduce calle, número y municipio, pulsa <strong>Buscar</strong> y elige un
-resultado para centrar el mapa. Puedes cerrar el formulario con <strong>×</strong>, Escape
-o un clic fuera. Las capas seleccionadas se conservan.</p>
-
-<p>En el visor, <strong>Restablecer</strong> recarga la página y recupera el fondo inicial, la
-posición y el zoom del mapa, los filtros y los controles predeterminados.
-También elimina los marcadores de ubicación y búsqueda. En la vista previa,
-el botón se llama <strong>Restablecer vista inicial</strong>.</p>
+<ul>
+  <li>La <a href="/leaflet-providersESP/preview/">vista previa</a> muestra miniaturas de
+todas las capas y copia su código, con o sin el plugin.</li>
+  <li>El <a href="/leaflet-providersESP/visor/">visor</a> sirve para componer tu mapa a
+pantalla completa: añade fondos y transparencias, cambia entre ellos con el
+control de capas estándar de <strong>Leaflet</strong> y ajusta su opacidad en <strong>Tu mapa</strong>.
+La ubicación y la búsqueda de direcciones de CartoCiudad solo envían
+peticiones cuando pulsas sus botones.</li>
+</ul>
 
 <h2 id="compatibilidad-y-cambios-de-nombres" aria-label="Compatibilidad y cambios de nombres">Compatibilidad y cambios de nombres<a href="#compatibilidad-y-cambios-de-nombres" class="chulapa-heading-anchor" title="Enlace permanente a Compatibilidad y cambios de nombres"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Compatibilidad y cambios de nombres</span></a></h2>
 
@@ -410,7 +387,7 @@ para conocer las comprobaciones realizadas y sus fechas.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Índice lateral">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#instalación" class="nav-link">Instalación</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#vía-cdn" class="nav-link">Vía CDN</a></li><li class="nav-item d-block"><a href="#local" class="nav-link">Local</a></li></ul></li><li class="nav-item d-block"><a href="#ejemplos" class="nav-link">Ejemplos</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#un-mapa-completo" class="nav-link">Un mapa completo</a></li><li class="nav-item d-block"><a href="#varias-capas" class="nav-link">Varias capas</a></li><li class="nav-item d-block"><a href="#leaflet-providersesp--leaflet-providers" class="nav-link">leaflet-providersESP + leaflet-providers</a></li></ul></li><li class="nav-item d-block"><a href="#elegir-una-capa" class="nav-link">Elegir una capa</a></li><li class="nav-item d-block"><a href="#fondos-superposiciones-y-opciones" class="nav-link">Fondos, superposiciones y opciones</a></li><li class="nav-item d-block"><a href="#compatibilidad-y-cambios-de-nombres" class="nav-link">Compatibilidad y cambios de nombres</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#nombres-de-variantes-y-deprecaciones" class="nav-link">Nombres de variantes y deprecaciones</a></li></ul></li><li class="nav-item d-block"><a href="#si-el-mapa-no-se-ve" class="nav-link">Si el mapa no se ve</a></li><li class="nav-item d-block"><a href="#atribución-y-condiciones-de-uso" class="nav-link">Atribución y condiciones de uso</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#instalación" class="nav-link">Instalación</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#vía-cdn" class="nav-link">Vía CDN</a></li><li class="nav-item d-block"><a href="#local" class="nav-link">Local</a></li></ul></li><li class="nav-item d-block"><a href="#ejemplos" class="nav-link">Ejemplos</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#un-mapa-completo" class="nav-link">Un mapa completo</a></li><li class="nav-item d-block"><a href="#varias-capas" class="nav-link">Varias capas</a></li><li class="nav-item d-block"><a href="#leaflet-providersesp--leaflet-providers" class="nav-link">leaflet-providersESP + leaflet-providers</a></li></ul></li><li class="nav-item d-block"><a href="#elegir-una-capa" class="nav-link">Elegir una capa</a></li><li class="nav-item d-block"><a href="#fondos-transparencias-y-opciones" class="nav-link">Fondos, transparencias y opciones</a></li><li class="nav-item d-block"><a href="#probar-capas-sin-programar" class="nav-link">Probar capas sin programar</a></li><li class="nav-item d-block"><a href="#compatibilidad-y-cambios-de-nombres" class="nav-link">Compatibilidad y cambios de nombres</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#nombres-de-variantes-y-deprecaciones" class="nav-link">Nombres de variantes y deprecaciones</a></li></ul></li><li class="nav-item d-block"><a href="#si-el-mapa-no-se-ve" class="nav-link">Si el mapa no se ve</a></li><li class="nav-item d-block"><a href="#atribución-y-condiciones-de-uso" class="nav-link">Atribución y condiciones de uso</a></li></ul>
                 </nav>
               </div>
             </dialog>

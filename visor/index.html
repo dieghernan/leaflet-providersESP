@@ -5,15 +5,15 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-12 -->
+    <!-- Page build 2026-12-13 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Visor de mapas | Leaflet-providersESP</title>
     <link rel="canonical" href="https://dieghernan.github.io/leaflet-providersESP/visor/">
     <meta property="og:url" content="https://dieghernan.github.io/leaflet-providersESP/visor/">
-    <meta name="description" content="Selecciona fondos y transparencias para el control de capas de Leaflet en un mapa a toda página.">
-    <meta property="og:description" content="Selecciona fondos y transparencias para el control de capas de Leaflet en un mapa a toda página.">
+    <meta name="description" content="Compón tu mapa combinando fondos y capas temáticas de organismos públicos de España.">
+    <meta property="og:description" content="Compón tu mapa combinando fondos y capas temáticas de organismos públicos de España.">
     <meta property="og:title" content="Visor de mapas | Leaflet-providersESP">
     <meta property="og:site_name" content="Leaflet-providersESP">
     <meta property="og:type" content="website">
@@ -40,7 +40,7 @@
             "isPartOf": { "@id": "https://dieghernan.github.io/leaflet-providersESP/#website" },
             "inLanguage": "es-ES",
             "name": "Visor de mapas",
-            "description": "Selecciona fondos y transparencias para el control de capas de Leaflet en un mapa a toda página.",
+            "description": "Compón tu mapa combinando fondos y capas temáticas de organismos públicos de España.",
             "breadcrumb": { "@id": "https://dieghernan.github.io/leaflet-providersESP/visor/#breadcrumb" }
           },
           {
@@ -65,9 +65,8 @@
         ]
       }
     </script>
-    <!-- Preload Chulapa Bold font -->
-    <link rel="preload" href="https://dieghernan.github.io/leaflet-providersESP/assets/fonts/chulapa/Chulapa-Bold.woff2" 
-          as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="https://dieghernan.github.io/leaflet-providersESP/assets/fonts/chulapa/Chulapa-Bold.woff2" as="font" type="font/woff2"
+          crossorigin>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B7DT123587"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -218,7 +217,7 @@
 }
 ,
   "name": "Visor de mapas | Leaflet-providersESP",
-  "description": "Selecciona fondos y transparencias para el control de capas de Leaflet en un mapa a toda página.",
+  "description": "Compón tu mapa combinando fondos y capas temáticas de organismos públicos de España.",
   "url": "https://dieghernan.github.io/leaflet-providersESP/visor/",
   "image": "https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg",
   "inLanguage": "es-ES",
@@ -335,23 +334,24 @@
 
 
 
-    <main id="viewer-content" class="map-workspace map-app" tabindex="-1" data-service="">
+    <main id="viewer-content" class="map-workspace map-app" tabindex="-1">
   <header class="viewer-toolbar">
     <h1>Visor de mapas</h1>
     <button id="catalog-toggle" class="btn-solid theme-primary btn-sm" type="button" aria-expanded="false" aria-controls="viewer-controls">Capas</button>
     <button class="btn-outline theme-primary btn-sm" type="button" data-reset-map aria-label="Restablecer vista inicial" title="Restablecer vista inicial">Restablecer</button>
   </header>
-  <dialog id="viewer-controls" class="layer-catalog" aria-labelledby="catalog-title">
+  <dialog id="viewer-controls" class="layer-catalog" aria-labelledby="catalog-title" aria-describedby="catalog-help">
     <header class="catalog-header">
       <div>
-        <h2 id="catalog-title">Catálogo de capas</h2>
-        <p id="registered-count" aria-live="polite" aria-atomic="true"></p>
+        <h2 id="catalog-title">Capas</h2>
+        <p id="catalog-help">Añade fondos y transparencias a tu mapa. Cambia entre ellos con el botón de capas del mapa y ajústalos en <strong>Tu mapa</strong>.</p>
       </div>
       <button id="close-catalog" class="btn-outline theme-primary btn-sm" type="button" autofocus>Volver al mapa</button>
     </header>
-    <div class="catalog-tabs" role="tablist" aria-label="Tipo de capa">
+    <div class="catalog-tabs" role="tablist" aria-label="Capas">
       <button id="backgrounds-tab" type="button" role="tab" aria-selected="true" aria-controls="backgrounds-panel" tabindex="0">Fondos</button>
       <button id="overlays-tab" type="button" role="tab" aria-selected="false" aria-controls="overlays-panel" tabindex="-1">Transparencias</button>
+      <button id="my-map-tab" type="button" role="tab" aria-selected="false" aria-controls="my-map-panel" tabindex="-1">Tu mapa <span id="my-map-count" class="map-layer-badge"></span></button>
     </div>
     <div class="catalog-filters">
       <label class="visually-hidden" for="layer-search">Buscar capas</label>
@@ -366,6 +366,10 @@
     <p id="layer-count" role="status" aria-live="polite"></p>
     <div id="backgrounds-panel" class="catalog-list" role="tabpanel" aria-labelledby="backgrounds-tab"></div>
     <div id="overlays-panel" class="catalog-list" role="tabpanel" aria-labelledby="overlays-tab" hidden></div>
+    <div id="my-map-panel" class="catalog-list" role="tabpanel" aria-labelledby="my-map-tab" hidden>
+      <ul id="my-map-list" class="my-map-list" aria-label="Capas de tu mapa, de arriba abajo"></ul>
+      <p id="my-map-empty">Aún no has añadido transparencias. <button id="my-map-add" class="btn-outline theme-primary btn-sm" type="button">Añadir transparencias</button></p>
+    </div>
   </dialog>
   <section class="map-stage" aria-label="Vista del mapa">
     <div id="map" role="region" aria-label="Mapa de España" tabindex="0"></div>

@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
-<loc>https://dieghernan.github.io/leaflet-providersESP/allproviders/</loc>
-</url>
-<url>
 <loc>https://dieghernan.github.io/leaflet-providersESP/capas/</loc>
 </url>
 <url>
@@ -26,11 +23,5 @@
 </url>
 <url>
 <loc>https://dieghernan.github.io/leaflet-providersESP/visor/</loc>
-</url>
-<url>
-<loc>https://dieghernan.github.io/leaflet-providersESP/wms/</loc>
-</url>
-<url>
-<loc>https://dieghernan.github.io/leaflet-providersESP/wmts/</loc>
 </url>
 </urlset>
