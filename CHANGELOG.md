@@ -2,6 +2,10 @@
 
 ## Changed
 
+- The map viewer saves the composition in the URL hash (view, backgrounds, transparencies, order, opacity and visibility), so a copied link reopens the same map. **Tu mapa** adds **Copiar enlace**, up and down buttons to reorder transparencies, and **Ver código** with and without the plugin (#30).
+- **Restablecer** becomes **Empezar de nuevo**, with less visual weight, and asks for confirmation before discarding a composition (#30).
+- On compact screens the layer panel is a non-modal sheet, so the map stays visible and usable while composing (#30).
+- The preview and the viewer share the code generator in `docs/js/layer-code.js`. The preview's code is unchanged (#30).
 - The map viewer groups layers by provider, with readable names, the organization and a link to the layer reference. Search ignores accents and matches names, descriptions, providers and organizations. Alias layers no longer appear twice (#29).
 - When an added layer is outside its zoom range or coverage, the viewer says so and offers to zoom or move to it, for example `Catastro.Parcela` from zoom 15 (#29).
 - The layer reference is generated from `docs/_data/layer_reference.json`, the same data used by the viewer (#29).

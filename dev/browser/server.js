@@ -34,17 +34,18 @@ function mapApplication() {
 		.replace('{{ page.title | escape }}', 'Visor de mapas')
 		.replace('{% include layer-reference.json %}', fs.readFileSync(path.join(root, 'docs/_data/layer_reference.json'), 'utf8'))
 		.replace(/\{\{\s*'([^']*)'\s*\|\s*relative_url\s*\}\}/g, '$1');
-	return { body: '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/map-ui.css"><link rel="stylesheet" href="/map-app.css"></head><body class="map-screen map-page">' + fragment + '<script src="/reset-map.js"></script><script src="/leaflet.js"></script><script src="/providers.js"></script><script src="/layer-status.js"></script><script src="/address-search.js"></script><script src="/map-app.js"></script></body></html>',
+	return { body: '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/map-ui.css"><link rel="stylesheet" href="/map-app.css"></head><body class="map-screen map-page">' + fragment + '<script src="/reset-map.js"></script><script src="/leaflet.js"></script><script src="/providers.js"></script><script src="/layer-status.js"></script><script src="/layer-code.js"></script><script src="/address-search.js"></script><script src="/map-app.js"></script></body></html>',
 		contentType: 'text/html' };
 }
 files.set('/viewer.html', mapApplication());
 files.set('/preview.html', { body: '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/map-ui.css"><link rel="stylesheet" href="/preview.css"></head><body class="map-screen preview-page">' + fs.readFileSync(path.join(root, 'docs/_includes/preview.html'), 'utf8')
 	.replace('{% include map-heading.html title=\'Vista previa\' %}', mapHeading.replace('{{ include.title | escape }}', 'Vista previa'))
-	.replace(/\{\{[^}]+\}\}/g, '/') + '<script src="/reset-map.js"></script><script src="/leaflet.js"></script><script src="/providers.js"></script><script src="/layer-status.js"></script><script src="/preview.js"></script></body></html>',
+	.replace(/\{\{[^}]+\}\}/g, '/') + '<script src="/reset-map.js"></script><script src="/leaflet.js"></script><script src="/providers.js"></script><script src="/layer-status.js"></script><script src="/layer-code.js"></script><script src="/preview.js"></script></body></html>',
 contentType: 'text/html' });
 for (const [url, file, contentType] of [
 	['/reset-map.js', 'docs/js/reset-map.js', 'text/javascript'],
 	['/layer-status.js', 'docs/js/layer-status.js', 'text/javascript'],
+	['/layer-code.js', 'docs/js/layer-code.js', 'text/javascript'],
 	['/preview.js', 'docs/js/preview.js', 'text/javascript'],
 	['/preview.css', 'docs/assets/css/preview.css', 'text/css'],
 	['/address-search.js', 'docs/js/address-search.js', 'text/javascript'],

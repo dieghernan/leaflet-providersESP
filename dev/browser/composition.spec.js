@@ -1,0 +1,146 @@
+const { test, expect } = require('@playwright/test');
+const tile = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
+
+test.beforeEach(async({ page }, testInfo) => {
+	if (testInfo.project.name === 'minified') await page.route('**/providers.js', async(route) => route.fulfill({ response: await page.request.get('/providers.min.js') }));
+	await page.route('https://**/*', (route) => route.fulfill({ contentType: 'image/png',
+		body: tile }));
+});
+
+const catalogCheckbox = (page, name) => page.getByRole('checkbox', { name: new RegExp('(^|\\s)' + name.replaceAll('.', '\\.') + '$') });
+const hash = (page) => new URL(page.url()).hash.slice(1);
+
+async function addLayer(page, tab, name) {
+	await page.getByRole('tab', { name: tab }).click();
+	await page.locator('#layer-search').fill(name);
+	await catalogCheckbox(page, name).check();
+}
+
+test('a link restores backgrounds, transparencies, order, opacity, visibility and view', async({ page }) => {
+	const state = 'mapa=8/41.6500/-0.8800&fondos=IGNBase.Gris,IGNBase.Todo&capas=UnidadesAdm.Limites@60,~UnidadesAdm.Unidades';
+	await page.goto('/viewer.html#' + state + ',NoExiste.Capa');
+	await expect(page.locator('#layer-feedback')).toHaveText('No se han encontrado estas capas del enlace: NoExiste.Capa.');
+	expect(hash(page)).toBe(state);
+	for (let visit = 0; visit < 2; visit++) {
+		await expect(page.locator('.leaflet-tile-pane .leaflet-layer')).toHaveCount(2);
+		await page.locator('#catalog-toggle').click();
+		await page.getByRole('tab', { name: /Tu mapa/ }).click();
+		await expect(page.locator('#my-map-list .my-map-id')).toHaveText(['UnidadesAdm.Unidades', 'UnidadesAdm.Limites', 'IGNBase.Gris', 'IGNBase.Todo']);
+		await expect(page.getByRole('slider', { name: 'Opacidad de UnidadesAdm.Limites' })).toHaveValue('60');
+		await expect(page.getByRole('button', { name: 'Mostrar UnidadesAdm.Unidades' })).toBeVisible();
+		await expect(page.locator('#my-map-list .my-map-item').nth(2)).toContainText('Fondo visible');
+		await page.reload();
+	}
+	await page.goto('/viewer.html#mapa=99/0/0&fondos=UnidadesAdm.Limites');
+	await page.locator('#catalog-toggle').click();
+	await page.getByRole('tab', { name: /Tu mapa/ }).click();
+	await expect(page.locator('#my-map-list .my-map-id')).toHaveText(['IGNBase.Todo']);
+	expect(hash(page)).not.toContain('capas=');
+	expect(hash(page)).not.toContain('mapa=99');
+});
+
+test('transparencies are reordered with the keyboard, in Leaflet and in the URL', async({ page }) => {
+	await page.goto('/viewer.html');
+	expect(hash(page)).toBe('');
+	await page.locator('#catalog-toggle').click();
+	await addLayer(page, 'Transparencias', 'UnidadesAdm.Limites');
+	await addLayer(page, 'Transparencias', 'UnidadesAdm.Unidades');
+	await page.getByRole('tab', { name: /Tu mapa/ }).click();
+	await expect(page.locator('#my-map-list .my-map-id')).toHaveText(['UnidadesAdm.Unidades', 'UnidadesAdm.Limites', 'IGNBase.Todo']);
+	await expect(page.getByRole('button', { name: 'Subir UnidadesAdm.Unidades' })).toHaveAttribute('aria-disabled', 'true');
+	await expect(page.getByRole('button', { name: 'Subir IGNBase.Todo' })).toHaveCount(0);
+	const down = page.getByRole('button', { name: 'Bajar UnidadesAdm.Unidades' });
+	await down.focus();
+	await page.keyboard.press('Enter');
+	await expect(page.locator('#my-map-list .my-map-id')).toHaveText(['UnidadesAdm.Limites', 'UnidadesAdm.Unidades', 'IGNBase.Todo']);
+	await expect(down).toBeFocused();
+	await expect(down).toHaveAttribute('aria-disabled', 'true');
+	await page.keyboard.press('Enter');
+	await expect(page.locator('#my-map-list .my-map-id').first()).toHaveText('UnidadesAdm.Limites');
+	await expect(page.locator('#layer-feedback')).toHaveText('UnidadesAdm.Unidades baja en tu mapa.');
+	// Opening the side panel resizes the map, so only the layers are compared here.
+	expect(hash(page)).toMatch(/^mapa=5\/[^&]+&fondos=IGNBase\.Todo&capas=UnidadesAdm\.Unidades,UnidadesAdm\.Limites$/);
+	await page.locator('.leaflet-control-layers-toggle').click();
+	await expect(page.locator('.leaflet-control-layers-overlays label')).toHaveText([/UnidadesAdm\.Limites/, /UnidadesAdm\.Unidades/]);
+	const zIndex = (name) => page.evaluate((url) => Number([...document.querySelectorAll('.leaflet-layer')].find((layer) => layer.querySelector('img')?.src.includes(url))?.style.zIndex), name);
+	expect(await zIndex('AU.AdministrativeBoundary')).toBeGreaterThan(await zIndex('AU.AdministrativeUnit&'));
+});
+
+test('the link and both versions of the code reproduce the composition', async({ page, context }) => {
+	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+	await page.goto('/viewer.html');
+	await page.locator('#catalog-toggle').click();
+	await addLayer(page, 'Transparencias', 'UnidadesAdm.Limites');
+	await addLayer(page, 'Fondos', 'IGNBase.Gris');
+	await page.getByRole('tab', { name: /Tu mapa/ }).click();
+	await page.getByRole('slider', { name: 'Opacidad de IGNBase.Gris' }).focus();
+	await page.keyboard.press('ArrowLeft');
+	await expect.poll(() => hash(page)).toContain('fondos=IGNBase.Gris@95,IGNBase.Todo');
+	await page.getByRole('button', { name: 'Copiar enlace' }).click();
+	await expect(page.locator('#layer-feedback')).toHaveText('Enlace copiado. Quien lo abra verá tu mapa.');
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+	await page.locator('#my-map-code summary').click();
+	const plugin = page.locator('#code-plugin');
+	await expect(plugin).toContainText('const fondo1 = L.tileLayer.providerESP("IGNBase.Gris", {"opacity":0.95}).addTo(map);');
+	await expect(plugin).toContainText('const fondo2 = L.tileLayer.providerESP("IGNBase.Todo");');
+	await expect(plugin).toContainText('const transparencia1 = L.tileLayer.providerESP("UnidadesAdm.Limites").addTo(map);');
+	await expect(plugin).toContainText('L.control.layers({');
+	await page.getByRole('button', { name: 'Ocultar UnidadesAdm.Limites' }).click();
+	await expect(plugin).toContainText('const transparencia1 = L.tileLayer.providerESP("UnidadesAdm.Limites");');
+	for (const [button, code] of [['Copiar código con plugin', '#code-plugin'], ['Copiar código sin plugin', '#code-native']]) {
+		await page.getByRole('button', { name: button }).click();
+		await expect(page.locator('#layer-feedback')).toHaveText('Código copiado al portapapeles.');
+		const copied = await page.evaluate(() => navigator.clipboard.readText());
+		expect(copied.replace(/\r\n/g, '\n')).toBe(await page.locator(code).textContent());
+		// The code must run as written in a page that already loads Leaflet and the plugin.
+		const layers = await page.evaluate((source) => {
+			const container = document.createElement('div');
+			container.style.cssText = 'width:200px;height:200px';
+			document.body.append(container);
+			const run = new Function('L', 'container', source.replace('L.map("map")', 'L.map(container)') + '\nreturn map;');
+			const created = run(window.L, container);
+			let count = 0;
+			created.eachLayer(() => count++);
+			created.remove();
+			container.remove();
+			return count;
+		}, copied);
+		expect(layers).toBe(1);
+	}
+	await expect(page.locator('#code-native')).toContainText('"opacity": 0.95');
+});
+
+test('starting again asks before discarding a composition', async({ page }) => {
+	await page.goto('/viewer.html');
+	page.on('dialog', () => {
+		throw new Error('No composition to discard');
+	});
+	await Promise.all([page.waitForEvent('domcontentloaded'), page.getByRole('button', { name: 'Empezar de nuevo' }).click()]);
+	page.removeAllListeners('dialog');
+	await page.locator('#catalog-toggle').click();
+	await addLayer(page, 'Transparencias', 'UnidadesAdm.Limites');
+	const kept = hash(page);
+	page.once('dialog', (dialog) => {
+		expect(dialog.message()).toContain('Empezar de nuevo');
+		dialog.dismiss();
+	});
+	await page.getByRole('button', { name: 'Empezar de nuevo' }).click();
+	await expect(page.locator('#my-map-count')).toHaveText('2');
+	expect(hash(page)).toBe(kept);
+	page.once('dialog', (dialog) => dialog.accept());
+	await Promise.all([page.waitForEvent('domcontentloaded'), page.getByRole('button', { name: 'Empezar de nuevo' }).click()]);
+	await expect(page.locator('.layer-count-badge')).toHaveText('1');
+	expect(hash(page)).toBe('');
+});
+
+test('the compact sheet leaves the map usable while composing', async({ page }) => {
+	await page.setViewportSize({ width: 390,
+		height: 844 });
+	await page.goto('/viewer.html');
+	await page.locator('#catalog-toggle').click();
+	await expect(page.locator('#viewer-controls')).toHaveJSProperty('open', true);
+	await page.locator('.leaflet-control-zoom-in').click();
+	await expect.poll(() => hash(page)).toContain('mapa=6/');
+	await expect(page.locator('#viewer-controls')).toHaveJSProperty('open', true);
+	await expect(page.locator('#close-catalog')).toBeVisible();
+});

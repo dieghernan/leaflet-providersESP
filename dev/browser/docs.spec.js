@@ -43,7 +43,7 @@ test('added layers join Leaflet\'s control, which keeps one background visible',
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(3);
 	const zIndexes = await page.locator('.leaflet-tile-container').evaluateAll((containers) => containers.map((container) => Number(container.parentElement.style.zIndex)));
 	expect(zIndexes.filter((value) => value === 0)).toHaveLength(1);
-	expect(zIndexes.filter((value) => value === 1)).toHaveLength(2);
+	expect(zIndexes.filter((value) => value > 0).sort()).toEqual([1, 2]);
 	await nativeInput(page, 'UnidadesAdm.Limites').uncheck();
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(2);
 	await page.getByRole('tab', { name: /Tu mapa/ }).click();
@@ -196,7 +196,7 @@ test('the catalog opens beside the map on desktop and overlays it on compact scr
 				? viewport.height
 				: viewport.height / 2;
 			expect(panel.height).toBeCloseTo(expectedHeight);
-			for (const button of [toggle, page.getByRole('button', { name: 'Restablecer vista inicial' })]) {
+			for (const button of [toggle, page.getByRole('button', { name: 'Empezar de nuevo' })]) {
 				expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
 			}
 		}

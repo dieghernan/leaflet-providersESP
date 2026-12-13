@@ -2,13 +2,13 @@
   <header class="viewer-toolbar">
     <h1>{{ page.title | escape }}</h1>
     <button id="catalog-toggle" class="btn-solid theme-primary btn-sm" type="button" aria-expanded="false" aria-controls="viewer-controls">Capas</button>
-    <button class="btn-outline theme-primary btn-sm" type="button" data-reset-map aria-label="Restablecer vista inicial" title="Restablecer vista inicial">Restablecer</button>
+    <button class="btn-text theme-primary btn-sm" type="button" data-reset-map>Empezar de nuevo</button>
   </header>
   <dialog id="viewer-controls" class="layer-catalog" aria-labelledby="catalog-title" aria-describedby="catalog-help">
     <header class="catalog-header">
       <div>
         <h2 id="catalog-title">Capas</h2>
-        <p id="catalog-help">Añade fondos y transparencias a tu mapa. Cambia entre ellos con el botón de capas del mapa y ajústalos en <strong>Tu mapa</strong>.</p>
+        <p id="catalog-help">Añade fondos y transparencias a tu mapa. Cambia entre ellos con el botón de capas del mapa. En <strong>Tu mapa</strong> puedes ordenarlos, compartir el enlace y ver el código.</p>
       </div>
       <button id="close-catalog" class="btn-outline theme-primary btn-sm" type="button" autofocus>Volver al mapa</button>
     </header>
@@ -31,8 +31,22 @@
     <div id="backgrounds-panel" class="catalog-list" role="tabpanel" aria-labelledby="backgrounds-tab"></div>
     <div id="overlays-panel" class="catalog-list" role="tabpanel" aria-labelledby="overlays-tab" hidden></div>
     <div id="my-map-panel" class="catalog-list" role="tabpanel" aria-labelledby="my-map-tab" hidden>
+      <div class="my-map-tools">
+        <button id="copy-link" class="btn-outline theme-primary btn-sm" type="button">Copiar enlace</button>
+      </div>
       <ul id="my-map-list" class="my-map-list" aria-label="Capas de tu mapa, de arriba abajo"></ul>
       <p id="my-map-empty">Aún no has añadido transparencias. <button id="my-map-add" class="btn-outline theme-primary btn-sm" type="button">Añadir transparencias</button></p>
+      <details id="my-map-code" class="my-map-code">
+        <summary>Ver código</summary>
+        <section aria-labelledby="code-plugin-heading">
+          <div class="my-map-code-heading"><h3 id="code-plugin-heading">Con el plugin</h3><button id="copy-plugin" class="btn-outline theme-primary btn-sm" type="button" aria-label="Copiar código con plugin">Copiar</button></div>
+          <pre tabindex="0" aria-labelledby="code-plugin-heading"><code id="code-plugin"></code></pre>
+        </section>
+        <section aria-labelledby="code-native-heading">
+          <div class="my-map-code-heading"><h3 id="code-native-heading">Sin el plugin</h3><button id="copy-native" class="btn-outline theme-primary btn-sm" type="button" aria-label="Copiar código sin plugin">Copiar</button></div>
+          <pre tabindex="0" aria-labelledby="code-native-heading"><code id="code-native"></code></pre>
+        </section>
+      </details>
     </div>
   </dialog>
   <script type="application/json" id="layer-reference">{% include layer-reference.json %}</script>

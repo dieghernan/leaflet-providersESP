@@ -85,12 +85,12 @@
 	const shown = (entry) => Boolean(entry.layer && map.hasLayer(entry.layer));
 	const addedBackgrounds = () => added.filter((entry) => !entry.overlay);
 
-	function announce(message) {
+	function announce(message, duration = 2000) {
 		feedback.textContent = message;
 		window.clearTimeout(feedbackTimer);
 		feedbackTimer = window.setTimeout(() => {
 			feedback.textContent = '';
-		}, 2000);
+		}, duration);
 	}
 
 	function layerFor(entry) {
@@ -136,18 +136,23 @@
 			range.setAttribute('aria-valuetext', percentage.textContent);
 			entry.layer?.setOpacity(entry.opacity / 100);
 		});
+		range.addEventListener('change', saveState);
 		opacity.append('Opacidad ', range, percentage);
 		return opacity;
 	}
 
-	function actionButton(text, label, focusKey, onClick) {
+	function actionButton(text, label, focusKey, onClick, disabled = false) {
 		const button = document.createElement('button');
 		button.type = 'button';
 		button.className = 'btn-outline theme-primary btn-sm';
 		button.textContent = text;
 		button.setAttribute('aria-label', label);
 		button.dataset.focusKey = focusKey;
-		button.addEventListener('click', onClick);
+		// aria-disabled keeps the button focusable when it reaches the top or bottom.
+		if (disabled) button.setAttribute('aria-disabled', 'true');
+		button.addEventListener('click', () => {
+			if (!disabled) onClick();
+		});
 		return button;
 	}
 
@@ -179,6 +184,14 @@
 		const actions = document.createElement('div');
 		actions.className = 'my-map-actions';
 		row.append(title, actions);
+		const overlays = overlaysBottomUp();
+		if (entry.overlay && overlays.length > 1) {
+			const position = overlays.indexOf(entry);
+			actions.append(
+				actionButton('↑', 'Subir ' + entry.name, 'up:' + entry.name, () => moveOverlay(entry, 1), position === overlays.length - 1),
+				actionButton('↓', 'Bajar ' + entry.name, 'down:' + entry.name, () => moveOverlay(entry, -1), position === 0)
+			);
+		}
 		if (entry.overlay) {
 			const visibility = visible
 				? 'Ocultar'
@@ -199,10 +212,34 @@
 		return item;
 	}
 
-	function myMapOrder() {
-		const overlays = added.filter((entry) => entry.overlay).reverse();
-		const backgrounds = addedBackgrounds().sort((a, b) => Number(shown(b)) - Number(shown(a)));
-		return overlays.concat(backgrounds);
+	// Transparencies stack in the order of `added`; the visible background comes first.
+	const overlaysBottomUp = () => added.filter((entry) => entry.overlay);
+	const backgroundsVisibleFirst = () => addedBackgrounds().sort((a, b) => Number(shown(b)) - Number(shown(a)));
+	const myMapOrder = () => overlaysBottomUp().reverse()
+		.concat(backgroundsVisibleFirst());
+
+	// Stack transparencies by position and list them in Leaflet's control from the top down, like Tu mapa.
+	function syncOrder() {
+		const overlays = overlaysBottomUp();
+		overlays.forEach((entry, index) => entry.layer.setZIndex(index + 1));
+		for (const entry of overlays) control.removeLayer(entry.layer);
+		for (const entry of overlays.toReversed()) control.addOverlay(entry.layer, entry.name);
+	}
+
+	function moveOverlay(entry, delta) {
+		const overlays = overlaysBottomUp();
+		const target = overlays[overlays.indexOf(entry) + delta];
+		if (!target) return;
+		const from = added.indexOf(entry);
+		const to = added.indexOf(target);
+		[added[from], added[to]] = [added[to], added[from]];
+		syncOrder();
+		renderComposition((delta > 0
+			? 'up:'
+			: 'down:') + entry.name);
+		announce(entry.name + (delta > 0
+			? ' sube'
+			: ' baja') + ' en tu mapa.');
 	}
 
 	// Leaflet hides a layer outside its zoom range or bounds; say so instead of showing an empty map.
@@ -266,6 +303,7 @@
 			entry.badge.hidden = !included;
 		}
 		updateNotices();
+		saveState();
 		if (restore) {
 			// A button can disappear after its action; the same layer's opacity slider is the closest control.
 			const keys = [restore, 'opacity:' + restore.slice(restore.indexOf(':') + 1)];
@@ -288,8 +326,8 @@
 		added.push(entry);
 		const layer = layerFor(entry);
 		if (entry.overlay) {
-			control.addOverlay(layer, entry.name);
 			layer.addTo(map);
+			syncOrder();
 		} else {
 			control.addBaseLayer(layer, entry.name);
 			showBackground(entry);
@@ -336,7 +374,159 @@
 	map.on('layeradd layerremove', (event) => {
 		if (entries.some((entry) => entry.layer === event.layer)) renderComposition();
 	});
-	map.on('zoomend moveend', updateNotices);
+	map.on('zoomend moveend', () => {
+		updateNotices();
+		saveState();
+	});
+
+	// The composition lives in the URL hash, so a link reopens the same map.
+	const defaultView = { zoom: 5,
+		center: [40, -3] };
+	const defaultBackground = 'IGNBase.Todo';
+	let restoring = true;
+	const codeDetails = document.getElementById('my-map-code');
+
+	function token(entry) {
+		return (entry.overlay && !shown(entry)
+			? '~'
+			: '') + entry.name + (entry.opacity === entry.defaultOpacity
+			? ''
+			: '@' + entry.opacity);
+	}
+
+	function stateHash() {
+		const center = map.getCenter();
+		const view = map.getZoom() + '/' + center.lat.toFixed(4) + '/' + center.lng.toFixed(4);
+		const backgrounds = backgroundsVisibleFirst().map(token)
+			.join(',');
+		const overlays = overlaysBottomUp().map(token)
+			.join(',');
+		const isDefault = view === defaultView.zoom + '/' + defaultView.center.map((value) => value.toFixed(4)).join('/') && backgrounds === defaultBackground && !overlays;
+		return isDefault
+			? ''
+			: 'mapa=' + view + '&fondos=' + backgrounds + (overlays
+				? '&capas=' + overlays
+				: '');
+	}
+
+	function saveState() {
+		if (restoring) return;
+		const hash = stateHash();
+		if (window.location.hash.slice(1) !== hash) {
+			window.history.replaceState(null, '', window.location.pathname + window.location.search + (hash
+				? '#' + hash
+				: ''));
+		}
+		updateCode();
+	}
+
+	function restoreState() {
+		const params = new URLSearchParams(window.location.hash.slice(1));
+		const view = (/^(\d{1,2})\/(-?\d{1,2}(?:\.\d+)?)\/(-?\d{1,3}(?:\.\d+)?)$/).exec(params.get('mapa') || '');
+		if (view && Number(view[1]) <= 22 && Math.abs(view[2]) <= 90 && Math.abs(view[3]) <= 180) {
+			map.setView([Number(view[2]), Number(view[3])], Number(view[1]), { animate: false });
+		}
+		const missing = [];
+		const read = (key, overlay) => (params.get(key) || '').split(',').filter(Boolean)
+			.flatMap((item) => {
+				const match = (/^(~?)([A-Za-z0-9.]+)(?:@(\d{1,3}))?$/).exec(item);
+				const entry = match && entries.find((candidate) => candidate.name === match[2] && candidate.overlay === overlay);
+				if (!entry || added.includes(entry)) {
+					if (!entry) missing.push(match
+						? match[2]
+						: item);
+					return [];
+				}
+				if (match[3]) entry.opacity = Math.min(100, Number(match[3]));
+				return [
+					{ entry,
+						hidden: Boolean(match[1]) }
+				];
+			});
+		const backgrounds = read('fondos', false);
+		if (!backgrounds.length) backgrounds.push({ entry: entries.find((entry) => entry.name === defaultBackground) });
+		for (const { entry } of backgrounds) addLayer(entry);
+		showBackground(backgrounds[0].entry);
+		for (const { entry, hidden } of read('capas', true)) {
+			addLayer(entry);
+			if (hidden) map.removeLayer(entry.layer);
+		}
+		if (missing.length) announce('No se han encontrado estas capas del enlace: ' + missing.join(', ') + '.', 6000);
+	}
+
+	function compositionCode(native) {
+		const expression = (entry) => {
+			const extra = entry.opacity === entry.defaultOpacity
+				? undefined
+				: { opacity: entry.opacity / 100 };
+			return native
+				? window.layerCode.native(providerOpts(entry.name), extra)
+				: window.layerCode.plugin(entry.name, extra);
+		};
+		const backgrounds = backgroundsVisibleFirst();
+		const overlays = overlaysBottomUp();
+		const center = map.getCenter();
+		const declarations = backgrounds.map((entry, index) => 'const fondo' + (index + 1) + ' = ' + expression(entry) + (index === 0
+			? '.addTo(map)'
+			: '') + ';')
+			.concat(overlays.map((entry, index) => 'const transparencia' + (index + 1) + ' = ' + expression(entry) + (shown(entry)
+				? '.addTo(map)'
+				: '') + ';'));
+		function list(items, prefix) {
+			if (!items.length) return '{}';
+			return '{\n' + items.map((entry, index) => '\t' + JSON.stringify(entry.name) + ': ' + prefix + (index + 1)).join(',\n') + '\n}';
+		}
+		return [
+			'const map = L.map("map").setView([' + center.lat.toFixed(4) + ', ' + center.lng.toFixed(4) + '], ' + map.getZoom() + ');',
+			declarations.join(native
+				? '\n\n'
+				: '\n')
+		].concat(added.length > 1
+			? ['L.control.layers(' + list(backgrounds, 'fondo') + ', ' + list(overlays, 'transparencia') + ').addTo(map);']
+			: []).join('\n\n');
+	}
+
+	function updateCode() {
+		if (!codeDetails.open) return;
+		document.getElementById('code-plugin').textContent = compositionCode(false);
+		document.getElementById('code-native').textContent = compositionCode(true);
+	}
+	codeDetails.addEventListener('toggle', updateCode);
+
+	async function copyText(text, success, failure, selectable) {
+		try {
+			await navigator.clipboard.writeText(text);
+			announce(success);
+		} catch {
+			if (selectable) {
+				const range = document.createRange();
+				range.selectNodeContents(selectable);
+				window.getSelection().removeAllRanges();
+				window.getSelection().addRange(range);
+			}
+			announce(failure, 6000);
+		}
+	}
+	document.getElementById('copy-link').addEventListener('click', () => {
+		saveState();
+		copyText(window.location.href, 'Enlace copiado. Quien lo abra verá tu mapa.', 'No se ha podido copiar. Copia la dirección de la barra del navegador.');
+	});
+	for (const [buttonId, codeId] of [['copy-plugin', 'code-plugin'], ['copy-native', 'code-native']]) {
+		document.getElementById(buttonId).addEventListener('click', () => {
+			const code = document.getElementById(codeId);
+			copyText(code.textContent, 'Código copiado al portapapeles.', 'Código seleccionado. Usa la opción Copiar de tu navegador.', code);
+		});
+	}
+
+	// Starting again reloads the page without the hash; ask first when there is a composition to lose.
+	document.addEventListener('click', (event) => {
+		if (!event.target.closest('[data-reset-map]') || !window.location.hash) return;
+		if (!window.confirm('¿Empezar de nuevo? Se quitarán las capas añadidas y el mapa volverá a la vista inicial.')) {
+			event.preventDefault();
+			event.stopImmediatePropagation();
+		}
+	}, true);
+	window.addEventListener('hashchange', () => window.location.reload());
 
 	const normalize = (value) => value.normalize('NFD').replace(/[̀-ͯ]/g, '')
 		.toLowerCase();
@@ -386,6 +576,7 @@
 					? 'WMTS'
 					: 'WMS',
 				opacity: Math.round((config.options.opacity ?? 1) * 100) };
+			entry.defaultOpacity = entry.opacity;
 			entry.search = normalize([name, entry.description, group.title, group.organization].join(' '));
 			entries.push(entry);
 			group.entries.push(entry);
@@ -554,8 +745,7 @@
 
 	function openCatalog() {
 		fitCatalog();
-		if (compact.matches) catalog.showModal();
-		else catalog.show();
+		catalog.show();
 		catalogToggle.setAttribute('aria-expanded', 'true');
 		fitCatalog();
 	}
@@ -608,7 +798,9 @@
 		messages.style.setProperty('--map-attribution-height', attribution.offsetHeight + 'px');
 	}).observe(attribution);
 
-	addLayer(entries.find((entry) => entry.name === 'IGNBase.Todo'));
+	restoreState();
+	restoring = false;
+	saveState();
 	status.textContent = '';
 	filter();
 
