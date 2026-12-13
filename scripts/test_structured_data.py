@@ -24,7 +24,7 @@ class StructuredDataTests(unittest.TestCase):
             "dataset-ignbase": "https://www.ign.es/",
             "dataset-pnoa": "https://pnoa.ign.es/",
         }
-        for route in ("visor", "preview", "allproviders", "wms", "wmts"):
+        for route in ("visor", "preview"):
             with self.subTest(route=route):
                 nodes = entities(SITE / route / "index.html")
                 app, = [item for item in nodes if item["@type"] == "WebApplication"]
@@ -36,7 +36,7 @@ class StructuredDataTests(unittest.TestCase):
                 )
                 datasets = {item["@id"]: item for item in nodes if item["@type"] == "Dataset"}
                 self.assertEqual({item["@id"] for item in app["about"]}, set(datasets))
-                self.assertEqual(len(datasets), 1 if route == "wms" else 2)
+                self.assertEqual(len(datasets), 2)
                 for dataset in datasets.values():
                     self.assertGreaterEqual(len(dataset["description"]), 50)
                     dataset_id = dataset["@id"].split("#")[-1]
@@ -49,8 +49,17 @@ class StructuredDataTests(unittest.TestCase):
                 for service in (item for item in nodes if item["@type"] == "Service"):
                     self.assertIn(service["serviceOutput"]["@id"], datasets)
                     self.assertEqual(service["provider"]["url"], "https://www.ign.es/")
-                    if route in ("wms", "wmts"):
-                        self.assertEqual(service["serviceType"], "OGC " + route.upper())
+
+    def test_retired_viewer_pages_redirect_to_the_viewer(self):
+        targets = {"allproviders": "/leaflet-providersESP/visor/",
+                   "wms": "/leaflet-providersESP/visor/?servicio=WMS",
+                   "wmts": "/leaflet-providersESP/visor/?servicio=WMTS"}
+        for route, target in targets.items():
+            with self.subTest(route=route):
+                html = (SITE / route / "index.html").read_text(encoding="utf-8")
+                self.assertIn('<meta name="robots" content="noindex">', html)
+                self.assertIn(f'<meta http-equiv="refresh" content="0; url={target}">', html)
+                self.assertIn('<link rel="canonical" href="https://dieghernan.github.io/leaflet-providersESP/visor/">', html)
 
     def test_plugin_and_tools_have_distinct_linked_identities(self):
         code, = [item for item in schemas(SITE / "index.html")

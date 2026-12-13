@@ -1,3 +1,11 @@
+# Development version
+
+## Changed
+
+- The map viewer is a map composer with a single **Capas** panel: choose one background, add transparencies on top and adjust their opacity, visibility and removal in **Tu mapa**. Leaflet's layer control, its counter badge and hint are no longer part of the viewer (#28).
+- The `/wms/`, `/wmts/` and `/allproviders/` pages redirect to the viewer. The service filter can be preselected with `?servicio=WMS` or `?servicio=WMTS`.
+- The documentation describes the viewer with one purpose and the usage guide focuses on the plugin.
+
 # v1.5.0 - *2026-10-29*
 
 ## Added

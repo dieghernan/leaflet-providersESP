@@ -35,12 +35,8 @@ for (const mode of ['viewer', 'preview']) {
 		await page.locator(viewer
 			? '#layer-search'
 			: '#preview-search').fill('IGNBase.Gris');
-		await page.getByRole(viewer
-			? 'checkbox'
-			: 'radio', { name: viewer
-			? 'Incluir IGNBase.Gris'
-			: 'IGNBase.Gris',
-		exact: true }).check();
+		await page.getByRole('radio', { name: 'IGNBase.Gris',
+			exact: true }).check();
 		await expect(status).toContainText('Error de carga: IGNBase.Gris');
 		if (!viewer) {
 			await expect(status).toHaveAttribute('data-state', 'error');
@@ -49,10 +45,9 @@ for (const mode of ['viewer', 'preview']) {
 		}
 		await expect(map).toHaveAttribute('aria-busy', 'false');
 		if (viewer) {
-			await page.locator('.leaflet-control-layers-toggle').click();
-			await page.locator('.leaflet-control-layers label').filter({ hasText: /^\s*IGNBase.Todo\s*$/ })
-				.locator('input')
-				.check();
+			await page.locator('#layer-search').fill('IGNBase.Todo');
+			await page.getByRole('radio', { name: 'IGNBase.Todo',
+				exact: true }).check();
 		} else {
 			await expect(page.locator('.preview-card').filter({ has: page.getByRole('radio', { name: 'IGNBase.Gris',
 				exact: true }) })

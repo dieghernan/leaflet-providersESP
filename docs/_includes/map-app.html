@@ -1,20 +1,21 @@
-<main id="viewer-content" class="map-workspace map-app" tabindex="-1" data-service="{{ page.map_service | default: '' }}">
+<main id="viewer-content" class="map-workspace map-app" tabindex="-1">
   <header class="viewer-toolbar">
     <h1>{{ page.title | escape }}</h1>
     <button id="catalog-toggle" class="btn-solid theme-primary btn-sm" type="button" aria-expanded="false" aria-controls="viewer-controls">Capas</button>
     <button class="btn-outline theme-primary btn-sm" type="button" data-reset-map aria-label="Restablecer vista inicial" title="Restablecer vista inicial">Restablecer</button>
   </header>
-  <dialog id="viewer-controls" class="layer-catalog" aria-labelledby="catalog-title">
+  <dialog id="viewer-controls" class="layer-catalog" aria-labelledby="catalog-title" aria-describedby="catalog-help">
     <header class="catalog-header">
       <div>
-        <h2 id="catalog-title">Catálogo de capas</h2>
-        <p id="registered-count" aria-live="polite" aria-atomic="true"></p>
+        <h2 id="catalog-title">Capas</h2>
+        <p id="catalog-help">Elige un fondo y añade transparencias encima. Ajústalas en <strong>Tu mapa</strong>.</p>
       </div>
       <button id="close-catalog" class="btn-outline theme-primary btn-sm" type="button" autofocus>Volver al mapa</button>
     </header>
-    <div class="catalog-tabs" role="tablist" aria-label="Tipo de capa">
+    <div class="catalog-tabs" role="tablist" aria-label="Capas">
       <button id="backgrounds-tab" type="button" role="tab" aria-selected="true" aria-controls="backgrounds-panel" tabindex="0">Fondos</button>
       <button id="overlays-tab" type="button" role="tab" aria-selected="false" aria-controls="overlays-panel" tabindex="-1">Transparencias</button>
+      <button id="my-map-tab" type="button" role="tab" aria-selected="false" aria-controls="my-map-panel" tabindex="-1">Tu mapa <span id="my-map-count" class="map-layer-badge"></span></button>
     </div>
     <div class="catalog-filters">
       <label class="visually-hidden" for="layer-search">Buscar capas</label>
@@ -29,6 +30,10 @@
     <p id="layer-count" role="status" aria-live="polite"></p>
     <div id="backgrounds-panel" class="catalog-list" role="tabpanel" aria-labelledby="backgrounds-tab"></div>
     <div id="overlays-panel" class="catalog-list" role="tabpanel" aria-labelledby="overlays-tab" hidden></div>
+    <div id="my-map-panel" class="catalog-list" role="tabpanel" aria-labelledby="my-map-tab" hidden>
+      <ul id="my-map-list" class="my-map-list" aria-label="Capas de tu mapa, de arriba abajo"></ul>
+      <p id="my-map-empty">Aún no has añadido transparencias. <button id="my-map-add" class="btn-outline theme-primary btn-sm" type="button">Añadir transparencias</button></p>
+    </div>
   </dialog>
   <section class="map-stage" aria-label="Vista del mapa">
     <div id="map" role="region" aria-label="Mapa de España" tabindex="0"></div>

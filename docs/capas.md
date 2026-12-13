@@ -12,8 +12,8 @@ show_toc: false
 
 Consulta aquí los nombres que acepta `L.tileLayer.providerESP()`, su contenido y
 sus limitaciones. Para comparar imágenes y copiar código, abre la
-[vista previa]({{ '/preview/' | relative_url }}). Para combinar capas, usa el
-[visor]({{ '/visor/' | relative_url }}).
+[vista previa]({{ '/preview/' | relative_url }}). Para componer un mapa con
+varias capas, usa el [visor]({{ '/visor/' | relative_url }}).
 
 ## Cómo leer esta referencia
 

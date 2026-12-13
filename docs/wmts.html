@@ -1,8 +1,19 @@
 ---
-layout: map-app
+layout: null
 permalink: /wmts/
 title: Capas WMTS
-excerpt: Selecciona fondos y transparencias para el control de capas de Leaflet en un mapa a toda página.
-map_mode: viewer
-map_service: WMTS
+sitemap: false
 ---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ page.title }} | {{ site.title }}</title>
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{{ '/visor/' | absolute_url }}">
+    <meta http-equiv="refresh" content="0; url={{ '/visor/?servicio=WMTS' | relative_url }}">
+  </head>
+  <body>
+    <p>Esta página se ha integrado en el <a href="{{ '/visor/?servicio=WMTS' | relative_url }}">visor de mapas</a>.</p>
+  </body>
+</html>

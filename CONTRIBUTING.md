@@ -58,7 +58,9 @@ to `main`. On Linux, install browser system dependencies with
 
 The English README introduces the plugin. The Spanish **Jekyll** site lives in
 `docs/`: `index.md` introduces the project, `guia.md` contains the usage guide and
-`preview.html` and `visor.html` share the catalog and map application.
+`preview.html` (layer preview) and `visor.html` (map composer) share the map
+interface styles. `wms.html`, `wmts.html` and `allproviders.html` only redirect
+old links to the viewer.
 
 Install Ruby and Bundler, then build the site from `docs/`:
 

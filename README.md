@@ -100,10 +100,10 @@ var boundaries = L.tileLayer.providerESP('UnidadesAdm.Limites', {
 L.control.layers({ 'IGN gray': base }, { Boundaries: boundaries }).addTo(map);
 ```
 
-The [catalog](https://dieghernan.github.io/leaflet-providersESP/preview/)
-lets you compare layer previews and copy code with or without the plugin.
+The [layer preview](https://dieghernan.github.io/leaflet-providersESP/preview/)
+lets you compare layer thumbnails and copy code with or without the plugin.
 The [map viewer](https://dieghernan.github.io/leaflet-providersESP/visor/)
-lets you add basemaps and overlays to the standard **Leaflet** layer control and choose which ones to display. An optional location button centers the map on your position.
+lets you compose a full-page map by combining basemaps and thematic overlays.
 Documentation and map controls are in Spanish.
 The [layer reference](https://dieghernan.github.io/leaflet-providersESP/capas/)
 describes every layer, including coverage, scale and availability limitations.

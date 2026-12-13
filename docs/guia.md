@@ -107,7 +107,7 @@ L.tileLayer.providerESP('NombresGeograficos').addTo(map2);
 
 ```html
 <div id="map"></div>
-  <script src="https://cdn.jsdelivr.net/npm/leaflet-providers@4.0.0/leaflet-providers.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet-providers@4.0.0/leaflet-providers.js"></script>
 <script>
 var map3 = L.map('map', { center: [38.8, -5.3],
 	zoom: 5 });
@@ -129,16 +129,17 @@ Si omites la variante se usa la predeterminada del proveedor: `IGNBase` y
 `IGNBase.Todo` muestran la misma cartografía, aunque cada llamada crea un objeto
 **Leaflet** distinto.
 
-Busca una capa en el [catálogo]({{ '/preview/' | relative_url }}), comprueba su
-aspecto y copia su llamada a `L.tileLayer.providerESP()`.
+Busca una capa en la [vista previa]({{ '/preview/' | relative_url }}), comprueba
+su aspecto y copia su llamada a `L.tileLayer.providerESP()`.
 La [referencia de capas]({{ '/capas/' | relative_url }}) explica qué representa
 cada nombre y sus limitaciones de cobertura, escala y disponibilidad.
 
-## Fondos, superposiciones y opciones
+## Fondos, transparencias y opciones
 
-Un fondo aporta la cartografía principal. Las superposiciones añaden información
-sobre él, como límites administrativos o curvas de nivel. Algunas capas solo
-muestran información a partir de un nivel de zoom o dentro de su cobertura.
+Un fondo aporta la cartografía principal. Las transparencias (superposiciones en
+**Leaflet**) añaden información sobre él, como límites administrativos o curvas
+de nivel. Algunas capas solo muestran información a partir de un nivel de zoom
+o dentro de su cobertura.
 
 Puedes pasar opciones de **Leaflet** como segundo argumento:
 
@@ -148,40 +149,14 @@ L.tileLayer.providerESP('UnidadesAdm.Limites', {
 }).addTo(map);
 ```
 
-En el [visor]({{ '/visor/' | relative_url }}), pulsa **Capas** para abrir el
-catálogo. En escritorio se abre al lado del mapa y en móvil aparece sobre él.
-En **Fondos** y **Transparencias** puedes buscar por nombre y filtrar por
-servicio WMS o WMTS.
+## Probar capas sin programar
 
-Marca una capa para añadirla al selector y activarla. Un fondo nuevo sustituye
-al anterior y las transparencias se acumulan. Usa **Mostrar** u **Ocultar**
-para cambiar la visibilidad de las capas ya añadidas. Las capas activas
-permiten ajustar su opacidad. Desmarcar una capa la retira del mapa y del
-selector. Pulsa **Volver al mapa** o Escape para cerrar el catálogo y conservar
-tu selección.
-
-El icono de capas apiladas en la esquina superior derecha abre el selector
-estándar de **Leaflet**. Su contador indica cuántas capas has añadido. Desde
-ahí también puedes elegir un fondo y mostrar u ocultar transparencias. Para
-cerrar el selector, pulsa **×**, Escape o fuera del control.
-
-Una capa activa puede carecer de datos en la zona o escala actual. Los avisos
-**Cargando** y **Error de carga** describen las peticiones de teselas, tanto en
-el visor como en la vista previa.
-
-El botón **Localizarme**, junto al zoom, solicita tu ubicación únicamente al
-pulsarlo. Para comparar miniaturas y copiar código con o sin el plugin, usa la
-[vista previa]({{ '/preview/' | relative_url }}).
-
-La **lupa**, junto a los controles del mapa, abre la búsqueda de direcciones de
-CartoCiudad. Introduce calle, número y municipio, pulsa **Buscar** y elige un
-resultado para centrar el mapa. Puedes cerrar el formulario con **×**, Escape
-o un clic fuera. Las capas seleccionadas se conservan.
-
-En el visor, **Restablecer** recarga la página y recupera el fondo inicial, la
-posición y el zoom del mapa, los filtros y los controles predeterminados.
-También elimina los marcadores de ubicación y búsqueda. En la vista previa,
-el botón se llama **Restablecer vista inicial**.
+- La [vista previa]({{ '/preview/' | relative_url }}) muestra miniaturas de
+  todas las capas y copia su código, con o sin el plugin.
+- El [visor]({{ '/visor/' | relative_url }}) sirve para componer tu mapa a
+  pantalla completa: elige un fondo, añade transparencias encima y ajusta su
+  opacidad en **Tu mapa**. La ubicación y la búsqueda de direcciones de
+  CartoCiudad solo envían peticiones cuando pulsas sus botones.
 
 ## Compatibilidad y cambios de nombres
 
