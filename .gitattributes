@@ -1,2 +1,5 @@
+# Check out text files with LF on every platform, as ESLint expects.
+* text=auto eol=lf
+
 *.css linguist-detectable=false
 *.html linguist-detectable=false
