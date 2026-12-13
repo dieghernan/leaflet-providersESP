@@ -1,0 +1,1267 @@
+[
+  {
+    "id": "IDErioja",
+    "title": "Cartografía de La Rioja",
+    "organization": "IDErioja",
+    "intro": "Cartografía de [IDErioja](https://www.iderioja.org/), servida como teselas XYZ.\nLas variantes se comprobaron alrededor de Logroño. No debe suponerse que ofrecen\nel mismo contenido o detalle fuera de La Rioja. No hay un documento OGC de\ncapacidades para este servicio.",
+    "layers": [
+      {
+        "names": [
+          "IDErioja",
+          "IDErioja.Base"
+        ],
+        "represents": "Mapa base de IDErioja.",
+        "notes": "Predeterminado. Detalle según la cobertura del servicio."
+      },
+      {
+        "names": [
+          "IDErioja.Relieve"
+        ],
+        "represents": "Mapa base con representación del relieve.",
+        "notes": "Fondo cartográfico. No proporciona valores de elevación consultables."
+      },
+      {
+        "names": [
+          "IDErioja.Claro"
+        ],
+        "represents": "Versión clara del mapa base.",
+        "notes": "Estilo de fondo para superponer información."
+      },
+      {
+        "names": [
+          "IDErioja.Oscuro"
+        ],
+        "represents": "Versión oscura del mapa base.",
+        "notes": "Estilo cartográfico oscuro. No cambia el tema de la aplicación."
+      }
+    ]
+  },
+  {
+    "id": "IGNBase",
+    "title": "Mapa base de España",
+    "organization": "IGN",
+    "intro": "Mapa base del IGN. [Capacidades del servicio WMTS](https://www.ign.es/wmts/ign-base?service=WMTS&request=GetCapabilities).\nTodas las variantes tienen **zoom nativo 20**.",
+    "layers": [
+      {
+        "names": [
+          "IGNBase",
+          "IGNBase.Todo"
+        ],
+        "represents": "Mapa base completo del IGN.",
+        "notes": "Fondo predeterminado."
+      },
+      {
+        "names": [
+          "IGNBase.Simplificado"
+        ],
+        "represents": "Callejero simplificado.",
+        "notes": "Reduce el contenido representado frente al mapa completo."
+      },
+      {
+        "names": [
+          "IGNBase.Gris"
+        ],
+        "represents": "Mapa base en tonos grises.",
+        "notes": "Fondo neutro para combinar con capas temáticas."
+      },
+      {
+        "names": [
+          "IGNBase.TodoNoFondo"
+        ],
+        "represents": "Contenido del mapa base sin su fondo cartográfico.",
+        "notes": "Zoom mínimo 4. Conserva la configuración de imagen de este producto."
+      },
+      {
+        "names": [
+          "IGNBase.Orto"
+        ],
+        "represents": "Cartografía del IGN preparada para acompañar ortofotografía.",
+        "notes": "Zoom mínimo 5. No sustituye a la ortofoto de PNOA."
+      }
+    ]
+  },
+  {
+    "id": "MDT",
+    "title": "Modelos digitales del terreno",
+    "organization": "IDEE / IGN",
+    "intro": "Representaciones del terreno de IDEE/IGN. [WMTS](https://servicios.idee.es/wmts/mdt?service=WMTS&request=GetCapabilities)\ny [WMS](https://servicios.idee.es/wms-inspire/mdt?service=WMS&request=GetCapabilities).\nLas imágenes de elevación y relieve no son una descarga del modelo numérico.",
+    "layers": [
+      {
+        "names": [
+          "MDT",
+          "MDT.Elevaciones"
+        ],
+        "represents": "Representación cartográfica de elevaciones.",
+        "notes": "WMTS. Zoom nativo 20."
+      },
+      {
+        "names": [
+          "MDT.Relieve"
+        ],
+        "represents": "Representación del relieve del terreno.",
+        "notes": "WMTS. Zoom nativo 20."
+      },
+      {
+        "names": [
+          "MDT.CurvasNivel"
+        ],
+        "represents": "Curvas de nivel.",
+        "notes": "WMS. Zoom mínimo 12."
+      },
+      {
+        "names": [
+          "MDT.SpotElevation"
+        ],
+        "represents": "Puntos de cota.",
+        "notes": "WMS. Zoom mínimo 14."
+      }
+    ]
+  },
+  {
+    "id": "PNOA",
+    "title": "Ortofotos PNOA de máxima actualidad",
+    "organization": "IGN",
+    "intro": "Ortofotografía del Plan Nacional de Ortofotografía Aérea.\n[WMTS](https://www.ign.es/wmts/pnoa-ma?service=WMTS&request=GetCapabilities)\ny [WMS](https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&request=GetCapabilities).\n«Máxima actualidad» no implica fotografía en tiempo real ni una fecha de vuelo\núnica para todas las zonas.",
+    "layers": [
+      {
+        "names": [
+          "PNOA",
+          "PNOA.MaximaActualidad"
+        ],
+        "represents": "Ortofoto de máxima actualidad disponible en el servicio.",
+        "notes": "WMTS. Zoom mínimo 4 y nativo 20. Fecha y resolución según la zona."
+      },
+      {
+        "names": [
+          "PNOA.Mosaico"
+        ],
+        "represents": "Elementos del mosaico de ortofotografía.",
+        "notes": "WMS. Zoom mínimo 4. No es la misma capa que la imagen continua de máxima actualidad."
+      }
+    ]
+  },
+  {
+    "id": "OcupacionSuelo",
+    "title": "Ocupación y usos del suelo",
+    "organization": "IDEE",
+    "intro": "Cartografía de ocupación y uso del suelo de IDEE.\n[Capacidades WMTS](https://servicios.idee.es/wmts/ocupacion-suelo?service=WMTS&request=GetCapabilities).\nZoom nativo 20. Las clases representadas dependen del producto y su fecha de referencia.",
+    "layers": [
+      {
+        "names": [
+          "OcupacionSuelo",
+          "OcupacionSuelo.Ocupacion"
+        ],
+        "represents": "Cobertura u ocupación del suelo.",
+        "notes": "Describe la cobertura representada por el servicio, no su evolución en tiempo real."
+      },
+      {
+        "names": [
+          "OcupacionSuelo.Usos"
+        ],
+        "represents": "Usos del suelo.",
+        "notes": "El uso y la cobertura son conceptos distintos. Consulta la leyenda del producto."
+      }
+    ]
+  },
+  {
+    "id": "LiDAR",
+    "title": "Mapa LiDAR",
+    "organization": "IDEE",
+    "intro": "[Servicio WMTS LiDAR](https://wmts-mapa-lidar.idee.es/lidar?service=WMTS&request=GetCapabilities).",
+    "layers": [
+      {
+        "names": [
+          "LiDAR"
+        ],
+        "represents": "Visualización del modelo digital de superficie derivado de LiDAR.",
+        "notes": "Zoom nativo 20. Es una imagen cartográfica, no una nube de puntos ni una descarga de alturas."
+      }
+    ]
+  },
+  {
+    "id": "MTN",
+    "title": "Mapa Topográfico Nacional",
+    "organization": "IGN",
+    "intro": "[Mapa ráster del IGN](https://ign.es/wmts/mapa-raster?service=WMTS&request=GetCapabilities).",
+    "layers": [
+      {
+        "names": [
+          "MTN"
+        ],
+        "represents": "Mapa Topográfico Nacional en formato ráster.",
+        "notes": "Zoom mínimo 4 y nativo 20. La escala y edición del mapa condicionan el detalle."
+      }
+    ]
+  },
+  {
+    "id": "Geofisica",
+    "title": "Terremotos y peligrosidad sísmica",
+    "organization": "IGN",
+    "intro": "[Servicio WMS de geofísica del IGN](https://www.ign.es/wms-inspire/geofisica?service=WMS&request=GetCapabilities).\nLas capas de eventos y las de peligrosidad representan conceptos diferentes.\nLas primeras cambian con los datos del servicio. Las segundas son productos de\nreferencia y no una predicción de un terremoto concreto.",
+    "layers": [
+      {
+        "names": [
+          "Geofisica",
+          "Geofisica.Terremotos10dias"
+        ],
+        "represents": "Terremotos de los últimos 10 días.",
+        "notes": "Ventana temporal móvil. Puede no haber eventos en la vista."
+      },
+      {
+        "names": [
+          "Geofisica.Terremotos30dias"
+        ],
+        "represents": "Terremotos de los últimos 30 días.",
+        "notes": "Ventana temporal móvil."
+      },
+      {
+        "names": [
+          "Geofisica.Terremotos365dias"
+        ],
+        "represents": "Terremotos de los últimos 365 días.",
+        "notes": "Ventana temporal móvil."
+      },
+      {
+        "names": [
+          "Geofisica.ObservedEvents"
+        ],
+        "represents": "Eventos observados de la capa INSPIRE del servicio.",
+        "notes": "Su alcance lo define el servicio. No equivale a una ventana de 10, 30 o 365 días."
+      },
+      {
+        "names": [
+          "Geofisica.EstacionesSismicas"
+        ],
+        "represents": "Estaciones sísmicas de velocidad.",
+        "notes": "Localización de instrumentación, no terremotos."
+      },
+      {
+        "names": [
+          "Geofisica.HazardArea2002"
+        ],
+        "represents": "Áreas de peligrosidad sísmica del mapa NCSE-02 de 2002.",
+        "notes": "Producto de 2002. No es el mapa de 2015."
+      },
+      {
+        "names": [
+          "Geofisica.HazardArea"
+        ],
+        "represents": "Alias de `Geofisica.HazardArea2002`.",
+        "notes": "Conservado por compatibilidad. Prefiere el nombre con el año.",
+        "alias": true
+      },
+      {
+        "names": [
+          "Geofisica.HazardArea2015PGA"
+        ],
+        "represents": "Áreas de peligrosidad 2015, PGA-475.",
+        "notes": "Interpreta sus valores con la leyenda y documentación del producto."
+      },
+      {
+        "names": [
+          "Geofisica.HazardArea2015Isolineas"
+        ],
+        "represents": "Isolíneas de peligrosidad 2015, PGA-475.",
+        "notes": "Representación por isolíneas del producto de 2015."
+      },
+      {
+        "names": [
+          "Geofisica.HazardArea2015Intensidad"
+        ],
+        "represents": "Áreas de peligrosidad 2015, intensidad-475.",
+        "notes": "Representa intensidad, no aceleración PGA."
+      }
+    ]
+  },
+  {
+    "id": "VigilanciaVolcanica",
+    "title": "Erupciones volcánicas históricas",
+    "organization": "IGN",
+    "intro": "[Servicio WMS de volcanología del IGN](https://wms-volcanologia.ign.es/volcanologia?service=WMS&request=GetCapabilities).",
+    "layers": [
+      {
+        "names": [
+          "VigilanciaVolcanica",
+          "VigilanciaVolcanica.ErupcionesHistoricas"
+        ],
+        "represents": "Erupciones históricas registradas en el servicio.",
+        "notes": "Cobertura localizada. Comprobada alrededor de La Palma. No es un sistema de alertas en tiempo real."
+      }
+    ]
+  },
+  {
+    "id": "CaminoDeSantiago",
+    "title": "Camino de Santiago",
+    "organization": "IGN",
+    "intro": "[Servicio WMS del Camino de Santiago](https://www.ign.es/wms-inspire/camino-santiago?service=WMS&request=GetCapabilities).\nCada variante muestra la familia de itinerarios indicada. No todas tienen\ncontenido en toda España. Para información práctica de una ruta, consulta a su organismo responsable.",
+    "layers": [
+      {
+        "names": [
+          "CaminoDeSantiago",
+          "CaminoDeSantiago.CaminoFrances"
+        ],
+        "represents": "Camino Francés.",
+        "notes": "Itinerario predeterminado."
+      },
+      {
+        "names": [
+          "CaminoDeSantiago.CaminosFrancia"
+        ],
+        "represents": "Caminos de Francia.",
+        "notes": "Cobertura de los itinerarios recogidos en el servicio."
+      },
+      {
+        "names": [
+          "CaminoDeSantiago.CaminosGalicia"
+        ],
+        "represents": "Caminos de Galicia.",
+        "notes": "Cobertura regional."
+      },
+      {
+        "names": [
+          "CaminoDeSantiago.CaminosDelNorte"
+        ],
+        "represents": "Caminos del norte.",
+        "notes": "Cobertura de esa familia de itinerarios."
+      },
+      {
+        "names": [
+          "CaminoDeSantiago.CaminosAndaluces"
+        ],
+        "represents": "Caminos andaluces.",
+        "notes": "Cobertura de esa familia de itinerarios."
+      },
+      {
+        "names": [
+          "CaminoDeSantiago.CaminosCentro"
+        ],
+        "represents": "Caminos del centro.",
+        "notes": "Cobertura de esa familia de itinerarios."
+      },
+      {
+        "names": [
+          "CaminoDeSantiago.CaminosEste"
+        ],
+        "represents": "Caminos del este.",
+        "notes": "Cobertura de esa familia de itinerarios."
+      },
+      {
+        "names": [
+          "CaminoDeSantiago.CaminosNordeste"
+        ],
+        "represents": "Caminos del nordeste.",
+        "notes": "Nombre recomendado para la capa actual `caminos_nordeste`."
+      },
+      {
+        "names": [
+          "CaminoDeSantiago.CaminosCatalanes"
+        ],
+        "represents": "Alias de `CaminoDeSantiago.CaminosNordeste`.",
+        "notes": "Compatibilidad: ya no solicita la antigua capa `caminos_catalanes`.",
+        "alias": true
+      },
+      {
+        "names": [
+          "CaminoDeSantiago.CaminosSureste"
+        ],
+        "represents": "Caminos del sureste.",
+        "notes": "Cobertura de esa familia de itinerarios."
+      },
+      {
+        "names": [
+          "CaminoDeSantiago.CaminosInsulares"
+        ],
+        "represents": "Caminos insulares.",
+        "notes": "Cobertura insular según el servicio."
+      },
+      {
+        "names": [
+          "CaminoDeSantiago.CaminosPortugueses"
+        ],
+        "represents": "Caminos portugueses.",
+        "notes": "Cobertura de esa familia de itinerarios."
+      }
+    ]
+  },
+  {
+    "id": "Catastro",
+    "title": "Catastro",
+    "organization": "Dirección General del Catastro",
+    "intro": "[WMS INSPIRE de Catastro](https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx?service=WMS&request=GetCapabilities)\ny [WMS clásico](https://ovc.catastro.meh.es/Cartografia/WMS/ServidorWMS.aspx?service=WMS&request=GetCapabilities).\nLa cobertura es la ofrecida por estos servicios. La imagen WMS no permite\nseleccionar una parcela ni obtener por sí sola su ficha catastral.",
+    "layers": [
+      {
+        "names": [
+          "Catastro",
+          "Catastro.CadastralParcel"
+        ],
+        "represents": "Parcelas catastrales INSPIRE.",
+        "notes": "Zoom mínimo 10. WMS 1.3.0."
+      },
+      {
+        "names": [
+          "Catastro.Catastro"
+        ],
+        "represents": "Cartografía catastral del servicio clásico.",
+        "notes": "Zoom mínimo 1. WMS 1.1.1. El servicio decide qué detalle muestra a cada escala."
+      },
+      {
+        "names": [
+          "Catastro.Parcela"
+        ],
+        "represents": "Parcelas del servicio clásico.",
+        "notes": "Zoom mínimo 15. WMS 1.1.1."
+      },
+      {
+        "names": [
+          "Catastro.CadastralZoning"
+        ],
+        "represents": "Zonificación catastral INSPIRE.",
+        "notes": "Zoom mínimo 10."
+      },
+      {
+        "names": [
+          "Catastro.Address"
+        ],
+        "represents": "Direcciones INSPIRE de Catastro.",
+        "notes": "Zoom mínimo 10. No es la capa de direcciones de Cartociudad."
+      },
+      {
+        "names": [
+          "Catastro.Building"
+        ],
+        "represents": "Edificios INSPIRE.",
+        "notes": "Zoom mínimo 10."
+      },
+      {
+        "names": [
+          "Catastro.BuildingPart"
+        ],
+        "represents": "Partes de edificios INSPIRE.",
+        "notes": "Zoom mínimo 10."
+      },
+      {
+        "names": [
+          "Catastro.AdministrativeBoundary"
+        ],
+        "represents": "Límites administrativos del servicio catastral.",
+        "notes": "Zoom mínimo 10. Fuente distinta de UnidadesAdm."
+      },
+      {
+        "names": [
+          "Catastro.AdministrativeUnit"
+        ],
+        "represents": "Unidades administrativas del servicio catastral.",
+        "notes": "Zoom mínimo 10."
+      }
+    ]
+  },
+  {
+    "id": "RedTransporte",
+    "title": "Redes de transporte",
+    "organization": "IDEE",
+    "intro": "[Servicio WMS de transportes de IDEE](https://servicios.idee.es/wms-inspire/transportes?service=WMS&request=GetCapabilities).\nLas capas representan infraestructuras, no tráfico, horarios ni disponibilidad\nen tiempo real. Los elementos pequeños requieren acercarse a su ubicación.",
+    "layers": [
+      {
+        "names": [
+          "RedTransporte",
+          "RedTransporte.Carreteras"
+        ],
+        "represents": "Tramos de la red de carreteras.",
+        "notes": "Representación de la red, no un servicio de cálculo de rutas."
+      },
+      {
+        "names": [
+          "RedTransporte.Ferroviario"
+        ],
+        "represents": "Tramos de la red ferroviaria.",
+        "notes": "No incluye información operativa en tiempo real."
+      },
+      {
+        "names": [
+          "RedTransporte.Aerodromo"
+        ],
+        "represents": "Áreas de aeródromos.",
+        "notes": "Cobertura localizada."
+      },
+      {
+        "names": [
+          "RedTransporte.Pistas"
+        ],
+        "represents": "Áreas de pistas de aeródromos.",
+        "notes": "Detalle aeroportuario. Cobertura localizada."
+      },
+      {
+        "names": [
+          "RedTransporte.CallesRodaje"
+        ],
+        "represents": "Áreas de calles de rodaje.",
+        "notes": "Detalle aeroportuario. Cobertura localizada."
+      },
+      {
+        "names": [
+          "RedTransporte.Plataformas"
+        ],
+        "represents": "Áreas de plataformas aeroportuarias.",
+        "notes": "Detalle aeroportuario. Cobertura localizada."
+      },
+      {
+        "names": [
+          "RedTransporte.TransporteCable"
+        ],
+        "represents": "Enlaces de transporte por cable.",
+        "notes": "Solo donde el servicio recoge estos elementos."
+      },
+      {
+        "names": [
+          "RedTransporte.AreaServicio"
+        ],
+        "represents": "Áreas de servicio de la red viaria.",
+        "notes": "Elementos localizados, no un inventario de servicios comerciales."
+      },
+      {
+        "names": [
+          "RedTransporte.EstacionesFerroviario"
+        ],
+        "represents": "Áreas de estaciones ferroviarias.",
+        "notes": "No muestra salidas, llegadas ni horarios."
+      },
+      {
+        "names": [
+          "RedTransporte.Puertos"
+        ],
+        "represents": "Áreas portuarias.",
+        "notes": "Cobertura localizada en puertos."
+      }
+    ]
+  },
+  {
+    "id": "Cartociudad",
+    "title": "Direcciones y códigos postales",
+    "organization": "CartoCiudad",
+    "intro": "[Servicio WMS de direcciones y códigos postales](https://www.cartociudad.es/wms-inspire/direcciones-ccpp?service=WMS&request=GetCapabilities).\nLos umbrales se comprobaron en Madrid y Logroño con teselas estándar de 256 × 256\npíxeles. El renderizado depende de la escala. Parámetros o tamaños de tesela\ndistintos pueden modificar lo que se ve.",
+    "layers": [
+      {
+        "names": [
+          "Cartociudad",
+          "Cartociudad.CodigosPostales"
+        ],
+        "represents": "Representación de códigos postales.",
+        "notes": "Zoom mínimo 11. Las muestras en zoom 9 y 10 eran transparentes. No es una descarga de polígonos postales."
+      },
+      {
+        "names": [
+          "Cartociudad.Direcciones"
+        ],
+        "represents": "Direcciones de Cartociudad.",
+        "notes": "Zoom mínimo 17. Las muestras en zoom 15 y 16 eran transparentes. No es un geocodificador."
+      }
+    ]
+  },
+  {
+    "id": "NombresGeograficos",
+    "title": "Nombres geográficos",
+    "organization": "IGN",
+    "intro": "[Servicio WMS de nombres geográficos del IGN](https://www.ign.es/wms-inspire/ngbe?service=WMS&request=GetCapabilities).",
+    "layers": [
+      {
+        "names": [
+          "NombresGeograficos"
+        ],
+        "represents": "Topónimos de la capa INSPIRE de nombres geográficos.",
+        "notes": "Zoom mínimo 6. La colocación de etiquetas depende del servicio y la escala."
+      }
+    ]
+  },
+  {
+    "id": "UnidadesAdm",
+    "title": "Límites y unidades administrativas",
+    "organization": "IGN",
+    "intro": "[Servicio WMS de unidades administrativas del IGN](https://www.ign.es/wms-inspire/unidades-administrativas?service=WMS&request=GetCapabilities).\nLa capa histórica se sirve por separado. El plugin no añade un selector temporal.",
+    "layers": [
+      {
+        "names": [
+          "UnidadesAdm",
+          "UnidadesAdm.Limites"
+        ],
+        "represents": "Límites administrativos.",
+        "notes": "Representa líneas de límite, no las superficies de las unidades."
+      },
+      {
+        "names": [
+          "UnidadesAdm.LimitesHistoricos"
+        ],
+        "represents": "Límites administrativos históricos.",
+        "notes": "Consulta los metadatos del servicio para interpretar su referencia temporal."
+      },
+      {
+        "names": [
+          "UnidadesAdm.Unidades"
+        ],
+        "represents": "Unidades administrativas.",
+        "notes": "Representa las unidades del servicio. No sustituye a una descarga de sus geometrías."
+      }
+    ]
+  },
+  {
+    "id": "Hidrografia",
+    "title": "Hidrografía",
+    "organization": "IDEE / MITECO",
+    "intro": "[Servicio WMS de hidrografía de IDEE](https://servicios.idee.es/wms-inspire/hidrografia?service=WMS&request=GetCapabilities).\nSubcuencas usa un [servicio específico de MITECO](https://gis.miteco.gob.es/geoserver/agua/subcuencas/wms?service=WMS&request=GetCapabilities).\nSon capas de referencia hidrográfica, no mediciones de caudal o estado del agua\nen tiempo real. La presencia de elementos y su detalle varían con la zona y escala.",
+    "layers": [
+      {
+        "names": [
+          "Hidrografia",
+          "Hidrografia.MasaAgua"
+        ],
+        "represents": "Masas de agua.",
+        "notes": "Representación de elementos hidrográficos."
+      },
+      {
+        "names": [
+          "Hidrografia.Cuencas"
+        ],
+        "represents": "Cuencas hidrográficas.",
+        "notes": "Delimitaciones de cuencas del servicio IDEE."
+      },
+      {
+        "names": [
+          "Hidrografia.Subcuencas"
+        ],
+        "represents": "Subcuencas de los cauces de la red hidrográfica básica.",
+        "notes": "Servicio MITECO distinto del resto de variantes."
+      },
+      {
+        "names": [
+          "Hidrografia.POI"
+        ],
+        "represents": "Puntos de interés hidrográfico.",
+        "notes": "Solo donde existen elementos en el servicio."
+      },
+      {
+        "names": [
+          "Hidrografia.ManMade"
+        ],
+        "represents": "Objetos artificiales de la hidrografía.",
+        "notes": "Zoom mínimo 10."
+      },
+      {
+        "names": [
+          "Hidrografia.LineaCosta"
+        ],
+        "represents": "Límite entre tierra y agua.",
+        "notes": "No equivale a los límites marítimos de la capa LimitesMaritimos."
+      },
+      {
+        "names": [
+          "Hidrografia.Rios"
+        ],
+        "represents": "Red hidrográfica.",
+        "notes": "Zoom mínimo 6."
+      },
+      {
+        "names": [
+          "Hidrografia.Humedales"
+        ],
+        "represents": "Humedales.",
+        "notes": "Cobertura localizada según el inventario del servicio."
+      }
+    ]
+  },
+  {
+    "id": "Militar",
+    "title": "Cartografía militar",
+    "organization": "Ministerio de Defensa",
+    "intro": "[Servicio WMS de cartografía militar](https://wms-defensa.idee.es/mapas?service=WMS&request=GetCapabilities).\nCada variante representa una serie cartográfica. Su cobertura, edición y detalle\ndependen de esa serie. Ampliar la imagen no aumenta el detalle de origen.",
+    "layers": [
+      {
+        "names": [
+          "Militar",
+          "Militar.CEGET1M"
+        ],
+        "represents": "Cartografía de la serie CEGET 1M.",
+        "notes": "Consulta la cobertura y edición de la serie."
+      },
+      {
+        "names": [
+          "Militar.CEGETM7814"
+        ],
+        "represents": "Cartografía de la serie CEGET M7814.",
+        "notes": "Cobertura y detalle propios de esa serie."
+      },
+      {
+        "names": [
+          "Militar.CEGETM7815"
+        ],
+        "represents": "Cartografía de la serie CEGET M7815.",
+        "notes": "Cobertura y detalle propios de esa serie."
+      },
+      {
+        "names": [
+          "Militar.CEGETM682"
+        ],
+        "represents": "Cartografía de la serie CEGET M682.",
+        "notes": "Cobertura y detalle propios de esa serie."
+      },
+      {
+        "names": [
+          "Militar.CECAF1M"
+        ],
+        "represents": "Cartografía de la serie CECAF CNV 1M.",
+        "notes": "Producto distinto de las series CEGET."
+      }
+    ]
+  },
+  {
+    "id": "ADIF",
+    "title": "Red ferroviaria de ADIF",
+    "organization": "ADIF",
+    "intro": "El servicio configurado es `http://ideadif.adif.es/services/wms`.\nLas peticiones HTTP y HTTPS devolvieron **403** en la auditoría del 27 de octubre\nde 2026. No se pudo verificar su contenido. Eso no demuestra que se haya retirado.\nAdemás, la URL HTTP configurada puede quedar bloqueada como contenido mixto en\nuna página HTTPS. Las configuraciones se conservan, pero no se garantiza su uso.",
+    "layers": [
+      {
+        "names": [
+          "ADIF",
+          "ADIF.Vias"
+        ],
+        "represents": "Tramos de la red ferroviaria de ADIF.",
+        "notes": "Servicio no verificado. Respuesta 403 en la auditoría."
+      },
+      {
+        "names": [
+          "ADIF.Nodos"
+        ],
+        "represents": "Nodos de la red ferroviaria.",
+        "notes": "Servicio no verificado. Respuesta 403 en la auditoría."
+      },
+      {
+        "names": [
+          "ADIF.Estaciones"
+        ],
+        "represents": "Nodos de estaciones ferroviarias.",
+        "notes": "Servicio no verificado. Respuesta 403 en la auditoría."
+      }
+    ]
+  },
+  {
+    "id": "LimitesMaritimos",
+    "title": "Límites marítimos",
+    "organization": "Instituto Hidrográfico de la Marina",
+    "intro": "[Servicio WMS del Instituto Hidrográfico de la Marina](https://ideihm.covam.es/ihm-inspire/wms-unidadesmaritimas?service=WMS&request=GetCapabilities).\nSon capas de referencia de unidades marítimas, no cartas para navegación.",
+    "layers": [
+      {
+        "names": [
+          "LimitesMaritimos",
+          "LimitesMaritimos.LimitesMaritimos"
+        ],
+        "represents": "Límites de unidades marítimas.",
+        "notes": "Cobertura marítima. Puede no haber contenido sobre tierra."
+      },
+      {
+        "names": [
+          "LimitesMaritimos.LineasBase"
+        ],
+        "represents": "Líneas de base.",
+        "notes": "Elementos distintos de los límites de unidades marítimas."
+      }
+    ]
+  },
+  {
+    "id": "Copernicus",
+    "title": "Copernicus Land Monitoring Service",
+    "organization": "EEA",
+    "intro": "Productos de [Copernicus Land Monitoring Service](https://land.copernicus.eu/),\nservidos por EEA. Las ocho variantes soportadas se migraron y comprobaron el\n28 de octubre de 2026. Su cobertura es europea, con zonas sin datos según el\nproducto. Conservan los años de referencia 2012 y 2015, no la actualidad.\nConsulta la [política de datos](https://land.copernicus.eu/en/data-policy).",
+    "layers": [
+      {
+        "names": [
+          "Copernicus",
+          "Copernicus.Forest"
+        ],
+        "represents": "Densidad de cobertura arbórea de 2015.",
+        "notes": "Combina las capas WMS de 20 m y 100 m según escala. No es un inventario forestal actual."
+      },
+      {
+        "names": [
+          "Copernicus.ForestLeaf"
+        ],
+        "represents": "Tipo de hoja dominante de 2015.",
+        "notes": "WMS en EPSG:4326. El plugin configura ese CRS automáticamente."
+      },
+      {
+        "names": [
+          "Copernicus.WaterWet"
+        ],
+        "represents": "Agua y humedad de 2015.",
+        "notes": "Producto temático de referencia. No muestra inundaciones actuales."
+      },
+      {
+        "names": [
+          "Copernicus.SoilSeal"
+        ],
+        "represents": "Densidad de impermeabilización del suelo de 2015.",
+        "notes": "No representa cambios posteriores a ese producto."
+      },
+      {
+        "names": [
+          "Copernicus.GrassLand"
+        ],
+        "represents": "Pastizales de 2015.",
+        "notes": "Cobertura y clasificación propias del producto."
+      },
+      {
+        "names": [
+          "Copernicus.RiparianLandCover"
+        ],
+        "represents": "Cobertura del suelo de zonas ribereñas de 2012.",
+        "notes": "Cobertura localizada. Combina capas ráster y vectoriales del WMS según escala."
+      },
+      {
+        "names": [
+          "Copernicus.Natura2k"
+        ],
+        "represents": "Producto Natura 2000 de 2012.",
+        "notes": "Limitado a la cobertura del producto. No es el inventario vigente de espacios protegidos."
+      },
+      {
+        "names": [
+          "Copernicus.UrbanAtlas"
+        ],
+        "represents": "Usos del suelo de Urban Atlas 2012.",
+        "notes": "Zoom mínimo 8. Cobertura de las zonas urbanas incluidas en el producto."
+      },
+      {
+        "names": [
+          "Copernicus.RiparianGreen"
+        ],
+        "represents": "Antigua capa de elementos lineales verdes de zonas ribereñas.",
+        "notes": "Deprecada: endpoint IGN no disponible, sin sustituto equivalente confirmado. No aparece en la vista previa ni en el visor."
+      }
+    ]
+  },
+  {
+    "id": "ParquesNaturales",
+    "title": "Parques nacionales",
+    "organization": "OAPN",
+    "intro": "Aunque el proveedor se llama `ParquesNaturales`, sus capas corresponden a\n**parques nacionales** y sus zonas periféricas de protección del OAPN.\n[Capacidades del servicio WMS](https://sigred.oapn.es/geoserverOAPN/LimitesParquesNacionalesZPP/ows?service=WMS&request=GetCapabilities).\nNo es un inventario de todos los espacios naturales protegidos. En la auditoría,\nalgunos clientes tuvieron problemas con la cadena de certificados del servidor.\nLa comprobación con el almacén TLS de Windows sí obtuvo imágenes.",
+    "layers": [
+      {
+        "names": [
+          "ParquesNaturales",
+          "ParquesNaturales.Limites"
+        ],
+        "represents": "Límites de parques nacionales.",
+        "notes": "Cobertura localizada en los parques recogidos por OAPN."
+      },
+      {
+        "names": [
+          "ParquesNaturales.ZonasPerifericas"
+        ],
+        "represents": "Zonas periféricas de protección de parques nacionales.",
+        "notes": "No todos los parques tienen necesariamente una zona representada."
+      }
+    ]
+  },
+  {
+    "id": "PNOAHistorico",
+    "title": "Ortofotos históricas del PNOA",
+    "organization": "IGN",
+    "intro": "Vuelos históricos y selección quinquenal del PNOA. La cobertura varía por vuelo\ny año. Las zonas sin ortofoto pueden devolver imágenes vacías.\n\n[Capacidades del servicio](https://www.ign.es/wms/pnoa-historico?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: IGN / Sistema Cartográfico Nacional.",
+    "layers": [
+      {
+        "names": [
+          "PNOAHistorico.Americano",
+          "PNOAHistorico"
+        ],
+        "represents": "Americano (Serie B, 1956-1957)"
+      },
+      {
+        "names": [
+          "PNOAHistorico.Interministerial"
+        ],
+        "represents": "Interministerial (1973-1986)"
+      },
+      {
+        "names": [
+          "PNOAHistorico.Nacional"
+        ],
+        "represents": "Nacional (1981-1986)"
+      },
+      {
+        "names": [
+          "PNOAHistorico.OLISTAT"
+        ],
+        "represents": "OLISTAT (1997-1998)"
+      },
+      {
+        "names": [
+          "PNOAHistorico.SIGPAC"
+        ],
+        "represents": "SIGPAC (1997-2003)"
+      },
+      {
+        "names": [
+          "PNOAHistorico.PNOA2004"
+        ],
+        "represents": "PNOA 2004"
+      },
+      {
+        "names": [
+          "PNOAHistorico.PNOA2009"
+        ],
+        "represents": "PNOA 2009"
+      },
+      {
+        "names": [
+          "PNOAHistorico.PNOA2014"
+        ],
+        "represents": "PNOA 2014"
+      },
+      {
+        "names": [
+          "PNOAHistorico.PNOA2019"
+        ],
+        "represents": "PNOA 2019"
+      },
+      {
+        "names": [
+          "PNOAHistorico.PNOA2024"
+        ],
+        "represents": "PNOA 2024"
+      }
+    ]
+  },
+  {
+    "id": "MTNHistorico",
+    "title": "Primeras ediciones del MTN",
+    "organization": "IGN",
+    "intro": "Primeras ediciones de MTN50 y MTN25 y minutas de MTN50. Documentos históricos de\nfechas variables según la hoja. Zoom nativo 19.\n\n[Capacidades del servicio](https://www.ign.es/wmts/primera-edicion-mtn?service=WMTS&request=GetCapabilities&version=1.0.0). Atribución: IGN / Sistema Cartográfico Nacional.",
+    "layers": [
+      {
+        "names": [
+          "MTNHistorico.MTN50",
+          "MTNHistorico"
+        ],
+        "represents": "Primera edición MTN50"
+      },
+      {
+        "names": [
+          "MTNHistorico.MTN25"
+        ],
+        "represents": "Primera edición MTN25"
+      },
+      {
+        "names": [
+          "MTNHistorico.Minutas"
+        ],
+        "represents": "Minutas MTN50 (catastrones)"
+      }
+    ]
+  },
+  {
+    "id": "Inundaciones",
+    "title": "Peligrosidad por inundación",
+    "organization": "MITECO",
+    "intro": "Peligrosidad por inundación fluvial y marina. El periodo de retorno no es una\npredicción de fecha. Cobertura limitada a las zonas estudiadas.\n\n[Capacidades del servicio](https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: MITECO.",
+    "layers": [
+      {
+        "names": [
+          "Inundaciones.FluvialT10",
+          "Inundaciones"
+        ],
+        "represents": "Fluvial T = 10 años"
+      },
+      {
+        "names": [
+          "Inundaciones.FluvialT100"
+        ],
+        "represents": "Fluvial T = 100 años"
+      },
+      {
+        "names": [
+          "Inundaciones.FluvialT500"
+        ],
+        "represents": "Fluvial T = 500 años"
+      },
+      {
+        "names": [
+          "Inundaciones.MarinaT100"
+        ],
+        "represents": "Marina T = 100 años"
+      },
+      {
+        "names": [
+          "Inundaciones.MarinaT500"
+        ],
+        "represents": "Marina T = 500 años"
+      }
+    ]
+  },
+  {
+    "id": "RedNatura",
+    "title": "Red Natura 2000",
+    "organization": "MITECO",
+    "intro": "Red Natura 2000. Incluye espacios de la red europea. No equivale al conjunto de\nespacios naturales protegidos.\n\n[Capacidades del servicio](https://iepnb.gob.es/geoserver/RN2000/rn2000/wms?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: MITECO.",
+    "layers": [
+      {
+        "names": [
+          "RedNatura.General",
+          "RedNatura"
+        ],
+        "represents": "Red Natura 2000"
+      }
+    ]
+  },
+  {
+    "id": "EspaciosProtegidos",
+    "title": "Espacios naturales protegidos",
+    "organization": "MITECO",
+    "intro": "Espacios naturales protegidos recopilados por MITECO. Las figuras y coberturas\ndependen de la información comunicada por las administraciones.\n\n[Capacidades del servicio](https://iepnb.gob.es/geoserver/ENP/enp/wms?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: MITECO.",
+    "layers": [
+      {
+        "names": [
+          "EspaciosProtegidos.General",
+          "EspaciosProtegidos"
+        ],
+        "represents": "Espacios naturales protegidos"
+      }
+    ]
+  },
+  {
+    "id": "SeccionesINE",
+    "title": "Secciones censales",
+    "organization": "INE",
+    "intro": "Secciones y distritos estadísticos de 2026 y 2021. Son límites territoriales,\nsin indicadores de población. No deben mezclarse años al unir datos.\n\n[Capacidades del servicio](https://servicios.ine.es/arcgis/services/WMS_INE_SECCIONES_G01/MapServer/WMSServer?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: Instituto Nacional de Estadística (INE).",
+    "layers": [
+      {
+        "names": [
+          "SeccionesINE.Secciones2026",
+          "SeccionesINE"
+        ],
+        "represents": "Secciones2026"
+      },
+      {
+        "names": [
+          "SeccionesINE.Distritos2026"
+        ],
+        "represents": "Distritos2026"
+      },
+      {
+        "names": [
+          "SeccionesINE.Secciones2021"
+        ],
+        "represents": "Secciones2021"
+      },
+      {
+        "names": [
+          "SeccionesINE.Distritos2021"
+        ],
+        "represents": "Distritos2021"
+      }
+    ]
+  },
+  {
+    "id": "Pendientes",
+    "title": "Pendientes del terreno",
+    "organization": "IGN",
+    "intro": "Modelo Digital de Pendientes MDP05. Imagen temática de pendientes. No descarga\nun modelo de elevaciones.\n\n[Capacidades del servicio](https://wms-pendientes.idee.es/pendientes?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: IGN / Sistema Cartográfico Nacional.",
+    "layers": [
+      {
+        "names": [
+          "Pendientes.MDP05",
+          "Pendientes"
+        ],
+        "represents": "Modelo Digital de Pendientes"
+      }
+    ]
+  },
+  {
+    "id": "GEODE",
+    "title": "Mapa geológico continuo",
+    "organization": "IGME-CSIC",
+    "intro": "Cartografía geológica continua del IGME-CSIC. La composición predeterminada\nreúne unidades, contactos, Cuaternario, ejes, buzamientos y rótulos. Detalle y\ncobertura según la cartografía de origen. La variante Cuaternario estaba\nanunciada en capacidades, pero no mostró elementos en las muestras consultadas.\n\n[Capacidades del servicio](https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geode_50/MapServer/WMSServer?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: IGME-CSIC.",
+    "layers": [
+      {
+        "names": [
+          "GEODE.Geologia",
+          "GEODE"
+        ],
+        "represents": "Recintos geología + Contactos + Cuaternario - Recintos  + Cuaternario - Lineas auxiliares + Ejes + Buzamientos + Rótulos unidades"
+      },
+      {
+        "names": [
+          "GEODE.Unidades"
+        ],
+        "represents": "Recintos geología"
+      },
+      {
+        "names": [
+          "GEODE.Contactos"
+        ],
+        "represents": "Contactos"
+      },
+      {
+        "names": [
+          "GEODE.Cuaternario"
+        ],
+        "represents": "Cuaternario - Recintos "
+      }
+    ]
+  },
+  {
+    "id": "SIGPAC",
+    "title": "Recintos agrícolas (SIGPAC)",
+    "organization": "FEGA / MAPA",
+    "intro": "Recintos y elementos del paisaje agrario. El servicio actual no publica una capa\nindependiente de parcelas. El cultivo declarado corresponde a 2025. El contenido\nde recintos puede actualizarse. Las capas de elementos del paisaje estaban\nanunciadas en capacidades, pero las muestras consultadas no contenían elementos\nvisibles.\n\n[Capacidades del servicio](https://sigpac-hubcloud.es/wms?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: FEGA / MAPA.",
+    "layers": [
+      {
+        "names": [
+          "SIGPAC.Recintos",
+          "SIGPAC"
+        ],
+        "represents": "Recinto"
+      },
+      {
+        "names": [
+          "SIGPAC.CultivoDeclarado2025"
+        ],
+        "represents": "Cultivo Declarado 2025"
+      },
+      {
+        "names": [
+          "SIGPAC.PaisajeAreas"
+        ],
+        "represents": "E. Paisaje - Área"
+      },
+      {
+        "names": [
+          "SIGPAC.PaisajeLineas"
+        ],
+        "represents": "E. Paisaje - Línea"
+      },
+      {
+        "names": [
+          "SIGPAC.PaisajePuntos"
+        ],
+        "represents": "E. Paisaje - Punto"
+      }
+    ]
+  },
+  {
+    "id": "MapaForestal",
+    "title": "Mapa Forestal de España",
+    "organization": "MITECO",
+    "intro": "Usos del Mapa Forestal de España, foto fija. Mapa general. No incluye una\nvariante por especie.\n\n[Capacidades del servicio](https://iepnb.gob.es/geoserver/foto_fija_mfe/ff_uso/wms?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: MITECO.",
+    "layers": [
+      {
+        "names": [
+          "MapaForestal.Usos",
+          "MapaForestal"
+        ],
+        "represents": "Usos del Mapa Forestal de España"
+      }
+    ]
+  },
+  {
+    "id": "Planimetrias",
+    "title": "Planimetrías históricas",
+    "organization": "IGN",
+    "intro": "Planimetrías históricas de 1870 a 1950. Cobertura y fecha según la hoja. Zoom\nnativo 20.\n\n[Capacidades del servicio](https://www.ign.es/wmts/minutas-cartograficas?service=WMTS&request=GetCapabilities&version=1.0.0). Atribución: IGN / Sistema Cartográfico Nacional.",
+    "layers": [
+      {
+        "names": [
+          "Planimetrias.Minutas",
+          "Planimetrias"
+        ],
+        "represents": "Planimetrías (1870-1950)"
+      }
+    ]
+  },
+  {
+    "id": "CaminosNaturales",
+    "title": "Caminos naturales",
+    "organization": "MAPA",
+    "intro": "Etapas de la Red de Caminos Naturales. Capa de itinerarios. No ofrece cálculo de\nrutas.\n\n[Capacidades del servicio](https://wms.mapama.gob.es/sig/desarrollorural/ccnn_etapas?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: MAPA.",
+    "layers": [
+      {
+        "names": [
+          "CaminosNaturales.Etapas",
+          "CaminosNaturales"
+        ],
+        "represents": "Caminos Naturales - Etapas"
+      }
+    ]
+  },
+  {
+    "id": "SpainByBike",
+    "title": "Rutas en bicicleta (Spain by Bike)",
+    "organization": "IGN",
+    "intro": "Etapas, tipos de vía, centros BTT y puertos de montaña. Las líneas y puntos se\nofrecen por separado.\n\n[Capacidades del servicio](https://wms-spainbybike.idee.es/spainbybike?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: IGN / Sistema Cartográfico Nacional.",
+    "layers": [
+      {
+        "names": [
+          "SpainByBike.Etapas",
+          "SpainByBike"
+        ],
+        "represents": "Etapas"
+      },
+      {
+        "names": [
+          "SpainByBike.TiposVia"
+        ],
+        "represents": "Tipos de vía"
+      },
+      {
+        "names": [
+          "SpainByBike.CentrosBTT"
+        ],
+        "represents": "Centros BTT"
+      },
+      {
+        "names": [
+          "SpainByBike.Puertos"
+        ],
+        "represents": "Puertos de montaña (líneas)"
+      },
+      {
+        "names": [
+          "SpainByBike.PuertosPuntos"
+        ],
+        "represents": "Puertos de montaña (puntos)"
+      }
+    ]
+  },
+  {
+    "id": "ViasPecuarias",
+    "title": "Vías pecuarias",
+    "organization": "MITECO",
+    "intro": "Red General de Vías Pecuarias, edición 2024. La cobertura depende de la\ninformación incorporada al inventario.\n\n[Capacidades del servicio](https://iepnb.gob.es/geoserver/vias_pecuarias/rgvp_2024/wms?service=WMS&request=GetCapabilities&version=1.3.0). Atribución: MITECO.",
+    "layers": [
+      {
+        "names": [
+          "ViasPecuarias.Red2024",
+          "ViasPecuarias"
+        ],
+        "represents": "Red General de Vías Pecuarias (2024)"
+      }
+    ]
+  },
+  {
+    "id": "PotencialSolar",
+    "title": "Potencial solar",
+    "organization": "IGN",
+    "intro": "Potencial solar global y en edificios. Cartografía temática estimada. Zoom\nnativo 20.\n\n[Capacidades del servicio](https://wmts-potencial-solar.idee.es/potencial-solar?service=WMTS&request=GetCapabilities&version=1.0.0). Atribución: IGN / Sistema Cartográfico Nacional.",
+    "layers": [
+      {
+        "names": [
+          "PotencialSolar.Global",
+          "PotencialSolar"
+        ],
+        "represents": "Potencial Solar Global"
+      },
+      {
+        "names": [
+          "PotencialSolar.Edificios"
+        ],
+        "represents": "Potencial Solar Edificios"
+      }
+    ]
+  }
+]

@@ -22,8 +22,11 @@ npx playwright install chromium
 
 After testing changes in `dev/leaflet-providersESP.js`, apply the changes you
 intend to publish to `dist/leaflet-providersESP.js`. The build reads that file
-and regenerates the minified distribution with **UglifyJS**. Run all checks
-before submitting a change.
+and regenerates the minified distribution with **UglifyJS**. Document every
+new or changed layer in `docs/_data/layer_reference.json`: it generates the
+layer reference (`docs/capas.md`) and the readable names, groups and
+descriptions of the map viewer. Each provider needs a readable `title` and its
+`organization`. Run all checks before submitting a change.
 
 ``` sh
 npm run build

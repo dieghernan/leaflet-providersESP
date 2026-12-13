@@ -1,0 +1,9 @@
+[
+{%- for provider in site.data.layer_reference -%}
+{"id":{{ provider.id | jsonify }},"title":{{ provider.title | jsonify }},"organization":{{ provider.organization | jsonify }},"layers":[
+{%- for layer in provider.layers -%}
+{"names":{{ layer.names | jsonify }},"represents":{{ layer.represents | jsonify }}{% if layer.alias %},"alias":true{% endif %}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

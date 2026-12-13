@@ -7,8 +7,8 @@ test.beforeEach(async({ page }, testInfo) => {
 		body: tile }));
 });
 
-const catalogCheckbox = (page, name) => page.getByRole('checkbox', { name,
-	exact: true });
+// Catalog checkboxes are named by their description followed by the layer identifier.
+const catalogCheckbox = (page, name) => page.getByRole('checkbox', { name: new RegExp('(^|\\s)' + name.replaceAll('.', '\\.') + '$') });
 const nativeInput = (page, name) => page.locator('.leaflet-control-layers label').filter({ hasText: new RegExp('^\\s*' + name.replace('.', '\\.') + '\\s*$') })
 	.locator('input');
 
@@ -47,7 +47,7 @@ test('added layers join Leaflet\'s control, which keeps one background visible',
 	await nativeInput(page, 'UnidadesAdm.Limites').uncheck();
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(2);
 	await page.getByRole('tab', { name: /Tu mapa/ }).click();
-	await expect(page.locator('#my-map-list .my-map-name')).toHaveText(['UnidadesAdm.Unidades', 'UnidadesAdm.Limites', 'IGNBase.Todo', 'IGNBase.Gris', 'PNOA.MaximaActualidad']);
+	await expect(page.locator('#my-map-list .my-map-id')).toHaveText(['UnidadesAdm.Unidades', 'UnidadesAdm.Limites', 'IGNBase.Todo', 'IGNBase.Gris', 'PNOA.MaximaActualidad']);
 	await expect(page.getByRole('button', { name: 'Mostrar UnidadesAdm.Limites' })).toBeVisible();
 	await addLayer(page, 'Transparencias', 'UnidadesAdm.Limites');
 	await catalogCheckbox(page, 'UnidadesAdm.Limites').uncheck();
@@ -196,6 +196,9 @@ test('the catalog opens beside the map on desktop and overlays it on compact scr
 				? viewport.height
 				: viewport.height / 2;
 			expect(panel.height).toBeCloseTo(expectedHeight);
+			for (const button of [toggle, page.getByRole('button', { name: 'Restablecer vista inicial' })]) {
+				expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
+			}
 		}
 		const closeBounds = await close.boundingBox();
 		const list = page.locator('#backgrounds-panel');
@@ -316,6 +319,69 @@ test('the service filter comes from the URL and keyboard tabs cycle through the 
 	await expect(catalogCheckbox(page, 'IGNBase.Todo')).toBeVisible();
 	await page.goto('/viewer.html?servicio=otro');
 	await expect(page.locator('#service-filter')).toHaveValue('');
+});
+
+test('the catalog groups layers by provider with readable names and searches them without accents', async({ page }) => {
+	await page.goto('/viewer.html');
+	await page.locator('#catalog-toggle').click();
+	const base = page.locator('#backgrounds-panel .catalog-group').filter({ hasText: 'Mapa base de España' });
+	await expect(base).toHaveAttribute('open', '');
+	await expect(base.locator('summary')).toContainText('IGN · 5 capas');
+	await expect(catalogCheckbox(page, 'IGNBase.Todo')).toBeChecked();
+	const pnoa = page.locator('#backgrounds-panel .catalog-group').filter({ hasText: 'Ortofotos PNOA de máxima actualidad' });
+	await expect(pnoa).not.toHaveAttribute('open', '');
+	await expect(catalogCheckbox(page, 'PNOA.MaximaActualidad')).toBeHidden();
+	await pnoa.locator('summary').click();
+	await expect(catalogCheckbox(page, 'PNOA.MaximaActualidad')).toBeVisible();
+	await page.getByRole('tab', { name: 'Transparencias' }).click();
+	await page.locator('#layer-search').fill('catastro parcela');
+	const catastro = page.locator('#overlays-panel .catalog-group').filter({ hasText: 'Catastro' });
+	await expect(catastro).toHaveAttribute('open', '');
+	await expect(catalogCheckbox(page, 'Catastro.Parcela')).toBeVisible();
+	await expect(catastro.getByRole('link', { name: 'Detalles en la referencia de Catastro (se abre en otra pestaña)' })).toHaveAttribute('href', /\/capas\/#catastro$/);
+	await page.locator('#layer-search').fill('miteco hidrografia');
+	await expect(page.locator('#overlays-panel .catalog-group:not([hidden]) .catalog-group-title')).toHaveText(['Hidrografía']);
+	await page.locator('#layer-search').fill('Caminos Catalanes');
+	await expect(page.locator('#layer-count')).toHaveText('No hay capas con estos filtros.');
+	await page.locator('#layer-search').fill('');
+	await expect(catastro).not.toHaveAttribute('open', '');
+	await page.getByRole('tab', { name: 'Fondos' }).click();
+	await expect(base).toHaveAttribute('open', '');
+});
+
+test('a layer outside its zoom range says when it becomes visible and zooms to it', async({ page }) => {
+	await page.goto('/viewer.html');
+	await page.locator('#catalog-toggle').click();
+	await addLayer(page, 'Transparencias', 'Catastro.Parcela');
+	await expect(page.locator('#layer-feedback')).toHaveText('Catastro.Parcela añadida a tu mapa. Visible desde el zoom 15.');
+	const item = page.locator('.catalog-item').filter({ has: catalogCheckbox(page, 'Catastro.Parcela') });
+	await expect(item.locator('.map-layer-badge')).toHaveText('Desde zoom 15');
+	await page.getByRole('tab', { name: /Tu mapa/ }).click();
+	const notice = page.locator('.my-map-item').filter({ hasText: 'Catastro.Parcela' })
+		.locator('.layer-notice');
+	await expect(notice).toContainText('Visible desde el zoom 15.');
+	await page.getByRole('button', { name: 'Acercar para ver Catastro.Parcela' }).click();
+	await expect(notice).toBeHidden();
+	await expect(page.getByRole('button', { name: 'Ocultar Catastro.Parcela' })).toBeFocused();
+	await page.getByRole('tab', { name: 'Transparencias' }).click();
+	await expect(item.locator('.map-layer-badge')).toHaveText('Visible');
+	await page.locator('.leaflet-control-zoom-out').click();
+	await page.getByRole('tab', { name: /Tu mapa/ }).click();
+	await expect(notice).toContainText('Visible desde el zoom 15.');
+});
+
+test('compact Tu mapa controls keep 44 px touch targets', async({ page }) => {
+	await page.setViewportSize({ width: 390,
+		height: 844 });
+	await page.goto('/viewer.html');
+	await page.locator('#catalog-toggle').click();
+	await addLayer(page, 'Transparencias', 'Catastro.Parcela');
+	await page.getByRole('tab', { name: /Tu mapa/ }).click();
+	for (const name of ['Acercar para ver Catastro.Parcela', 'Ocultar Catastro.Parcela', 'Quitar Catastro.Parcela']) {
+		expect((await page.getByRole('button', { name }).boundingBox()).height).toBeGreaterThanOrEqual(44);
+	}
+	await page.getByRole('button', { name: 'Quitar Catastro.Parcela' }).click();
+	expect((await page.getByRole('button', { name: 'Añadir transparencias' }).boundingBox()).height).toBeGreaterThanOrEqual(44);
 });
 
 test('geolocation runs only on demand and handles success and permission denial', async({ page, context }) => {
