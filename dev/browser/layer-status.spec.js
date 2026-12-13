@@ -35,10 +35,10 @@ for (const mode of ['viewer', 'preview']) {
 		await page.locator(viewer
 			? '#layer-search'
 			: '#preview-search').fill('IGNBase.Gris');
-		await page.getByRole(viewer
-			? 'checkbox'
-			: 'radio', { name: 'IGNBase.Gris',
-			exact: true }).check();
+		await (viewer
+			? page.getByRole('checkbox', { name: /(^|\s)IGNBase\.Gris$/ })
+			: page.getByRole('radio', { name: 'IGNBase.Gris',
+				exact: true })).check();
 		await expect(status).toContainText('Error de carga: IGNBase.Gris');
 		if (!viewer) {
 			await expect(status).toHaveAttribute('data-state', 'error');

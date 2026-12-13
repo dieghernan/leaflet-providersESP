@@ -32,6 +32,7 @@ const mapHeading = fs.readFileSync(path.join(root, 'docs/_includes/map-heading.h
 function mapApplication() {
 	const fragment = fs.readFileSync(path.join(root, 'docs/_includes/map-app.html'), 'utf8')
 		.replace('{{ page.title | escape }}', 'Visor de mapas')
+		.replace('{% include layer-reference.json %}', fs.readFileSync(path.join(root, 'docs/_data/layer_reference.json'), 'utf8'))
 		.replace(/\{\{\s*'([^']*)'\s*\|\s*relative_url\s*\}\}/g, '$1');
 	return { body: '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/map-ui.css"><link rel="stylesheet" href="/map-app.css"></head><body class="map-screen map-page">' + fragment + '<script src="/reset-map.js"></script><script src="/leaflet.js"></script><script src="/providers.js"></script><script src="/layer-status.js"></script><script src="/address-search.js"></script><script src="/map-app.js"></script></body></html>',
 		contentType: 'text/html' };

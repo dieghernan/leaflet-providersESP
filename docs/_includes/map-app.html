@@ -19,7 +19,7 @@
     </div>
     <div class="catalog-filters">
       <label class="visually-hidden" for="layer-search">Buscar capas</label>
-      <input id="layer-search" class="form-control form-control-sm" type="search" placeholder="Buscar capas…">
+      <input id="layer-search" class="form-control form-control-sm" type="search" placeholder="Buscar por nombre u organismo…">
       <label class="visually-hidden" for="service-filter">Servicio</label>
       <select id="service-filter" class="form-control form-control-sm">
         <option value="">WMS y WMTS</option>
@@ -35,6 +35,7 @@
       <p id="my-map-empty">Aún no has añadido transparencias. <button id="my-map-add" class="btn-outline theme-primary btn-sm" type="button">Añadir transparencias</button></p>
     </div>
   </dialog>
+  <script type="application/json" id="layer-reference">{% include layer-reference.json %}</script>
   <section class="map-stage" aria-label="Vista del mapa">
     <div id="map" role="region" aria-label="Mapa de España" tabindex="0"></div>
     <div class="map-messages"><p id="tile-status" class="map-status" role="status" aria-live="polite" aria-atomic="true"></p><p id="map-status" class="map-status" role="status" aria-live="polite"></p></div>

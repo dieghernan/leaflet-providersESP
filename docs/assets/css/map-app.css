@@ -90,6 +90,22 @@
   overflow-wrap: anywhere;
 }
 .catalog-layer input { flex: none; margin: 0; accent-color: var(--bs-primary-base, #245775); }
+.catalog-group { border-block-start: 1px solid var(--bs-border-subtle, #ddd); }
+.catalog-group[hidden] { display: none; }
+.catalog-group > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; min-height: 2.75rem; padding: .625rem .375rem; cursor: pointer; }
+.catalog-group > summary::before { content: "▸"; flex: none; color: var(--bs-fg-2, #555); }
+.catalog-group[open] > summary::before { content: "▾"; }
+.catalog-group > summary::-webkit-details-marker { display: none; }
+.catalog-group > summary:hover { background: var(--bs-bg-1, #f7f4ed); }
+.catalog-group-title { font-weight: 700; }
+.catalog-group-meta, .catalog-id, .my-map-id { color: var(--bs-fg-2, #555); }
+.catalog-group .catalog-item { margin-inline-start: 1rem; }
+.catalog-text { display: flex; flex-direction: column; min-width: 0; }
+.catalog-id, .my-map-id { font-size: .75rem; overflow-wrap: anywhere; }
+.my-map-id { display: block; }
+.catalog-more { display: block; margin: .25rem 0 .5rem 1.375rem; font-size: .875rem; }
+.layer-notice { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin: 0 .375rem .25rem; padding: .25rem .5rem; border-radius: var(--bs-radius-2, 4px); background: var(--bs-warning-bg-subtle, #fff4d6); color: var(--bs-warning-fg-emphasis, #5c4300); font-size: .875rem; }
+.layer-notice[hidden] { display: none; }
 .layer-feedback { position: absolute; z-index: 800; left: 50%; bottom: 60px; transform: translateX(-50%); max-width: calc(100% - 120px); pointer-events: none; }
 .catalog-tabs .map-layer-badge { margin-inline-start: .25rem; vertical-align: .0625rem; }
 .my-map-list { margin: 0; padding: 0; list-style: none; }
@@ -141,7 +157,9 @@
 .address-control .address-source a { display: inline; width: auto; height: auto; line-height: inherit; background: transparent; border: 0; color: var(--bs-link-color, #245775); }
 
 @media (max-width: 760px), (max-height: 500px) {
-  .viewer-toolbar button, #close-catalog, .my-map-actions button, #my-map-empty button { min-height: 2.75rem; }
+  /* .map-workspace outranks the compact .btn-sm height from map-ui.css. */
+  .map-workspace .viewer-toolbar button, #close-catalog, .map-workspace .my-map-actions button, .map-workspace #my-map-empty button, .map-workspace .layer-notice button { min-height: 2.75rem; }
+  .catalog-more { padding-block: .625rem; margin-block: 0; }
   .layer-catalog {
     position: fixed;
     inset: auto 0 var(--catalog-viewport-bottom, 0px);

@@ -160,7 +160,10 @@
 		row.className = 'my-map-row';
 		const name = document.createElement('span');
 		name.className = 'my-map-name';
-		name.textContent = entry.name;
+		name.textContent = entry.description;
+		const id = document.createElement('code');
+		id.className = 'my-map-id';
+		id.textContent = entry.name;
 		const kind = document.createElement('small');
 		kind.className = 'map-layer-badge';
 		kind.textContent = entry.overlay
@@ -172,7 +175,7 @@
 				: 'Fondo';
 		const title = document.createElement('div');
 		title.className = 'my-map-title';
-		title.append(name, ' ', kind);
+		title.append(name, ' ', kind, id);
 		const actions = document.createElement('div');
 		actions.className = 'my-map-actions';
 		row.append(title, actions);
@@ -190,7 +193,9 @@
 		if (entry.overlay || addedBackgrounds().length > 1) {
 			actions.append(actionButton('Quitar', 'Quitar ' + entry.name, 'remove:' + entry.name, () => removeLayer(entry, true)));
 		}
-		item.append(row, opacityControl(entry));
+		entry.notice = document.createElement('p');
+		entry.notice.className = 'layer-notice';
+		item.append(row, entry.notice, opacityControl(entry));
 		return item;
 	}
 
@@ -198,6 +203,52 @@
 		const overlays = added.filter((entry) => entry.overlay).reverse();
 		const backgrounds = addedBackgrounds().sort((a, b) => Number(shown(b)) - Number(shown(a)));
 		return overlays.concat(backgrounds);
+	}
+
+	// Leaflet hides a layer outside its zoom range or bounds; say so instead of showing an empty map.
+	function availability(entry) {
+		const { minZoom, maxZoom, bounds } = entry.layer.options;
+		const zoom = map.getZoom();
+		if (minZoom !== undefined && zoom < minZoom) {
+			return { text: 'Visible desde el zoom ' + minZoom + '.',
+				badge: 'Desde zoom ' + minZoom,
+				action: 'Acercar',
+				run: () => map.setZoom(minZoom) };
+		}
+		if (maxZoom !== undefined && zoom > maxZoom) {
+			return { text: 'Visible hasta el zoom ' + maxZoom + '.',
+				badge: 'Hasta zoom ' + maxZoom,
+				action: 'Alejar',
+				run: () => map.setZoom(maxZoom) };
+		}
+		if (bounds && !map.getBounds().intersects(bounds)) {
+			return { text: 'Fuera de su zona de cobertura.',
+				badge: 'Fuera de zona',
+				action: 'Ir a la zona',
+				run: () => map.fitBounds(bounds) };
+		}
+		return null;
+	}
+
+	function updateNotices() {
+		for (const entry of added) {
+			const visible = shown(entry);
+			const problem = visible
+				? availability(entry)
+				: null;
+			entry.badge.textContent = !visible
+				? 'Oculta'
+				: problem?.badge ?? 'Visible';
+			const notice = entry.notice;
+			if (!notice || notice.dataset.state === (problem?.text ?? '')) continue;
+			const hadFocus = notice.contains(document.activeElement);
+			notice.dataset.state = problem?.text ?? '';
+			notice.hidden = !problem;
+			notice.replaceChildren(...problem
+				? [problem.text + ' ', actionButton(problem.action, problem.action + ' para ver ' + entry.name, 'notice:' + entry.name, problem.run)]
+				: []);
+			if (hadFocus) notice.parentElement.querySelector('[data-focus-key]')?.focus();
+		}
 	}
 
 	function renderComposition(focusKey) {
@@ -213,10 +264,8 @@
 			entry.input.checked = included;
 			entry.item.classList.toggle('is-added', included);
 			entry.badge.hidden = !included;
-			entry.badge.textContent = shown(entry)
-				? 'Visible'
-				: 'Oculta';
 		}
+		updateNotices();
 		if (restore) {
 			// A button can disappear after its action; the same layer's opacity slider is the closest control.
 			const keys = [restore, 'opacity:' + restore.slice(restore.indexOf(':') + 1)];
@@ -247,7 +296,10 @@
 		}
 		renderComposition();
 		if (!userAction) return;
-		announce(entry.name + ' añadida a tu mapa.');
+		const problem = shown(entry) && availability(entry);
+		announce(entry.name + ' añadida a tu mapa.' + (problem
+			? ' ' + problem.text
+			: ''));
 		if (!hintShown && added.length > 1) {
 			hintShown = true; hint.hidden = false; toggle.setAttribute('aria-describedby', hint.id); hintTimer = window.setTimeout(hideHint, 4000);
 		}
@@ -284,6 +336,24 @@
 	map.on('layeradd layerremove', (event) => {
 		if (entries.some((entry) => entry.layer === event.layer)) renderComposition();
 	});
+	map.on('zoomend moveend', updateNotices);
+
+	const normalize = (value) => value.normalize('NFD').replace(/[̀-ͯ]/g, '')
+		.toLowerCase();
+
+	// Readable names come from the layer reference, the same data that generates /capas/.
+	const reference = JSON.parse(document.getElementById('layer-reference').textContent);
+	const described = new Map();
+	for (const group of reference) {
+		group.entries = [];
+		group.layers.forEach((layer, order) => {
+			for (const name of layer.names) {
+				described.set(name, { group,
+					layer,
+					order });
+			}
+		});
+	}
 
 	for (const [provider, definition] of Object.entries(providersESP)) {
 		for (const variant of definition.variants
@@ -293,30 +363,55 @@
 			const name = variant
 				? provider + '.' + variant
 				: provider;
+			const info = described.get(name);
+			// Aliases repeat another layer of the catalog.
+			if (info?.layer.alias) continue;
+			let group = info?.group ?? reference.find((item) => item.id === provider);
+			if (!group) {
+				group = { id: provider,
+					title: provider,
+					organization: '',
+					entries: [] };
+				reference.push(group);
+			}
 			const config = providerOpts(name);
-			entries.push({ name,
+			const entry = { name,
+				description: info
+					? info.layer.represents.replaceAll('`', '').replace(/\.$/, '')
+					: name,
+				order: info?.order ?? Infinity,
+				group,
 				overlay: Boolean(config.options.transparent || config.options.opacity < 1),
 				service: config.url.includes('{x}')
 					? 'WMTS'
 					: 'WMS',
-				opacity: Math.round((config.options.opacity ?? 1) * 100) });
+				opacity: Math.round((config.options.opacity ?? 1) * 100) };
+			entry.search = normalize([name, entry.description, group.title, group.organization].join(' '));
+			entries.push(entry);
+			group.entries.push(entry);
 		}
 	}
-	entries.sort((a, b) => a.name.localeCompare(b.name));
-	for (const entry of entries) {
+
+	function catalogItem(entry) {
 		const label = document.createElement('label');
 		label.className = 'catalog-layer';
 		const input = document.createElement('input');
 		input.type = 'checkbox';
+		const text = document.createElement('span');
+		text.className = 'catalog-text';
 		const name = document.createElement('span');
-		name.textContent = entry.name;
+		name.textContent = entry.description;
+		const id = document.createElement('code');
+		id.className = 'catalog-id';
+		id.textContent = entry.name;
+		text.append(name, ' ', id);
 		// The badge describes the state without becoming part of the layer's accessible name.
 		const badge = document.createElement('small');
 		badge.className = 'map-layer-badge';
 		badge.id = 'layer-state-' + entries.indexOf(entry);
 		badge.hidden = true;
 		input.setAttribute('aria-describedby', badge.id);
-		label.append(input, name);
+		label.append(input, text);
 		input.addEventListener('change', () => {
 			if (input.checked) addLayer(entry, true);
 			else removeLayer(entry);
@@ -327,30 +422,66 @@
 		Object.assign(entry, { input,
 			badge,
 			item });
-		document.getElementById(entry.overlay
+		return item;
+	}
+
+	const groups = [];
+	for (const overlay of [false, true]) {
+		const panel = document.getElementById(overlay
 			? 'overlays-panel'
-			: 'backgrounds-panel').append(item);
+			: 'backgrounds-panel');
+		for (const source of reference) {
+			const members = source.entries.filter((entry) => entry.overlay === overlay)
+				.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+			if (!members.length) continue;
+			const details = document.createElement('details');
+			details.className = 'catalog-group';
+			const summary = document.createElement('summary');
+			const title = document.createElement('span');
+			title.className = 'catalog-group-title';
+			title.textContent = source.title;
+			const meta = document.createElement('small');
+			meta.className = 'catalog-group-meta';
+			summary.append(title, ' ', meta);
+			const more = document.createElement('a');
+			more.className = 'catalog-more';
+			// A fixed relative path: the viewer lives at /visor/ beside /capas/.
+			more.href = '../capas/#' + encodeURIComponent(source.id.toLowerCase());
+			more.target = '_blank';
+			more.rel = 'noopener';
+			const context = document.createElement('span');
+			context.className = 'visually-hidden';
+			context.textContent = ' de ' + source.title + ' (se abre en otra pestaña)';
+			more.append('Detalles en la referencia', context);
+			details.append(summary, ...members.map(catalogItem), more);
+			panel.append(details);
+			groups.push({ details,
+				meta,
+				members,
+				organization: source.organization });
+		}
 	}
 
-	function prioritizeAdded() {
-		if (currentTab === 'my-map') return;
-		const panel = document.getElementById(currentTab + '-panel');
-		const focused = document.activeElement;
-		const items = [...panel.children];
-		items.sort((a, b) => Number(b.classList.contains('is-added')) - Number(a.classList.contains('is-added')));
-		items.forEach((item, index) => {
-			if (item !== panel.children[index]) panel.insertBefore(item, panel.children[index]);
-		});
-		if (panel.contains(focused) && focused !== document.activeElement) focused.focus();
-	}
-
-	const normalize = (value) => value.normalize('NFD').replace(/[̀-ͯ]/g, '')
-		.toLowerCase();
+	let lastQuery;
 	function filter() {
 		const query = normalize(search.value.trim());
+		const words = query.split(/\s+/);
 		for (const entry of entries) {
-			entry.item.hidden = !normalize(entry.name).includes(query) || Boolean(service.value && entry.service !== service.value);
+			entry.item.hidden = !words.every((word) => entry.search.includes(word)) || Boolean(service.value && entry.service !== service.value);
 		}
+		// Searching opens every matching group; clearing the search leaves open only the groups in use.
+		for (const group of groups) {
+			const count = group.members.filter((entry) => !entry.item.hidden).length;
+			group.details.hidden = count === 0;
+			group.meta.textContent = [
+				group.organization, count === 1
+					? '1 capa'
+					: count + ' capas'
+			].filter(Boolean).join(' · ');
+			if (query) group.details.open = true;
+			else if (query !== lastQuery) group.details.open = group.members.some((entry) => added.includes(entry));
+		}
+		lastQuery = query;
 		const composing = currentTab === 'my-map';
 		filters.hidden = composing;
 		layerCount.hidden = composing;
@@ -377,7 +508,6 @@
 			document.getElementById(tab + '-panel').hidden = !selected;
 		}
 		filter();
-		prioritizeAdded();
 	}
 	for (const tab of tabs) {
 		const button = document.getElementById(tab + '-tab');
@@ -424,7 +554,6 @@
 
 	function openCatalog() {
 		fitCatalog();
-		prioritizeAdded();
 		if (compact.matches) catalog.showModal();
 		else catalog.show();
 		catalogToggle.setAttribute('aria-expanded', 'true');

@@ -35,12 +35,20 @@ function load(script = source) {
 
 test('layer reference lists every provider and variant including aliases and deprecated layers', () => {
 	const context = load();
-	const reference = fs.readFileSync(path.join(__dirname, '../docs/capas.md'), 'utf8');
-	const names = new Set([...reference.matchAll(/`([^`\n]+)`/g)].map((match) => match[1]));
+	// docs/capas.md and the viewer catalog are generated from this data.
+	const reference = JSON.parse(fs.readFileSync(path.join(__dirname, '../docs/_data/layer_reference.json'), 'utf8'));
+	const names = new Set(reference.flatMap((provider) => provider.layers.flatMap((layer) => layer.names)));
+	const ids = new Set();
 	for (const [name, definition] of Object.entries(context.providersESP)) {
 		for (const id of [name, ...Object.keys(definition.variants || {}).map((variant) => name + '.' + variant)]) {
+			ids.add(id);
 			assert.ok(names.has(id), 'Missing layer documentation: ' + id);
 		}
+	}
+	for (const name of names) assert.ok(ids.has(name), 'Documented layer missing from the plugin: ' + name);
+	for (const provider of reference) {
+		assert.ok(provider.title && provider.organization, provider.id + ': missing readable title or organization');
+		assert.ok(context.providersESP[provider.id], provider.id + ': unknown provider');
 	}
 });
 

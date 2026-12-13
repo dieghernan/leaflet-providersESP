@@ -2,6 +2,9 @@
 
 ## Changed
 
+- The map viewer groups layers by provider, with readable names, the organization and a link to the layer reference. Search ignores accents and matches names, descriptions, providers and organizations. Alias layers no longer appear twice (#29).
+- When an added layer is outside its zoom range or coverage, the viewer says so and offers to zoom or move to it, for example `Catastro.Parcela` from zoom 15 (#29).
+- The layer reference is generated from `docs/_data/layer_reference.json`, the same data used by the viewer (#29).
 - The map viewer is a map composer. The **Capas** panel adds backgrounds and transparencies to **Tu mapa**, where their opacity, visibility and removal can be adjusted. Leaflet's standard layer control, titled **Tu mapa**, lists the same layers and keeps one background visible; the panel follows its changes. The catalog no longer refers to a selector (#28).
 - The `/wms/`, `/wmts/` and `/allproviders/` pages redirect to the viewer. The service filter can be preselected with `?servicio=WMS` or `?servicio=WMTS`.
 - The documentation describes the viewer with one purpose and the usage guide focuses on the plugin.

@@ -37,12 +37,10 @@ test('viewer reset restores layers, map, filters and controls even during an add
 	await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(1);
 	await page.locator('#catalog-toggle').click();
 	await page.locator('#layer-search').fill('IGNBase.Gris');
-	await page.getByRole('checkbox', { name: 'IGNBase.Gris',
-		exact: true }).check();
+	await page.getByRole('checkbox', { name: /(^|\s)IGNBase\.Gris$/ }).check();
 	await page.getByRole('tab', { name: 'Transparencias' }).click();
 	await page.locator('#layer-search').fill('UnidadesAdm.Limites');
-	await page.getByRole('checkbox', { name: 'UnidadesAdm.Limites',
-		exact: true }).check();
+	await page.getByRole('checkbox', { name: /(^|\s)UnidadesAdm\.Limites$/ }).check();
 	await page.locator('.leaflet-control-zoom-in').click();
 	await page.locator('#address-toggle').click();
 	await page.locator('#address-query').fill('Calle Mayor 1, Madrid');
@@ -56,8 +54,7 @@ test('viewer reset restores layers, map, filters and controls even during an add
 	await expect(page.locator('#backgrounds-tab')).toHaveAttribute('aria-selected', 'true');
 	await expect(page.locator('#my-map-count')).toHaveText('1');
 	await expect(page.locator('.catalog-layer input:checked')).toHaveCount(1);
-	await expect(page.getByRole('checkbox', { name: 'IGNBase.Todo',
-		exact: true })).toBeChecked();
+	await expect(page.getByRole('checkbox', { name: /(^|\s)IGNBase\.Todo$/ })).toBeChecked();
 	await expect(page.locator('#address-panel')).not.toBeVisible();
 	await expect(page.locator('#address-query')).toHaveValue('');
 	await expect(page.locator('#address-results button')).toHaveCount(0);
@@ -77,8 +74,7 @@ test('preview reset clears URL filtering, selected layers and code panel state',
 	await page.goto('/preview.html#filter=IGN');
 	await expect(page.locator('#preview-search')).toHaveValue('IGN');
 	await page.locator('#preview-search').fill('UnidadesAdm.Limites');
-	await page.getByRole('checkbox', { name: 'UnidadesAdm.Limites',
-		exact: true }).check();
+	await page.getByRole('checkbox', { name: /(^|\s)UnidadesAdm\.Limites$/ }).check();
 	await page.locator('#preview-search').fill('IGNBase.Gris');
 	await page.getByRole('radio', { name: 'IGNBase.Gris',
 		exact: true }).check();
