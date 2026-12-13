@@ -7,11 +7,12 @@ test.beforeEach(async({ page }, testInfo) => {
 		body: tile }));
 });
 
+// The viewer asks before discarding a composition; the preview reloads directly.
 async function reset(page) {
+	page.once('dialog', (dialog) => dialog.accept());
 	await Promise.all([
 		page.waitForEvent('domcontentloaded'),
-		page.getByRole('button', { name: 'Restablecer vista inicial',
-			exact: true }).click()
+		page.getByRole('button', { name: /^(Restablecer vista inicial|Empezar de nuevo)$/ }).click()
 	]);
 }
 

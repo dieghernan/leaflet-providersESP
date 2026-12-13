@@ -38,28 +38,11 @@
 	}
 	const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 		.toLowerCase();
-	function nativeCode(entry) {
-		const options = { ...entry.config.options };
-		delete options.providerName;
-		let url = entry.config.url;
-		for (const key of Object.keys(options)) {
-			if (url.includes('{' + key + '}')) {
-				url = url.split('{' + key + '}').join(options[key]);
-				delete options[key];
-			}
-		}
-		const properties = Object.entries(options).map(([key, value]) => '\t' + JSON.stringify(key) + ': ' + (value === L.CRS.EPSG4326
-			? 'L.CRS.EPSG4326'
-			: JSON.stringify(value)));
-		return (url.includes('{x}')
-			? 'L.tileLayer('
-			: 'L.tileLayer.wms(') + JSON.stringify(url) + ', {\n' + properties.join(',\n') + '\n}).addTo(map);';
-	}
 	function updateCode() {
 		const selected = [...active.keys()].map((name) => entries.find((entry) => entry.name === name))
 			.sort((a, b) => Number(a.overlay) - Number(b.overlay));
-		document.getElementById('preview-plugin').textContent = selected.map((entry) => 'L.tileLayer.providerESP(' + JSON.stringify(entry.name) + ').addTo(map);').join('\n');
-		document.getElementById('preview-native').textContent = selected.map(nativeCode).join('\n\n');
+		document.getElementById('preview-plugin').textContent = selected.map((entry) => window.layerCode.plugin(entry.name) + '.addTo(map);').join('\n');
+		document.getElementById('preview-native').textContent = selected.map((entry) => window.layerCode.native(entry.config) + '.addTo(map);').join('\n\n');
 		status.textContent = '';
 		const base = selected.find((entry) => !entry.overlay);
 		document.getElementById('preview-base-active').textContent = 'Fondo activo: ' + (base
