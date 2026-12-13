@@ -242,6 +242,17 @@
 			: ' baja') + ' en tu mapa.');
 	}
 
+	// Leaflet wraps tile coordinates before applying bounds, so test the world copies around the view.
+	function inView(bounds) {
+		const area = L.latLngBounds(bounds);
+		const view = map.getBounds();
+		const copy = Math.round((view.getCenter().lng - area.getCenter().lng) / 360);
+		return [copy - 1, copy, copy + 1].some((shift) => view.intersects([
+			[area.getSouth(), area.getWest() + shift * 360],
+			[area.getNorth(), area.getEast() + shift * 360]
+		]));
+	}
+
 	// Leaflet hides a layer outside its zoom range or bounds; say so instead of showing an empty map.
 	function availability(entry) {
 		const { minZoom, maxZoom, bounds } = entry.layer.options;
@@ -258,7 +269,7 @@
 				action: 'Alejar',
 				run: () => map.setZoom(maxZoom) };
 		}
-		if (bounds && !map.getBounds().intersects(bounds)) {
+		if (bounds && !inView(bounds)) {
 			return { text: 'Fuera de su zona de cobertura.',
 				badge: 'Fuera de zona',
 				action: 'Ir a la zona',
@@ -395,7 +406,7 @@
 	}
 
 	function stateHash() {
-		const center = map.getCenter();
+		const center = map.wrapLatLng(map.getCenter());
 		const view = map.getZoom() + '/' + center.lat.toFixed(4) + '/' + center.lng.toFixed(4);
 		const backgrounds = backgroundsVisibleFirst().map(token)
 			.join(',');
@@ -423,8 +434,8 @@
 	function restoreState() {
 		const params = new URLSearchParams(window.location.hash.slice(1));
 		const view = (/^(\d{1,2})\/(-?\d{1,2}(?:\.\d+)?)\/(-?\d{1,3}(?:\.\d+)?)$/).exec(params.get('mapa') || '');
-		if (view && Number(view[1]) <= 22 && Math.abs(view[2]) <= 90 && Math.abs(view[3]) <= 180) {
-			map.setView([Number(view[2]), Number(view[3])], Number(view[1]), { animate: false });
+		if (view && Number(view[1]) <= 22 && Math.abs(view[2]) <= 90) {
+			map.setView(map.wrapLatLng([Number(view[2]), Number(view[3])]), Number(view[1]), { animate: false });
 		}
 		const missing = [];
 		const read = (key, overlay) => (params.get(key) || '').split(',').filter(Boolean)
@@ -465,7 +476,7 @@
 		};
 		const backgrounds = backgroundsVisibleFirst();
 		const overlays = overlaysBottomUp();
-		const center = map.getCenter();
+		const center = map.wrapLatLng(map.getCenter());
 		const declarations = backgrounds.map((entry, index) => 'const fondo' + (index + 1) + ' = ' + expression(entry) + (index === 0
 			? '.addTo(map)'
 			: '') + ';')
@@ -477,7 +488,7 @@
 			return '{\n' + items.map((entry, index) => '\t' + JSON.stringify(entry.name) + ': ' + prefix + (index + 1)).join(',\n') + '\n}';
 		}
 		return [
-			'const map = L.map("map").setView([' + center.lat.toFixed(4) + ', ' + center.lng.toFixed(4) + '], ' + map.getZoom() + ');',
+			'const map = L.map("map", { maxZoom: ' + map.getMaxZoom() + ' }).setView([' + center.lat.toFixed(4) + ', ' + center.lng.toFixed(4) + '], ' + map.getZoom() + ');',
 			declarations.join(native
 				? '\n\n'
 				: '\n')

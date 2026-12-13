@@ -66,6 +66,41 @@ test('transparencies are reordered with the keyboard, in Leaflet and in the URL'
 	expect(await zIndex('AU.AdministrativeBoundary')).toBeGreaterThan(await zIndex('AU.AdministrativeUnit&'));
 });
 
+test('hiding and showing a transparency keeps its place in the stack', async({ page }) => {
+	await page.goto('/viewer.html#fondos=IGNBase.Todo&capas=UnidadesAdm.Limites,UnidadesAdm.Unidades');
+	await page.locator('#catalog-toggle').click();
+	await page.getByRole('tab', { name: /Tu mapa/ }).click();
+	await page.getByRole('button', { name: 'Ocultar UnidadesAdm.Limites' }).click();
+	await page.getByRole('button', { name: 'Mostrar UnidadesAdm.Limites' }).click();
+	await expect(page.locator('#my-map-list .my-map-id')).toHaveText(['UnidadesAdm.Unidades', 'UnidadesAdm.Limites', 'IGNBase.Todo']);
+	const zIndex = (name) => page.evaluate((url) => Number([...document.querySelectorAll('.leaflet-layer')].find((layer) => layer.querySelector('img')?.src.includes(url))?.style.zIndex), name);
+	await expect.poll(() => zIndex('AU.AdministrativeBoundary')).toBe(1);
+	expect(await zIndex('AU.AdministrativeUnit&')).toBe(2);
+});
+
+test('another copy of the world keeps coverage checks and saves a wrapped view', async({ page }) => {
+	await page.goto('/viewer.html#mapa=4/40.0000/-3.0000&fondos=PNOA.MaximaActualidad');
+	const map = await page.locator('#map').boundingBox();
+	const y = map.y + map.height / 2;
+	// One world is 4096 px wide at zoom 4; drag slowly so inertia does not add movement.
+	for (let drag = 0; drag < 8; drag++) {
+		await page.mouse.move(map.x + map.width / 2 + 256, y);
+		await page.mouse.down();
+		await page.mouse.move(map.x + map.width / 2 - 256, y, { steps: 10 });
+		await page.waitForTimeout(400);
+		await page.mouse.up();
+	}
+	await expect.poll(() => hash(page)).toMatch(/^mapa=4\/[\d.]+\/-?\d{1,3}\.\d{4}&/);
+	const longitude = Number(hash(page).split('/')[2].split('&')[0]);
+	expect(Math.abs(longitude + 3)).toBeLessThan(30);
+	await page.locator('#catalog-toggle').click();
+	await page.locator('#layer-search').fill('PNOA.MaximaActualidad');
+	const item = page.locator('.catalog-item').filter({ has: page.getByRole('checkbox', { name: /PNOA\.MaximaActualidad$/ }) });
+	await expect(item.locator('.map-layer-badge')).toHaveText('Visible');
+	await page.goto('/viewer.html#mapa=4/40.0000/357.0000&fondos=PNOA.MaximaActualidad');
+	await expect.poll(() => hash(page)).toBe('mapa=4/40.0000/-3.0000&fondos=PNOA.MaximaActualidad');
+});
+
 test('the link and both versions of the code reproduce the composition', async({ page, context }) => {
 	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
 	await page.goto('/viewer.html');
@@ -81,6 +116,7 @@ test('the link and both versions of the code reproduce the composition', async({
 	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
 	await page.locator('#my-map-code summary').click();
 	const plugin = page.locator('#code-plugin');
+	await expect(plugin).toContainText('const map = L.map("map", { maxZoom: 22 }).setView(');
 	await expect(plugin).toContainText('const fondo1 = L.tileLayer.providerESP("IGNBase.Gris", {"opacity":0.95}).addTo(map);');
 	await expect(plugin).toContainText('const fondo2 = L.tileLayer.providerESP("IGNBase.Todo");');
 	await expect(plugin).toContainText('const transparencia1 = L.tileLayer.providerESP("UnidadesAdm.Limites").addTo(map);');
@@ -97,7 +133,7 @@ test('the link and both versions of the code reproduce the composition', async({
 			const container = document.createElement('div');
 			container.style.cssText = 'width:200px;height:200px';
 			document.body.append(container);
-			const run = new Function('L', 'container', source.replace('L.map("map")', 'L.map(container)') + '\nreturn map;');
+			const run = new Function('L', 'container', source.replace('L.map("map"', 'L.map(container') + '\nreturn map;');
 			const created = run(window.L, container);
 			let count = 0;
 			created.eachLayer(() => count++);
