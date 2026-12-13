@@ -52,7 +52,11 @@
   border-bottom: 1px solid var(--bs-border-subtle, #ddd);
 }
 .catalog-tabs button {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   min-height: 2.75rem;
   padding: .375rem .5rem;
   border: 0;
@@ -170,6 +174,10 @@
   /* Short screens keep the space for the list; the dialog still references the text. */
   #catalog-help { display: none; }
   .catalog-filters { padding-block-start: .375rem; }
+}
+@media (max-width: 360px) {
+  .catalog-tabs { padding-inline: .5rem; }
+  .catalog-tabs button { padding-inline: .25rem; font-size: .875rem; }
 }
 @media (max-height: 500px) {
   .map-messages { left: 52px; max-width: min(520px, calc(100% - 62px)); }
