@@ -50,9 +50,9 @@
       "https://www.ign.es/wmts/primera-edicion-mtn?service=WMTS&request=GetCapabilities&version=1.0.0": "1524dbba1e7b14f712bd1dd6df36b860d2e7641f6ad88aab380c442fb50476a8"
     },
     "https://dieghernan.github.io/leaflet-providersESP/guia/": {
-      "https://github.com/dieghernan/leaflet-providersESP/blob/main/CHANGELOG.md": "46fb1d38dde89bff1d1e42a0d04d333c89a9eb5153ddd7daeec071fe07cb2e96",
-      "https://github.com/dieghernan/leaflet-providersESP/blob/main/dev/audit/capabilities-audit.md": "46fb1d38dde89bff1d1e42a0d04d333c89a9eb5153ddd7daeec071fe07cb2e96",
-      "https://github.com/dieghernan/leaflet-providersESP/tree/main/dist": "46fb1d38dde89bff1d1e42a0d04d333c89a9eb5153ddd7daeec071fe07cb2e96"
+      "https://github.com/dieghernan/leaflet-providersESP/blob/main/CHANGELOG.md": "a6bfc41e760a3b17664d04bcd46dc94d6a1685a1b1b57dd5dd1c4b9ec78ad57f",
+      "https://github.com/dieghernan/leaflet-providersESP/blob/main/dev/audit/capabilities-audit.md": "a6bfc41e760a3b17664d04bcd46dc94d6a1685a1b1b57dd5dd1c4b9ec78ad57f",
+      "https://github.com/dieghernan/leaflet-providersESP/tree/main/dist": "a6bfc41e760a3b17664d04bcd46dc94d6a1685a1b1b57dd5dd1c4b9ec78ad57f"
     },
     "https://dieghernan.github.io/leaflet-providersESP/subscribe/": {}
   },
