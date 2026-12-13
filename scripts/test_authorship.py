@@ -12,8 +12,8 @@ PROJECT = HOME + "leaflet-providersESP/"
 
 class AuthorshipTests(unittest.TestCase):
     def test_pages_keep_canonical_authorship_with_the_visual_card_hidden(self):
-        routes = ("", "guia/", "capas/", "visor/", "preview/", "allproviders/",
-                  "wms/", "wmts/", "demo/minimal/", "demo/overlays/", "demo/leafletproviders/")
+        routes = ("", "guia/", "capas/", "visor/", "preview/",
+                  "demo/minimal/", "demo/overlays/", "demo/leafletproviders/")
         for route in routes:
             with self.subTest(route=route):
                 url = PROJECT + route

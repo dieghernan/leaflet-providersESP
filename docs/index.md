@@ -40,9 +40,8 @@ con **Leaflet** y se puede combinar con **leaflet-providers**.
   transporte o información geofísica.
 
 En la [vista previa]({{ '/preview/' | relative_url }}) puedes comparar miniaturas y
-copiar el código. En el [visor]({{ '/visor/' | relative_url }}) puedes seleccionar
-fondos y transparencias para incorporarlos al control de capas de **Leaflet** y
-elegir cuáles mostrar sobre el mapa.
+copiar el código. En el [visor]({{ '/visor/' | relative_url }}) puedes componer tu
+mapa combinando fondos y capas temáticas a pantalla completa.
 
 <a id="proveedores-disponibles"></a>
 ## Proveedores disponibles

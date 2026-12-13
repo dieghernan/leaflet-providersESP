@@ -33,7 +33,7 @@ test('address control opens rightwards on click and closes with its button or Es
 	await expect(page.locator('#address-panel')).not.toBeVisible();
 });
 
-test('CartoCiudad candidates and find locate an address without changing registered layers', async({ page }) => {
+test('CartoCiudad candidates and find locate an address without changing the composition', async({ page }) => {
 	await page.route('**/geocoder/api/geocoder/candidates?**', (route) => {
 		const url = new URL(route.request().url());
 		expect(url.searchParams.get('q')).toBe('Calle Mayor 1, Madrid');
@@ -65,7 +65,8 @@ test('CartoCiudad candidates and find locate an address without changing registe
 	await expect(page.locator('#address-status')).toHaveText('Dirección localizada.');
 	await expect(page.locator('.leaflet-popup-content')).toHaveText('Calle Mayor 1, Madrid');
 	await expect(page.locator('.leaflet-marker-icon')).toHaveAttribute('alt', 'Dirección localizada');
-	await expect(page.locator('#registered-count')).toContainText('1 en el selector');
+	await expect(page.locator('#my-map-count')).toHaveText('1');
+	await expect(page.locator('.leaflet-tile-container')).toHaveCount(1);
 });
 
 test('address search reports empty or failed responses and ignores stale requests', async({ page }) => {

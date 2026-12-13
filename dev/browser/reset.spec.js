@@ -37,11 +37,11 @@ test('viewer reset restores layers, map, filters and controls even during an add
 	await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(1);
 	await page.locator('#catalog-toggle').click();
 	await page.locator('#layer-search').fill('IGNBase.Gris');
-	await page.getByRole('checkbox', { name: 'Incluir IGNBase.Gris',
+	await page.getByRole('checkbox', { name: 'IGNBase.Gris',
 		exact: true }).check();
 	await page.getByRole('tab', { name: 'Transparencias' }).click();
 	await page.locator('#layer-search').fill('UnidadesAdm.Limites');
-	await page.getByRole('checkbox', { name: 'Incluir UnidadesAdm.Limites',
+	await page.getByRole('checkbox', { name: 'UnidadesAdm.Limites',
 		exact: true }).check();
 	await page.locator('.leaflet-control-zoom-in').click();
 	await page.locator('#address-toggle').click();
@@ -49,20 +49,21 @@ test('viewer reset restores layers, map, filters and controls even during an add
 	await page.locator('#address-form button[type="submit"]').click();
 	await expect(page.locator('#address-form')).toHaveAttribute('aria-busy', 'true');
 	await reset(page);
-	await expect(page.locator('#registered-count')).toContainText('1 en el selector');
 	await expect(page.locator('#viewer-controls')).toHaveJSProperty('open', false);
 	await page.locator('#catalog-toggle').click();
 	await expect(page.locator('#layer-search')).toHaveValue('');
 	await expect(page.locator('#service-filter')).toHaveValue('');
 	await expect(page.locator('#backgrounds-tab')).toHaveAttribute('aria-selected', 'true');
+	await expect(page.locator('#my-map-count')).toHaveText('1');
 	await expect(page.locator('.catalog-layer input:checked')).toHaveCount(1);
-	await expect(page.getByRole('checkbox', { name: 'Incluir IGNBase.Todo',
+	await expect(page.getByRole('checkbox', { name: 'IGNBase.Todo',
 		exact: true })).toBeChecked();
 	await expect(page.locator('#address-panel')).not.toBeVisible();
 	await expect(page.locator('#address-query')).toHaveValue('');
 	await expect(page.locator('#address-results button')).toHaveCount(0);
 	await expect(page.locator('.leaflet-marker-icon, .leaflet-overlay-pane path')).toHaveCount(0);
 	await expect(page.locator('#map .leaflet-tile').first()).toHaveAttribute('src', firstTile);
+	await expect(page.locator('.leaflet-tile-container')).toHaveCount(1);
 	await page.locator('.leaflet-control-layers-toggle').click();
 	await expect(page.locator('.leaflet-control-layers input')).toHaveCount(1);
 	await page.getByRole('button', { name: 'Cerrar capas',
@@ -103,20 +104,20 @@ test('preview reset clears URL filtering, selected layers and code panel state',
 	await expect(page.locator('#preview-base-active')).toHaveText('Fondo activo: IGNBase.Gris');
 });
 
-test('reset keeps the current service page and mobile catalog defaults', async({ page }) => {
+test('reset keeps the service filter from the URL and mobile catalog defaults', async({ page }) => {
 	await page.setViewportSize({ width: 390,
 		height: 844 });
-	for (const service of ['wms', 'wmts']) {
-		await page.goto('/' + service + '.html');
+	for (const service of ['WMS', 'WMTS']) {
+		await page.goto('/viewer.html?servicio=' + service);
 		await page.locator('#catalog-toggle').click();
 		await page.locator('#service-filter').selectOption('');
 		await page.locator('#layer-search').fill('IGN');
 		await page.locator('#close-catalog').click();
 		await reset(page);
-		expect(new URL(page.url()).pathname).toBe('/' + service + '.html');
+		expect(new URL(page.url()).search).toBe('?servicio=' + service);
 		await expect(page.locator('#layer-search')).not.toBeVisible();
 		await page.locator('#catalog-toggle').click();
-		await expect(page.locator('#service-filter')).toHaveValue(service.toUpperCase());
+		await expect(page.locator('#service-filter')).toHaveValue(service);
 		await expect(page.locator('#layer-search')).toHaveValue('');
 	}
 });

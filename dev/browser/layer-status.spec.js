@@ -37,10 +37,8 @@ for (const mode of ['viewer', 'preview']) {
 			: '#preview-search').fill('IGNBase.Gris');
 		await page.getByRole(viewer
 			? 'checkbox'
-			: 'radio', { name: viewer
-			? 'Incluir IGNBase.Gris'
-			: 'IGNBase.Gris',
-		exact: true }).check();
+			: 'radio', { name: 'IGNBase.Gris',
+			exact: true }).check();
 		await expect(status).toContainText('Error de carga: IGNBase.Gris');
 		if (!viewer) {
 			await expect(status).toHaveAttribute('data-state', 'error');

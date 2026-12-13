@@ -12,7 +12,7 @@ El plugin contiene configuraciones de servicios cartográficos y es compatible c
 
 - [Referencia de capas](https://dieghernan.github.io/leaflet-providersESP/capas/): Nombre, contenido, cobertura y limitaciones de cada capa.
 - [Vista previa](https://dieghernan.github.io/leaflet-providersESP/preview/): Miniaturas sincronizadas y código de las capas.
-- [Visor](https://dieghernan.github.io/leaflet-providersESP/visor/): Selección de fondos y transparencias para el control nativo de capas de Leaflet.
+- [Visor](https://dieghernan.github.io/leaflet-providersESP/visor/): Composición de mapas combinando fondos y capas temáticas de organismos públicos.
 
 ## Código y distribución
 
