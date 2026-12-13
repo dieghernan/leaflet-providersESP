@@ -54,3 +54,8 @@
   #preview-info pre { max-height: 75px; }
   #preview-map .leaflet-bottom.leaflet-left { bottom: 1.5rem; }
 }
+
+/* iOS Safari zooms the page when it focuses a field with text below 16 px. */
+@media (max-width: 760px), (pointer: coarse) {
+  #preview-search { font-size: 1rem; }
+}
