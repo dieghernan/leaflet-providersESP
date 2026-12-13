@@ -425,7 +425,6 @@
 		return item;
 	}
 
-	const referencePage = document.getElementById('viewer-controls').dataset.reference;
 	const groups = [];
 	for (const overlay of [false, true]) {
 		const panel = document.getElementById(overlay
@@ -446,7 +445,8 @@
 			summary.append(title, ' ', meta);
 			const more = document.createElement('a');
 			more.className = 'catalog-more';
-			more.href = referencePage + '#' + source.id.toLowerCase();
+			// A fixed relative path: the viewer lives at /visor/ beside /capas/.
+			more.href = '../capas/#' + encodeURIComponent(source.id.toLowerCase());
 			more.target = '_blank';
 			more.rel = 'noopener';
 			const context = document.createElement('span');
