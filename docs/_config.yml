@@ -144,13 +144,9 @@ plugins:
 include:
   - _pages
 
+# Jekyll ya excluye Gemfile, Gemfile.lock, vendor/bundle y los archivos ocultos.
 exclude:
-  - Gemfile
-  - Gemfile.lock
   - vendor
-  - README.md
-  - .bundle
-  - LICENSE
 
 markdown: kramdown
 highlighter: rouge
@@ -162,5 +158,6 @@ kramdown:
 
 sass:
   style: compressed
+  sourcemap: never # Sin esto, Jekyll publica un .map por cada hoja de estilos.
 
 strict_front_matter: true
