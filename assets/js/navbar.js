@@ -32,6 +32,8 @@ if (navbar && !document.querySelector('meta[name="theme-color" i]')) {
   // The navbar's styles may still be loading when the module first runs.
   window.addEventListener("load", syncThemeColor, { once: true });
   new MutationObserver(syncThemeColor).observe(document.documentElement, { attributeFilter: ["data-bs-theme"] });
+  // A script that swaps the theme's stylesheets announces it with this event.
+  document.addEventListener("chulapa:themechange", syncThemeColor);
 }
 
 // Close a drawer before following a link to a section of the same page, such
