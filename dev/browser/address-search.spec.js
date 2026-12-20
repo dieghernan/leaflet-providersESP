@@ -112,10 +112,15 @@ test('text fields use 16 px text on phones so iOS does not zoom when they get fo
 		height: 812 });
 	const size = (selector) => page.locator(selector).evaluate((field) => parseFloat(getComputedStyle(field).fontSize));
 	await page.goto('/viewer.html');
-	await page.getByRole('button', { name: 'Buscar dirección',
+	await page.getByRole('button', { name: 'Dirección',
 		exact: true }).click();
 	await expect(page.locator('#address-query')).toBeFocused();
 	for (const selector of ['#address-query', '#layer-search', '#service-filter']) expect(await size(selector)).toBeGreaterThanOrEqual(16);
+	// Opening the catalog never focuses a text field: the keyboard would cover the sheet.
+	await page.getByRole('button', { name: 'Cerrar búsqueda' }).click();
+	await page.getByRole('button', { name: /^Tu mapa/u }).click();
+	await page.getByRole('button', { name: 'Añadir transparencias' }).click();
+	expect(await page.evaluate(() => document.activeElement.matches('input, select, textarea'))).toBe(false);
 	await page.goto('/preview.html');
 	expect(await size('#preview-search')).toBeGreaterThanOrEqual(16);
 });

@@ -106,14 +106,18 @@ test('reset keeps the service filter from the URL and mobile catalog defaults', 
 		height: 844 });
 	for (const service of ['WMS', 'WMTS']) {
 		await page.goto('/viewer.html?servicio=' + service);
-		await page.locator('#catalog-toggle').click();
+		await page.getByRole('button', { name: 'Fondos',
+			exact: true }).click();
 		await page.locator('#service-filter').selectOption('');
 		await page.locator('#layer-search').fill('IGN');
-		await page.locator('#close-catalog').click();
+		// On compact screens, Empezar de nuevo lives in Tu mapa.
+		await page.locator('.viewer-tabbar').getByRole('button', { name: /^Tu mapa/ })
+			.click();
 		await reset(page);
 		expect(new URL(page.url()).search).toBe('?servicio=' + service);
 		await expect(page.locator('#layer-search')).not.toBeVisible();
-		await page.locator('#catalog-toggle').click();
+		await page.getByRole('button', { name: 'Fondos',
+			exact: true }).click();
 		await expect(page.locator('#service-filter')).toHaveValue(service);
 		await expect(page.locator('#layer-search')).toHaveValue('');
 	}

@@ -2,6 +2,10 @@
 
 ## Changed
 
+- On phones, a bottom bar opens **Fondos**, **Transparencias**, **Tu mapa** and the address search, like an installed app. It replaces the toolbar and the sheet's tabs; **Empezar de nuevo** moves to **Tu mapa**, and the address search opens across the top of the map.
+- The layer panel closes with an × button to the right of its title, on phones and computers.
+- **Tu mapa** is more compact: each layer's actions are icon buttons beside its name, and the phone sheet uses one 14 px type scale with 44 px touch targets.
+- The address search is a single field, as tall as the map's buttons: a search icon that also submits, the text and a close button. CartoCiudad is credited under its results. **Copiar enlace** confirms the copy in place, and the layer search shows a search icon. On phones the catalog's fields are 36 px tall with 16 px text, and adding transparencies from an empty **Tu mapa** no longer opens the keyboard.
 - Text fields in the viewer and the preview use 16 px text on phones and touch screens, so iOS Safari no longer zooms the page when the address search opens or a search field gets focus. The address search controls are 44 px tall there, and its placeholder is shorter so it fits.
 - The viewer normalizes the longitude of saved links and exported code after panning past the antimeridian, keeps coverage checks right on other world copies, and exports the map with its maximum zoom of 22.
 - The map viewer saves the composition in the URL hash (view, backgrounds, transparencies, order, opacity and visibility), so a copied link reopens the same map. **Tu mapa** adds **Copiar enlace**, up and down buttons to reorder transparencies, and **Ver código** with and without the plugin (#30).

@@ -12,8 +12,19 @@ const catalogCheckbox = (page, name) => page.getByRole('checkbox', { name: new R
 const nativeInput = (page, name) => page.locator('.leaflet-control-layers label').filter({ hasText: new RegExp('^\\s*' + name.replace('.', '\\.') + '\\s*$') })
 	.locator('input');
 
+// Compact screens hide the sheet's tabs: the bottom bar opens each section instead.
+async function openTab(page, tab) {
+	const sheetTab = page.getByRole('tab', { name: tab });
+	if (await sheetTab.isVisible()) await sheetTab.click();
+	else {
+		const barButton = page.locator('.viewer-tabbar').getByRole('button', { name: tab });
+		// The bar button of the open section closes the sheet, so only press it to switch.
+		if (await barButton.getAttribute('aria-expanded') !== 'true') await barButton.click();
+	}
+}
+
 async function addLayer(page, tab, name) {
-	await page.getByRole('tab', { name: tab }).click();
+	await openTab(page, tab);
 	await page.locator('#layer-search').fill(name);
 	await catalogCheckbox(page, name).check();
 }
@@ -173,8 +184,15 @@ test('the catalog opens beside the map on desktop and overlays it on compact scr
 	]) {
 		await page.setViewportSize(viewport);
 		await page.goto('/viewer.html');
+		const desktop = viewport.width === 1440;
 		const catalog = page.locator('#viewer-controls');
-		const toggle = page.locator('#catalog-toggle');
+		// Compact screens open the catalog from the bottom bar.
+		const toggle = desktop
+			? page.locator('#catalog-toggle')
+			: page.locator('.viewer-tabbar [data-catalog-tab="backgrounds"]');
+		const bar = page.locator('.viewer-tabbar');
+		await expect(bar).toBeVisible({ visible: !desktop });
+		await expect(page.locator('.viewer-toolbar button').first()).toBeVisible({ visible: desktop });
 		const close = page.locator('#close-catalog');
 		const map = page.locator('#map');
 		await expect(catalog).toHaveJSProperty('open', false);
@@ -185,22 +203,28 @@ test('the catalog opens beside the map on desktop and overlays it on compact scr
 		const open = await map.boundingBox();
 		const panel = await catalog.boundingBox();
 		expect(open.height).toBeCloseTo(folded.height);
-		if (viewport.width === 1440) {
+		if (desktop) {
 			expect(open.width).toBeLessThan(folded.width);
 			expect(panel.x).toBeCloseTo(open.x + open.width);
 		} else {
+			// The sheet sits on the bar, which stays visible below it, and the map keeps its size.
+			const barBounds = await bar.boundingBox();
+			expect(barBounds.y + barBounds.height).toBeCloseTo(viewport.height);
+			expect(folded.y + folded.height).toBeCloseTo(barBounds.y);
 			expect(open.width).toBeCloseTo(folded.width);
 			expect(panel.width).toBeCloseTo(viewport.width);
-			expect(panel.y + panel.height).toBeCloseTo(viewport.height);
+			expect(panel.y + panel.height).toBeCloseTo(barBounds.y);
 			const expectedHeight = viewport.width > viewport.height
-				? viewport.height
+				? viewport.height - barBounds.height
 				: viewport.height / 2;
 			expect(panel.height).toBeCloseTo(expectedHeight);
-			for (const button of [toggle, page.getByRole('button', { name: 'Empezar de nuevo' })]) {
+			for (const button of await bar.getByRole('button').all()) {
 				expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
 			}
 		}
 		const closeBounds = await close.boundingBox();
+		expect(closeBounds.height).toBeGreaterThanOrEqual(44);
+		expect(closeBounds.width).toBeGreaterThanOrEqual(44);
 		const list = page.locator('#backgrounds-panel');
 		expect((await list.boundingBox()).height).toBeGreaterThanOrEqual(44);
 		const scroll = await list.evaluate((list) => {
@@ -220,7 +244,8 @@ test('the mobile catalog expands for the keyboard and keeps its height until the
 	await page.setViewportSize({ width: 390,
 		height: 844 });
 	await page.goto('/viewer.html');
-	await page.locator('#catalog-toggle').click();
+	await page.getByRole('button', { name: 'Fondos',
+		exact: true }).click();
 	const catalog = page.locator('#viewer-controls');
 	const close = page.locator('#close-catalog');
 	const search = page.locator('#layer-search');
@@ -275,21 +300,94 @@ test('feedback is temporary and catalog badges follow Leaflet visibility', async
 	await expect(page.locator('#layers-hint')).not.toBeVisible();
 });
 
-test('mobile catalog keeps its selection and returns focus to Capas', async({ page }) => {
+test('the mobile bar opens each tab, keeps the selection and returns focus to its button', async({ page }) => {
 	await page.setViewportSize({ width: 390,
 		height: 844 });
 	await page.goto('/viewer.html');
 	await expect(page.locator('#layer-search')).not.toBeVisible();
-	await page.locator('#catalog-toggle').click();
+	const bar = page.getByRole('navigation', { name: 'Herramientas del visor' });
+	const backgrounds = bar.getByRole('button', { name: 'Fondos',
+		exact: true });
+	const overlays = bar.getByRole('button', { name: 'Transparencias',
+		exact: true });
+	const myMap = bar.getByRole('button', { name: /^Tu mapa/ });
+	await expect(myMap).toHaveText(/Tu mapa\s*1/);
+	await backgrounds.click();
+	await expect(backgrounds).toHaveAttribute('aria-expanded', 'true');
+	await expect(page.locator('#backgrounds-tab')).toHaveAttribute('aria-selected', 'true');
 	await page.locator('#layer-search').fill('IGNBase.Gris');
 	await catalogCheckbox(page, 'IGNBase.Gris').check();
+	await expect(myMap).toHaveText(/Tu mapa\s*2/);
+	// Another bar button switches the tab without closing the sheet.
+	await overlays.click();
+	await expect(page.locator('#overlays-tab')).toHaveAttribute('aria-selected', 'true');
+	await expect(overlays).toHaveAttribute('aria-expanded', 'true');
+	await expect(backgrounds).toHaveAttribute('aria-expanded', 'false');
+	await myMap.click();
+	await expect(myMap).toHaveAttribute('aria-expanded', 'true');
+	await expect(page.locator('#catalog-title')).toHaveText('Tu mapa');
+	await expect(page.locator('.catalog-tabs')).toBeHidden();
 	await page.getByRole('button', { name: 'Volver al mapa',
 		exact: true }).click();
 	await expect(page.locator('#layer-search')).not.toBeVisible();
-	await expect(page.locator('#catalog-toggle')).toBeFocused();
+	await expect(myMap).toBeFocused();
+	await expect(myMap).toHaveAttribute('aria-expanded', 'false');
 	await expect(page.locator('.layer-count-badge')).toHaveText('2');
-	await page.locator('#catalog-toggle').click();
+	// The same button opens and closes the sheet.
+	await backgrounds.click();
 	await expect(catalogCheckbox(page, 'IGNBase.Gris')).toBeChecked();
+	await backgrounds.click();
+	await expect(page.locator('#viewer-controls')).toHaveJSProperty('open', false);
+	await expect(backgrounds).toBeFocused();
+});
+
+test('the mobile bar opens the address search across the map and Tu mapa starts again', async({ page }) => {
+	await page.setViewportSize({ width: 390,
+		height: 844 });
+	await page.route('https://**/*', (route) => route.abort());
+	await page.goto('/viewer.html#fondos=IGNBase.Gris');
+	await expect(page.locator('#address-toggle')).toBeHidden();
+	const address = page.getByRole('button', { name: 'Dirección',
+		exact: true });
+	await page.getByRole('button', { name: 'Fondos',
+		exact: true }).click();
+	await address.click();
+	await expect(page.locator('#viewer-controls')).toHaveJSProperty('open', false);
+	await expect(page.locator('#address-query')).toBeFocused();
+	await expect(address).toHaveAttribute('aria-expanded', 'true');
+	const panel = await page.locator('#address-panel').boundingBox();
+	const map = await page.locator('#map').boundingBox();
+	expect(panel.x).toBeCloseTo(map.x + 10, 0);
+	expect(panel.width).toBeCloseTo(map.width - 20, 0);
+	expect(panel.y + panel.height).toBeLessThan(map.y + map.height);
+	await address.click();
+	await expect(page.locator('#address-panel')).toBeHidden();
+	await expect(address).toHaveAttribute('aria-expanded', 'false');
+	// On a short landscape screen the panel and its results stay within the map.
+	await page.setViewportSize({ width: 844,
+		height: 390 });
+	await address.click();
+	const short = await page.locator('#address-panel').evaluate((panel) => {
+		const map = document.getElementById('map').getBoundingClientRect();
+		return { top: panel.getBoundingClientRect().top,
+			maxHeight: parseFloat(getComputedStyle(panel).maxHeight),
+			mapBottom: map.bottom };
+	});
+	expect(short.top + short.maxHeight).toBeLessThanOrEqual(short.mapBottom);
+	await address.click();
+	await page.setViewportSize({ width: 390,
+		height: 844 });
+	await address.click();
+	await page.keyboard.press('Escape');
+	await expect(page.locator('#address-panel')).toBeHidden();
+	await expect(address).toBeFocused();
+	await page.locator('.viewer-tabbar').getByRole('button', { name: /^Tu mapa/ })
+		.click();
+	const restart = page.locator('#my-map-panel').getByRole('button', { name: 'Empezar de nuevo' });
+	expect((await restart.boundingBox()).height).toBeGreaterThanOrEqual(44);
+	page.once('dialog', (dialog) => dialog.accept());
+	await Promise.all([page.waitForEvent('domcontentloaded'), restart.click()]);
+	await expect.poll(() => new URL(page.url()).hash).toBe('');
 });
 
 test('the service filter comes from the URL and keyboard tabs cycle through the composition', async({ page }) => {
@@ -374,9 +472,10 @@ test('compact Tu mapa controls keep 44 px touch targets', async({ page }) => {
 	await page.setViewportSize({ width: 390,
 		height: 844 });
 	await page.goto('/viewer.html');
-	await page.locator('#catalog-toggle').click();
+	await page.getByRole('button', { name: 'Transparencias',
+		exact: true }).click();
 	await addLayer(page, 'Transparencias', 'Catastro.Parcela');
-	await page.getByRole('tab', { name: /Tu mapa/ }).click();
+	await openTab(page, /Tu mapa/);
 	for (const name of ['Acercar para ver Catastro.Parcela', 'Ocultar Catastro.Parcela', 'Quitar Catastro.Parcela']) {
 		expect((await page.getByRole('button', { name }).boundingBox()).height).toBeGreaterThanOrEqual(44);
 	}

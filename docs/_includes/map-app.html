@@ -6,11 +6,9 @@
   </header>
   <dialog id="viewer-controls" class="layer-catalog" aria-labelledby="catalog-title" aria-describedby="catalog-help">
     <header class="catalog-header">
-      <div>
-        <h2 id="catalog-title">Capas</h2>
-        <p id="catalog-help">Añade fondos y transparencias a tu mapa. Cambia entre ellos con el botón de capas del mapa. En <strong>Tu mapa</strong> puedes ordenarlos, compartir el enlace y ver el código.</p>
-      </div>
-      <button id="close-catalog" class="btn-outline theme-primary btn-sm" type="button" autofocus>Volver al mapa</button>
+      <h2 id="catalog-title">Capas</h2>
+      <button id="close-catalog" class="sheet-close" type="button" aria-label="Volver al mapa" title="Volver al mapa" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      <p id="catalog-help">Añade fondos y transparencias a tu mapa. Cambia entre ellos con el botón de capas del mapa. En <strong>Tu mapa</strong> puedes ordenarlos, compartir el enlace y ver el código.</p>
     </header>
     <div class="catalog-tabs" role="tablist" aria-label="Capas">
       <button id="backgrounds-tab" type="button" role="tab" aria-selected="true" aria-controls="backgrounds-panel" tabindex="0">Fondos</button>
@@ -18,8 +16,11 @@
       <button id="my-map-tab" type="button" role="tab" aria-selected="false" aria-controls="my-map-panel" tabindex="-1">Tu mapa <span id="my-map-count" class="map-layer-badge"></span></button>
     </div>
     <div class="catalog-filters">
-      <label class="visually-hidden" for="layer-search">Buscar capas</label>
-      <input id="layer-search" class="form-control form-control-sm" type="search" placeholder="Buscar por nombre u organismo…">
+      <div class="search-field">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <label class="visually-hidden" for="layer-search">Buscar capas</label>
+        <input id="layer-search" class="form-control form-control-sm" type="search" placeholder="Buscar capas" autocomplete="off" enterkeyhint="search">
+      </div>
       <label class="visually-hidden" for="service-filter">Servicio</label>
       <select id="service-filter" class="form-control form-control-sm">
         <option value="">WMS y WMTS</option>
@@ -32,7 +33,8 @@
     <div id="overlays-panel" class="catalog-list" role="tabpanel" aria-labelledby="overlays-tab" hidden></div>
     <div id="my-map-panel" class="catalog-list" role="tabpanel" aria-labelledby="my-map-tab" hidden>
       <div class="my-map-tools">
-        <button id="copy-link" class="btn-outline theme-primary btn-sm" type="button">Copiar enlace</button>
+        <button class="btn-text theme-primary btn-sm compact-only" type="button" data-reset-map><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Empezar de nuevo</button>
+        <button id="copy-link" class="btn-solid theme-primary btn-sm" type="button"><i class="bi bi-link-45deg" aria-hidden="true"></i> <span>Copiar enlace</span></button>
       </div>
       <ul id="my-map-list" class="my-map-list" aria-label="Capas de tu mapa, de arriba abajo"></ul>
       <p id="my-map-empty">Aún no has añadido transparencias. <button id="my-map-add" class="btn-outline theme-primary btn-sm" type="button">Añadir transparencias</button></p>
@@ -55,4 +57,10 @@
     <div class="map-messages"><p id="tile-status" class="map-status" role="status" aria-live="polite" aria-atomic="true"></p><p id="map-status" class="map-status" role="status" aria-live="polite"></p></div>
     <p id="layer-feedback" class="map-feedback layer-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>
+  <nav class="viewer-tabbar" aria-label="Herramientas del visor">
+    <button type="button" data-catalog-tab="backgrounds" aria-controls="viewer-controls" aria-expanded="false"><i class="bi bi-map" aria-hidden="true"></i><span>Fondos</span></button>
+    <button type="button" data-catalog-tab="overlays" aria-controls="viewer-controls" aria-expanded="false"><i class="bi bi-layers" aria-hidden="true"></i><span>Transparencias</span></button>
+    <button type="button" data-catalog-tab="my-map" aria-controls="viewer-controls" aria-expanded="false"><i class="bi bi-pin-map" aria-hidden="true"></i><span>Tu mapa <span class="map-layer-badge" data-my-map-count></span></span></button>
+    <button id="address-open" type="button" aria-controls="address-panel" aria-expanded="false"><i class="bi bi-search" aria-hidden="true"></i><span>Dirección</span></button>
+  </nav>
 </main>
