@@ -363,6 +363,20 @@ test('the mobile bar opens the address search across the map and Tu mapa starts 
 	await address.click();
 	await expect(page.locator('#address-panel')).toBeHidden();
 	await expect(address).toHaveAttribute('aria-expanded', 'false');
+	// On a short landscape screen the panel and its results stay within the map.
+	await page.setViewportSize({ width: 844,
+		height: 390 });
+	await address.click();
+	const short = await page.locator('#address-panel').evaluate((panel) => {
+		const map = document.getElementById('map').getBoundingClientRect();
+		return { top: panel.getBoundingClientRect().top,
+			maxHeight: parseFloat(getComputedStyle(panel).maxHeight),
+			mapBottom: map.bottom };
+	});
+	expect(short.top + short.maxHeight).toBeLessThanOrEqual(short.mapBottom);
+	await address.click();
+	await page.setViewportSize({ width: 390,
+		height: 844 });
 	await address.click();
 	await page.keyboard.press('Escape');
 	await expect(page.locator('#address-panel')).toBeHidden();
