@@ -521,6 +521,7 @@
 		try {
 			await navigator.clipboard.writeText(text);
 			announce(success);
+			return true;
 		} catch {
 			if (selectable) {
 				const range = document.createRange();
@@ -529,11 +530,24 @@
 				window.getSelection().addRange(range);
 			}
 			announce(failure, 6000);
+			return false;
 		}
 	}
-	document.getElementById('copy-link').addEventListener('click', () => {
+	// The button confirms the copy in place for a moment: a check and «Copiado».
+	const copyLink = document.getElementById('copy-link');
+	let copiedTimer;
+	copyLink.addEventListener('click', async() => {
 		saveState();
-		copyText(window.location.href, 'Enlace copiado. Quien lo abra verá tu mapa.', 'No se ha podido copiar. Copia la dirección de la barra del navegador.');
+		if (!await copyText(window.location.href, 'Enlace copiado. Quien lo abra verá tu mapa.', 'No se ha podido copiar. Copia la dirección de la barra del navegador.')) return;
+		copyLink.querySelector('i').className = 'bi bi-check2';
+		copyLink.querySelector('span').textContent = 'Copiado';
+		copyLink.classList.add('is-copied');
+		window.clearTimeout(copiedTimer);
+		copiedTimer = window.setTimeout(() => {
+			copyLink.querySelector('i').className = 'bi bi-link-45deg';
+			copyLink.querySelector('span').textContent = 'Copiar enlace';
+			copyLink.classList.remove('is-copied');
+		}, 2000);
 	});
 	for (const [buttonId, codeId] of [['copy-plugin', 'code-plugin'], ['copy-native', 'code-native']]) {
 		document.getElementById(buttonId).addEventListener('click', () => {
@@ -742,7 +756,9 @@
 	}
 	document.getElementById('my-map-add').addEventListener('click', () => {
 		activateTab('overlays');
-		search.focus();
+		// On phones the keyboard would cover the list, so focus its first group instead.
+		if (compact.matches) document.querySelector('#overlays-panel summary')?.focus();
+		else search.focus();
 	});
 	search.addEventListener('input', filter);
 	service.addEventListener('change', filter);

@@ -16,8 +16,11 @@
       <button id="my-map-tab" type="button" role="tab" aria-selected="false" aria-controls="my-map-panel" tabindex="-1">Tu mapa <span id="my-map-count" class="map-layer-badge"></span></button>
     </div>
     <div class="catalog-filters">
-      <label class="visually-hidden" for="layer-search">Buscar capas</label>
-      <input id="layer-search" class="form-control form-control-sm" type="search" placeholder="Buscar por nombre u organismo…">
+      <div class="search-field">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <label class="visually-hidden" for="layer-search">Buscar capas</label>
+        <input id="layer-search" class="form-control form-control-sm" type="search" placeholder="Buscar capas" autocomplete="off" enterkeyhint="search">
+      </div>
       <label class="visually-hidden" for="service-filter">Servicio</label>
       <select id="service-filter" class="form-control form-control-sm">
         <option value="">WMS y WMTS</option>
@@ -31,7 +34,7 @@
     <div id="my-map-panel" class="catalog-list" role="tabpanel" aria-labelledby="my-map-tab" hidden>
       <div class="my-map-tools">
         <button class="btn-text theme-primary btn-sm compact-only" type="button" data-reset-map><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Empezar de nuevo</button>
-        <button id="copy-link" class="btn-outline theme-primary btn-sm" type="button"><i class="bi bi-link-45deg" aria-hidden="true"></i> Copiar enlace</button>
+        <button id="copy-link" class="btn-solid theme-primary btn-sm" type="button"><i class="bi bi-link-45deg" aria-hidden="true"></i> <span>Copiar enlace</span></button>
       </div>
       <ul id="my-map-list" class="my-map-list" aria-label="Capas de tu mapa, de arriba abajo"></ul>
       <p id="my-map-empty">Aún no has añadido transparencias. <button id="my-map-add" class="btn-outline theme-primary btn-sm" type="button">Añadir transparencias</button></p>

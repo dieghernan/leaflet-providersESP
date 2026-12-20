@@ -124,8 +124,10 @@ test('the link and both versions of the code reproduce the composition', async({
 	await page.keyboard.press('ArrowLeft');
 	await expect.poll(() => hash(page)).toContain('fondos=IGNBase.Gris@95,IGNBase.Todo');
 	await page.getByRole('button', { name: 'Copiar enlace' }).click();
+	await expect(page.locator('#copy-link')).toHaveText('Copiado');
 	await expect(page.locator('#layer-feedback')).toHaveText('Enlace copiado. Quien lo abra verá tu mapa.');
 	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+	await expect(page.locator('#copy-link')).toHaveText('Copiar enlace', { timeout: 3000 });
 	await page.locator('#my-map-code summary').click();
 	const plugin = page.locator('#code-plugin');
 	await expect(plugin).toContainText('const map = L.map("map", { maxZoom: 22 }).setView(');
