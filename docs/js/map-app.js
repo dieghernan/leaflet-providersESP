@@ -141,11 +141,21 @@
 		return opacity;
 	}
 
-	function actionButton(text, label, focusKey, onClick, disabled = false) {
+	// Layer actions are icon buttons named by aria-label and title; the zoom notice keeps a text button.
+	function actionButton(content, label, focusKey, onClick, disabled = false) {
 		const button = document.createElement('button');
 		button.type = 'button';
-		button.className = 'btn-outline theme-primary btn-sm';
-		button.textContent = text;
+		if (content.startsWith('bi-')) {
+			button.className = 'icon-action';
+			button.title = label;
+			const icon = document.createElement('i');
+			icon.className = 'bi ' + content;
+			icon.setAttribute('aria-hidden', 'true');
+			button.append(icon);
+		} else {
+			button.className = 'btn-outline theme-primary btn-sm';
+			button.textContent = content;
+		}
 		button.setAttribute('aria-label', label);
 		button.dataset.focusKey = focusKey;
 		// aria-disabled keeps the button focusable when it reaches the top or bottom.
@@ -188,23 +198,25 @@
 		if (entry.overlay && overlays.length > 1) {
 			const position = overlays.indexOf(entry);
 			actions.append(
-				actionButton('↑', 'Subir ' + entry.name, 'up:' + entry.name, () => moveOverlay(entry, 1), position === overlays.length - 1),
-				actionButton('↓', 'Bajar ' + entry.name, 'down:' + entry.name, () => moveOverlay(entry, -1), position === 0)
+				actionButton('bi-arrow-up', 'Subir ' + entry.name, 'up:' + entry.name, () => moveOverlay(entry, 1), position === overlays.length - 1),
+				actionButton('bi-arrow-down', 'Bajar ' + entry.name, 'down:' + entry.name, () => moveOverlay(entry, -1), position === 0)
 			);
 		}
 		if (entry.overlay) {
 			const visibility = visible
 				? 'Ocultar'
 				: 'Mostrar';
-			actions.append(actionButton(visibility, visibility + ' ' + entry.name, 'visibility:' + entry.name, () => {
+			actions.append(actionButton(visible
+				? 'bi-eye-slash'
+				: 'bi-eye', visibility + ' ' + entry.name, 'visibility:' + entry.name, () => {
 				if (visible) map.removeLayer(entry.layer);
 				else entry.layer.addTo(map);
 			}));
 		} else if (!visible) {
-			actions.append(actionButton('Mostrar', 'Mostrar ' + entry.name, 'visibility:' + entry.name, () => showBackground(entry)));
+			actions.append(actionButton('bi-eye', 'Mostrar ' + entry.name, 'visibility:' + entry.name, () => showBackground(entry)));
 		}
 		if (entry.overlay || addedBackgrounds().length > 1) {
-			actions.append(actionButton('Quitar', 'Quitar ' + entry.name, 'remove:' + entry.name, () => removeLayer(entry, true)));
+			actions.append(actionButton('bi-trash3', 'Quitar ' + entry.name, 'remove:' + entry.name, () => removeLayer(entry, true)));
 		}
 		entry.notice = document.createElement('p');
 		entry.notice.className = 'layer-notice';
@@ -306,6 +318,7 @@
 		myMapList.replaceChildren(...myMapOrder().map(myMapItem));
 		myMapEmpty.hidden = added.some((entry) => entry.overlay);
 		myMapCount.textContent = String(added.length);
+		document.querySelector('[data-my-map-count]').textContent = String(added.length);
 		toggleBadge.textContent = String(added.length);
 		for (const entry of entries) {
 			const included = added.includes(entry);
@@ -710,6 +723,7 @@
 			document.getElementById(tab + '-panel').hidden = !selected;
 		}
 		filter();
+		syncTabbar();
 	}
 	for (const tab of tabs) {
 		const button = document.getElementById(tab + '-tab');
@@ -735,6 +749,27 @@
 
 	const catalog = document.getElementById('viewer-controls');
 	const catalogToggle = document.getElementById('catalog-toggle');
+	// Compact screens open the catalog and the address search from a bottom bar instead.
+	const tabbarButtons = [...document.querySelectorAll('[data-catalog-tab]')];
+	const addressOpen = document.getElementById('address-open');
+	// On compact screens the bar replaces the tabs, so the sheet's title names the open section.
+	const catalogTitle = document.getElementById('catalog-title');
+	function syncTabbar() {
+		for (const button of tabbarButtons) {
+			const current = button.dataset.catalogTab === currentTab;
+			button.setAttribute('aria-expanded', String(Boolean(catalog?.open) && current));
+			if (current) {
+				catalogTitle.textContent = compact.matches
+					? button.querySelector('span').firstChild.textContent.trim()
+					: 'Capas';
+			}
+		}
+	}
+	function catalogOpener() {
+		return compact.matches
+			? tabbarButtons.find((button) => button.dataset.catalogTab === currentTab)
+			: catalogToggle;
+	}
 	const closeCatalogButton = document.getElementById('close-catalog');
 	const compact = window.matchMedia('(max-width: 760px), (max-height: 500px)');
 	const viewport = window.visualViewport;
@@ -758,14 +793,29 @@
 		fitCatalog();
 		catalog.show();
 		catalogToggle.setAttribute('aria-expanded', 'true');
+		syncTabbar();
 		fitCatalog();
 	}
 
-	function closeCatalog() {
+	function closeCatalog(restoreFocus = true) {
 		catalog.close();
 		catalog.classList.remove('keyboard-open');
 		catalogToggle.setAttribute('aria-expanded', 'false');
-		catalogToggle.focus();
+		const opener = catalogOpener();
+		syncTabbar();
+		if (restoreFocus) opener.focus();
+	}
+
+	for (const button of tabbarButtons) {
+		button.addEventListener('click', () => {
+			const tab = button.dataset.catalogTab;
+			if (catalog.open && currentTab === tab) {
+				closeCatalog();
+				return;
+			}
+			activateTab(tab);
+			if (!catalog.open) openCatalog();
+		});
 	}
 
 	catalogToggle.addEventListener('click', () => {
@@ -784,6 +834,7 @@
 		}
 	});
 	compact.addEventListener('change', () => {
+		syncTabbar();
 		if (!catalog.open) return;
 		catalog.close();
 		openCatalog();
@@ -849,5 +900,25 @@
 		return container;
 	};
 	locate.addTo(map);
-	window.addAddressSearch(map, () => control.collapse());
+	// The address panel closes on any click outside it, so note its state before the bar button acts.
+	let addressWasOpen = false;
+	document.addEventListener('click', (event) => {
+		if (event.target.closest('#address-open')) addressWasOpen = !document.getElementById('address-panel').hidden;
+	}, true);
+	window.addAddressSearch(map, () => {
+		control.collapse();
+		if (catalog.open && compact.matches) closeCatalog(false);
+	});
+	const addressToggle = document.getElementById('address-toggle');
+	addressOpen.addEventListener('click', () => {
+		if (!addressWasOpen) addressToggle.click();
+	});
+	new MutationObserver(() => {
+		const open = addressToggle.getAttribute('aria-expanded') === 'true';
+		addressOpen.setAttribute('aria-expanded', String(open));
+		// The map's own search button is hidden on compact screens: focus returns to the bar.
+		const active = document.activeElement;
+		if (!open && compact.matches && (active === document.body || addressToggle.parentElement.contains(active))) addressOpen.focus();
+	}).observe(addressToggle, { attributes: true,
+		attributeFilter: ['aria-expanded'] });
 })();

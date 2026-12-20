@@ -17,6 +17,12 @@ window.addAddressSearch = (map, onOpen) => {
 		let marker;
 		function positionPanel() {
 			if (panel.hidden) return;
+			// The compact viewer opens the panel from its bottom bar, across the top of the map.
+			if (getComputedStyle(container).getPropertyValue('--address-docked')
+				.trim()) {
+				panel.style.top = panel.style.bottom = panel.style.maxHeight = '';
+				return;
+			}
 			const bounds = container.getBoundingClientRect();
 			const mapBounds = map.getContainer().getBoundingClientRect();
 			const below = mapBounds.bottom - bounds.top - 8;
