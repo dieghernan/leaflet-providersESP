@@ -4,7 +4,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "@id": {{ page.url | absolute_url | append: '#app' | jsonify }},
-  {% if page.layout == 'map-app' or page.layout == 'preview' %}
+  {% if page.map_view == 'map-app' or page.map_view == 'preview' %}
   {% include custom/structured_data/select_datasets.html %}
   "about": [
     {% for dataset in mapped_datasets %}

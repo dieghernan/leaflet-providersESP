@@ -1,6 +1,14 @@
 ---
-layout: map-app
+layout: minimal
+show_footer: false
+map_view: map-app
 permalink: /visor/
 title: Visor de mapas
 excerpt: Compón tu mapa combinando fondos y capas temáticas de organismos públicos de España.
 ---
+
+{% include map-application.html %}
+{% include map-app.html %}
+{% include map-scripts.html %}
+<script src="{{ '/js/address-search.js' | absolute_url }}"></script>
+<script src="{{ '/js/map-app.js' | absolute_url }}"></script>

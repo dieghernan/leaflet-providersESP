@@ -1,6 +1,13 @@
 ---
-layout: preview
+layout: minimal
+show_footer: false
+map_view: preview
 permalink: /preview/
 title: Vista previa de capas
 excerpt: Previsualiza las capas españolas en miniaturas sincronizadas y copia su código Leaflet.
 ---
+
+{% include map-application.html %}
+{% include preview.html %}
+{% include map-scripts.html %}
+<script src="{{ '/js/preview.js' | absolute_url }}"></script>

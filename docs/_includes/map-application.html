@@ -1,6 +1,6 @@
 <script type="application/ld+json">
 {% include custom/structured_data/application.html %}
 </script>
-{% if page.layout == 'map-app' or page.layout == 'preview' %}
+{% if page.map_view == 'map-app' or page.map_view == 'preview' %}
 {% include cartographic-datasets.html %}
 {% endif %}

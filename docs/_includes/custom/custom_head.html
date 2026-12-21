@@ -25,10 +25,10 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/dieghernan/leaflet-providersESP@v1.5.0/dist/leaflet-providersESP.min.js"></script>
-    {%- elsif page.layout == 'map-app' or page.layout == 'preview' %}
+    {%- elsif page.map_view == 'map-app' or page.map_view == 'preview' %}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="{{ '/assets/css/map-ui.css' | absolute_url }}">
-    {%- if page.layout == 'map-app' %}
+    {%- if page.map_view == 'map-app' %}
     <link rel="stylesheet" href="{{ '/assets/css/map-app.css' | absolute_url }}">
     {%- else %}
     <link rel="stylesheet" href="{{ '/assets/css/preview.css' | absolute_url }}">
