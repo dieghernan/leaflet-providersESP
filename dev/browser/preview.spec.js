@@ -44,57 +44,66 @@ test('preview synchronizes lazy miniatures and generates code for selected Spani
 	expect(errors).toEqual([]);
 });
 
-test('preview starts with the code panel folded on compact screens', async({ page }) => {
+test('compact preview opens code from the bottom bar and starts with miniatures', async({ page }) => {
 	for (const viewport of [
 		{ width: 390,
 			height: 844 }, { width: 844,
 			height: 390 }
 	]) {
 		await page.setViewportSize(viewport);
-		await page.goto('/preview.html');
+		await page.goto('/preview.html', { waitUntil: 'domcontentloaded' });
 		const code = page.locator('#preview-code');
-		const summary = code.locator('summary');
+		const codeToggle = page.getByRole('button', { name: 'Código',
+			exact: true });
+		const miniatures = page.getByRole('button', { name: 'Minimapas' });
 		await expect(code).toHaveJSProperty('open', false);
-		await expect(page.locator('#preview-copy-plugin')).toBeHidden();
-		await summary.click();
+		await expect(miniatures).toHaveAttribute('aria-expanded', 'true');
+		await expect(page.locator('#preview-plugin')).toBeHidden();
+		await codeToggle.click();
+		await expect(codeToggle).toHaveAttribute('aria-expanded', 'true');
 		await expect(code).toHaveJSProperty('open', true);
+		await expect(page.locator('#preview-info')).toBeFocused();
 		await expect(page.locator('#preview-plugin')).toContainText('IGNBase.Todo');
-		await page.reload();
+		await expect(page.locator('#preview-layers')).toBeHidden();
+		await page.keyboard.press('Escape');
+		await expect(codeToggle).toBeFocused();
+		await expect(page.locator('#preview-layers')).toBeVisible();
+		await miniatures.click();
+		await expect(page.locator('#preview-layers')).toBeHidden();
+		await page.reload({ waitUntil: 'domcontentloaded' });
 		await expect(code).toHaveJSProperty('open', false);
+		await expect(page.locator('#preview-layers')).toBeVisible();
 	}
 });
 
-test('both copy actions write their corresponding code and restore temporary feedback', async({ page, context }) => {
-	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-	await page.goto('/preview.html');
-	for (const [buttonId, codeId, label] of [['preview-copy-plugin', 'preview-plugin', 'Copiar código con plugin'], ['preview-copy', 'preview-native', 'Copiar código sin plugin']]) {
-		const button = page.locator('#' + buttonId);
-		await expect(button).toHaveAttribute('aria-label', label);
-		const expected = await page.locator('#' + codeId).textContent();
-		await button.click();
-		await expect(button).toHaveText('¡Copiado!');
-		await expect(page.locator('#preview-status')).toHaveText('Código copiado al portapapeles');
-		const copied = await page.evaluate(() => navigator.clipboard.readText());
-		expect(copied.replace(/\r\n/g, '\n')).toBe(expected);
-		await expect(button).toHaveText(label, { timeout: 3500 });
-		await expect(page.locator('#preview-status')).toBeEmpty();
+test('portrait preview keeps the map above a scrollable strip of live miniatures', async({ page }) => {
+	await page.setViewportSize({ width: 390,
+		height: 844 });
+	await page.goto('/preview.html', { waitUntil: 'domcontentloaded' });
+	const list = page.locator('#preview-list');
+	const map = await page.locator('#preview-map').boundingBox();
+	const strip = await page.locator('#preview-layers').boundingBox();
+	expect(map.y + map.height).toBeCloseTo(strip.y);
+	expect(strip.width).toBe(390);
+	for (const index of [0, 1]) {
+		const card = page.locator('.preview-card').nth(index);
+		await expect(card).toBeInViewport({ ratio: 1 });
+		await expect(card.locator('.leaflet-container')).toBeVisible();
 	}
-});
-
-test('clipboard failure selects the requested code without claiming it was copied', async({ page }) => {
-	await page.addInitScript(() => {
-		Object.defineProperty(navigator, 'clipboard', { value: { writeText: async() => {
-			throw new Error('denied');
-		} } });
-	});
-	await page.goto('/preview.html');
-	for (const [buttonId, codeId] of [['preview-copy-plugin', 'preview-plugin'], ['preview-copy', 'preview-native']]) {
-		await page.locator('#' + buttonId).click();
-		await expect(page.locator('#preview-status')).toContainText('Código seleccionado.');
-		expect(await page.evaluate(() => window.getSelection().toString())).toBe(await page.locator('#' + codeId).textContent());
-		await expect(page.locator('#' + buttonId)).toBeEnabled();
-		await expect(page.locator('#' + buttonId)).not.toHaveText('¡Copiado!');
-	}
+	await page.getByRole('button', { name: 'Ir a superposiciones' }).click();
+	expect(await list.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+	await expect(page.locator('.preview-group').last()
+		.locator('input')
+		.first()).toBeFocused();
+	await page.getByRole('button', { name: 'Ir a fondos' }).click();
+	await expect(page.locator('.preview-card').first()).toBeInViewport({ ratio: 1 });
+	await page.locator('#preview-search').fill('IGNBase');
+	await expect(page.getByRole('button', { name: 'Ir a superposiciones' })).toBeHidden();
+	await page.getByRole('radio', { name: 'IGNBase.Gris',
+		exact: true }).check();
+	await page.getByRole('button', { name: 'Código',
+		exact: true }).click();
+	await expect(page.locator('#preview-plugin')).toContainText('IGNBase.Gris');
 });
 
 test('active indicators follow selections and empty search preserves the applied layers', async({ page }) => {

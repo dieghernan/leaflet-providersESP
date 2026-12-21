@@ -159,8 +159,13 @@ L.tileLayer.providerESP('UnidadesAdm.Limites', {
 
 ## Probar capas sin programar
 
-- La [vista previa]({{ '/preview/' | relative_url }}) muestra miniaturas de
-  todas las capas y copia su código, con o sin el plugin.
+- En la [vista previa]({{ '/preview/' | relative_url }}), los minimapas siguen
+  el centro y el zoom del mapa principal. Busca una capa por nombre y pulsa
+  su miniatura para activarla. En móvil vertical, desliza la fila de
+  minimapas para comparar más capas. Usa **Minimapas** en la barra inferior
+  para plegarla o volver a mostrarla y **Código** para ver el código de las
+  capas activas. En escritorio, ese código aparece en **Capas activas y
+  código**. Cada bloque tiene un botón de copia.
 - El [visor]({{ '/visor/' | relative_url }}) sirve para componer tu mapa a
   pantalla completa: añade fondos y transparencias, cambia entre ellos con el
   control de capas estándar de **Leaflet** y ordénalos o ajusta su opacidad en
