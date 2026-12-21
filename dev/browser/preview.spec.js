@@ -46,7 +46,7 @@ test('preview synchronizes lazy miniatures and generates code for selected Spani
 	expect(errors).toEqual([]);
 });
 
-test('compact preview starts closed and its four controls open or dismiss each sheet', async({ page }) => {
+test('compact preview starts closed and its three controls open or dismiss each sheet', async({ page }) => {
 	for (const viewport of [
 		{ width: 390,
 			height: 844 }, { width: 844,
@@ -58,7 +58,7 @@ test('compact preview starts closed and its four controls open or dismiss each s
 		const bar = page.getByRole('navigation', { name: 'Herramientas de la vista previa' });
 		const layers = page.locator('#preview-layers');
 		const code = page.locator('#preview-info');
-		await expect(bar.getByRole('button')).toHaveText(['Fondos', 'Transparencias', 'Código', 'Restablecer']);
+		await expect(bar.getByRole('button')).toHaveText(['Fondos', 'Transparencias', 'Código']);
 		await expect(layers).toBeHidden();
 		await expect(code).toBeHidden();
 
@@ -73,6 +73,9 @@ test('compact preview starts closed and its four controls open or dismiss each s
 				exact: true })).toBeVisible();
 			await expect(button).toHaveAttribute('aria-expanded', 'true');
 			await expect(close).toBeFocused();
+			// The Fondos sheet opens on the active background; the Código sheet keeps Empezar de nuevo.
+			if (name === 'Fondos') await expect(page.locator('.preview-card:has(input:checked)')).toBeInViewport();
+			if (name === 'Código') await expect(code.getByRole('button', { name: 'Empezar de nuevo' })).toBeVisible();
 			if (name === 'Código') await page.keyboard.press('Escape');
 			else await close.click();
 			await expect(button).toBeFocused();
@@ -93,11 +96,10 @@ test('portrait preview keeps live minimaps in independent background and overlay
 	expect(sheet.y + sheet.height).toBeCloseTo(map.y + map.height);
 	expect(await page.locator('#preview-map').boundingBox()).toEqual(map);
 	await expect(layers.getByRole('checkbox')).toHaveCount(0);
-	for (const index of [0, 1]) {
-		const card = layers.locator('.preview-card:not([hidden])').nth(index);
-		await expect(card).toBeInViewport({ ratio: 1 });
-		await expect(card.locator('.leaflet-container')).toBeVisible();
-	}
+	// The sheet opens on the active background, with its live minimap.
+	const card = layers.locator('.preview-card:has(input:checked)');
+	await expect(card).toBeInViewport({ ratio: 1 });
+	await expect(card.locator('.leaflet-container')).toBeVisible();
 	await page.getByRole('button', { name: 'Transparencias' }).click();
 	await expect(layers.getByRole('radio')).toHaveCount(0);
 	await page.locator('#preview-search').fill('UnidadesAdm.Limites');
@@ -139,4 +141,13 @@ test('active indicators follow selections and empty search preserves the applied
 	await expect(page.locator('#preview-search')).toHaveValue('');
 	await expect(page.locator('#preview-empty')).not.toBeVisible();
 	await expect(gray).toBeChecked();
+});
+
+test('the desktop preview opens its list on the active background, under a title without the site name', async({ page }) => {
+	await page.setViewportSize({ width: 1366,
+		height: 800 });
+	await page.goto('/preview.html', { waitUntil: 'domcontentloaded' });
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vista previa');
+	await expect(page.locator('.preview-card:has(input:checked)')).toBeInViewport();
+	await expect(page.getByRole('button', { name: 'Empezar de nuevo' })).toBeVisible();
 });

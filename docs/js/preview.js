@@ -26,8 +26,16 @@
 		layerPanel.setAttribute('aria-label', compact.matches
 			? layerTitle.textContent
 			: 'Capas disponibles');
-		list.scrollTop = 0;
 		filter();
+		revealActive();
+	}
+	// The list opens on the active layer of the group shown, so the current choice is in view.
+	function revealActive() {
+		const current = search.value
+			? null
+			: list.querySelector('.preview-card:not([hidden]):has(input:checked)');
+		if (current) current.scrollIntoView({ block: 'center' });
+		else list.scrollTop = 0;
 	}
 	function closePanel() {
 		const active = panelButtons.find((button) => button.dataset.previewPanel === content.dataset.previewPanel);
@@ -236,4 +244,5 @@
 	showPanel('');
 	const initial = entries.find((entry) => entry.name === 'IGNBase.Todo') || entries.find((entry) => !entry.overlay);
 	choose(initial);
+	if (!compact.matches) revealActive();
 })();

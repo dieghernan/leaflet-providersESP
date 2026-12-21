@@ -2,6 +2,8 @@
 
 ## Changed
 
+- The preview calls its reset **Empezar de nuevo**, as the viewer does. On phones it moves from the bottom bar to the **Código** sheet, leaving three sections in the bar. The preview's list opens on the active layer, and its panel title no longer repeats the site name.
+- The map viewer opens fitted to the Peninsula and the Balearic Islands, so Spain fills the screen on phones and computers. On computers the toolbar button reads **Añadir capas**, the layer panel's help is one line, and each catalog group shows its organization and layer count under its name.
 - On phones, the layer preview starts with the map unobstructed. The bottom bar opens separate panels for basemap minimaps, overlay minimaps and code, and can reset the view. Each panel has a close button. Chulapa2 provides one native copy button per code block.
 - On computers, the viewer's toolbar shares the navbar's container, so its title and buttons line up with the navbar. The code copy buttons in **Tu mapa** confirm in place like **Copiar enlace**: their icon turns into a check and their text into **Copiado** for two seconds.
 - On phones, a bottom bar opens **Fondos**, **Transparencias**, **Tu mapa** and the address search, like an installed app. It replaces the toolbar and the sheet's tabs; **Empezar de nuevo** moves to **Tu mapa**, and the address search opens across the top of the map.

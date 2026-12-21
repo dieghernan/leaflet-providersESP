@@ -7,12 +7,12 @@ test.beforeEach(async({ page }, testInfo) => {
 		body: tile }));
 });
 
-// The viewer asks before discarding a composition; the preview reloads directly.
+// Both pages call it Empezar de nuevo. The viewer asks before discarding a composition; the preview reloads directly.
 async function reset(page) {
 	page.once('dialog', (dialog) => dialog.accept());
 	await Promise.all([
 		page.waitForEvent('domcontentloaded'),
-		page.getByRole('button', { name: /^(Restablecer vista inicial|Empezar de nuevo)$/ }).click()
+		page.getByRole('button', { name: 'Empezar de nuevo' }).click()
 	]);
 }
 
@@ -94,7 +94,7 @@ test('preview reset clears URL filtering, selected layers and code panel state',
 	await expect(page.locator('#preview-plugin')).toHaveText('L.tileLayer.providerESP("IGNBase.Todo").addTo(map);');
 	await expect(page.locator('#preview-status')).toBeEmpty();
 	await expect(page.locator('#preview-empty')).not.toBeVisible();
-	expect(await page.locator('#preview-list').evaluate((list) => list.scrollTop)).toBe(0);
+	await expect(page.locator('.preview-card:has(input:checked)')).toBeInViewport();
 	await page.locator('#preview-search').fill('IGNBase.Gris');
 	await page.getByRole('radio', { name: 'IGNBase.Gris',
 		exact: true }).check();
