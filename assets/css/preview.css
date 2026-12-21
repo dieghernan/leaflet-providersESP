@@ -99,7 +99,10 @@
   }
   .preview-sheet-close:hover { background: var(--bs-bg-1, #f7f4ed); }
   .preview-sheet-close:focus-visible { outline: 3px solid var(--bs-primary-base, #245775); outline-offset: -3px; }
-  #preview-info > .map-heading, #preview-info > p:not(#preview-load-status),
+  /* The heading's title repeats the sheet's; its Empezar de nuevo button stays, as in the viewer's Tu mapa. */
+  #preview-info > .map-heading { margin: .5rem .75rem 0; }
+  #preview-info > .map-heading h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #preview-info > p:not(#preview-load-status),
   #preview-code > summary, #preview-list h2 { display: none; }
   #preview-code, #preview-list { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: .375rem .75rem .75rem; }
   #preview-info > #preview-load-status:not(:empty) { margin: .375rem .75rem 0; }
@@ -114,7 +117,7 @@
   .preview-tabbar {
     grid-row: 2;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-block-end: env(safe-area-inset-bottom, 0px);
     padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
     border-block-start: 1px solid var(--bs-border-subtle, #ddd);

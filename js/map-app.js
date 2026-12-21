@@ -5,8 +5,9 @@
 		status.textContent = 'No se ha podido cargar el mapa. Recarga la página.';
 		return;
 	}
+	// The map opens fitted to the Peninsula and the Balearic Islands, so Spain fills the screen at any size.
 	const map = L.map('map', { zoomControl: false,
-		maxZoom: 22 }).setView([40, -3], 5);
+		maxZoom: 22 }).fitBounds([[36, -9.3], [43.8, 4.3]]);
 	L.control.zoom({ zoomInTitle: 'Acercar',
 		zoomOutTitle: 'Alejar' }).addTo(map);
 
@@ -404,8 +405,8 @@
 	});
 
 	// The composition lives in the URL hash, so a link reopens the same map.
-	const defaultView = { zoom: 5,
-		center: [40, -3] };
+	const defaultView = { zoom: map.getZoom(),
+		center: [map.getCenter().lat, map.getCenter().lng] };
 	const defaultBackground = 'IGNBase.Todo';
 	let restoring = true;
 	const codeDetails = document.getElementById('my-map-code');

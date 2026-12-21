@@ -105,6 +105,8 @@
 .catalog-group { border-block-start: 1px solid var(--bs-border-subtle, #ddd); }
 .catalog-group[hidden] { display: none; }
 .catalog-group > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; min-height: 2.75rem; padding: .625rem .375rem; cursor: pointer; }
+/* The organization and the layer count always sit under the group's name, so every row reads the same way. */
+.catalog-group-meta { display: block; }
 .catalog-group > summary::before { content: "▸"; flex: none; color: var(--bs-fg-2, #555); }
 .catalog-group[open] > summary::before { content: "▾"; }
 .catalog-group > summary::-webkit-details-marker { display: none; }
