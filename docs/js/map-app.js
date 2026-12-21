@@ -533,26 +533,33 @@
 			return false;
 		}
 	}
-	// The button confirms the copy in place for a moment: a check and «Copiado».
+	// Like chulapa2's copy buttons, a copy button confirms in place for two
+	// seconds: its icon turns into a check and its text into «Copiado».
+	function confirmCopy(button) {
+		const icon = button.querySelector('i');
+		const label = button.querySelector('span');
+		button.dataset.icon ??= icon.className;
+		button.dataset.label ??= label.textContent;
+		icon.className = 'bi bi-check-lg';
+		label.textContent = 'Copiado';
+		button.classList.replace('theme-primary', 'theme-success');
+		window.clearTimeout(button.copiedTimer);
+		button.copiedTimer = window.setTimeout(() => {
+			icon.className = button.dataset.icon;
+			label.textContent = button.dataset.label;
+			button.classList.replace('theme-success', 'theme-primary');
+		}, 2000);
+	}
 	const copyLink = document.getElementById('copy-link');
-	let copiedTimer;
 	copyLink.addEventListener('click', async() => {
 		saveState();
-		if (!await copyText(window.location.href, 'Enlace copiado. Quien lo abra verá tu mapa.', 'No se ha podido copiar. Copia la dirección de la barra del navegador.')) return;
-		copyLink.querySelector('i').className = 'bi bi-check2';
-		copyLink.querySelector('span').textContent = 'Copiado';
-		copyLink.classList.add('is-copied');
-		window.clearTimeout(copiedTimer);
-		copiedTimer = window.setTimeout(() => {
-			copyLink.querySelector('i').className = 'bi bi-link-45deg';
-			copyLink.querySelector('span').textContent = 'Copiar enlace';
-			copyLink.classList.remove('is-copied');
-		}, 2000);
+		if (await copyText(window.location.href, 'Enlace copiado. Quien lo abra verá tu mapa.', 'No se ha podido copiar. Copia la dirección de la barra del navegador.')) confirmCopy(copyLink);
 	});
 	for (const [buttonId, codeId] of [['copy-plugin', 'code-plugin'], ['copy-native', 'code-native']]) {
-		document.getElementById(buttonId).addEventListener('click', () => {
+		const button = document.getElementById(buttonId);
+		button.addEventListener('click', async() => {
 			const code = document.getElementById(codeId);
-			copyText(code.textContent, 'Código copiado al portapapeles.', 'Código seleccionado. Usa la opción Copiar de tu navegador.', code);
+			if (await copyText(code.textContent, 'Código copiado al portapapeles.', 'Código seleccionado. Usa la opción Copiar de tu navegador.', code)) confirmCopy(button);
 		});
 	}
 
@@ -787,7 +794,7 @@
 			: catalogToggle;
 	}
 	const closeCatalogButton = document.getElementById('close-catalog');
-	const compact = window.matchMedia('(max-width: 760px), (max-height: 500px)');
+	const compact = window.matchMedia('(width < 768px), (max-height: 500px)');
 	const viewport = window.visualViewport;
 
 	function fitCatalog() {

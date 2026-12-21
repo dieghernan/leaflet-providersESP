@@ -128,6 +128,7 @@ test('the link and both versions of the code reproduce the composition', async({
 	await expect(page.locator('#layer-feedback')).toHaveText('Enlace copiado. Quien lo abra verá tu mapa.');
 	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
 	await expect(page.locator('#copy-link')).toHaveText('Copiar enlace', { timeout: 3000 });
+	await expect(page.locator('#copy-link i')).toHaveClass('bi bi-link-45deg');
 	await page.locator('#my-map-code summary').click();
 	const plugin = page.locator('#code-plugin');
 	await expect(plugin).toContainText('const map = L.map("map", { maxZoom: 22 }).setView(');
@@ -138,8 +139,11 @@ test('the link and both versions of the code reproduce the composition', async({
 	await page.getByRole('button', { name: 'Ocultar UnidadesAdm.Limites' }).click();
 	await expect(plugin).toContainText('const transparencia1 = L.tileLayer.providerESP("UnidadesAdm.Limites");');
 	for (const [button, code] of [['Copiar código con plugin', '#code-plugin'], ['Copiar código sin plugin', '#code-native']]) {
-		await page.getByRole('button', { name: button }).click();
+		const copyButton = page.getByRole('button', { name: button });
+		await copyButton.click();
 		await expect(page.locator('#layer-feedback')).toHaveText('Código copiado al portapapeles.');
+		await expect(copyButton).toHaveText('Copiado');
+		await expect(copyButton.locator('i')).toHaveClass('bi bi-check-lg');
 		const copied = await page.evaluate(() => navigator.clipboard.readText());
 		expect(copied.replace(/\r\n/g, '\n')).toBe(await page.locator(code).textContent());
 		// The code must run as written in a page that already loads Leaflet and the plugin.
