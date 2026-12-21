@@ -129,9 +129,6 @@ function initializePhotoSwipe(root = document) {
           const { Carousel } = bootstrapModule;
           carouselInstance = Carousel.getOrCreateInstance(carousel);
           carouselInstance.pause();
-          if (carousel.querySelector(".carousel-item-next, .carousel-item-prev")) {
-            await new Promise((resolve) => carousel.addEventListener("slid.bs.carousel", resolve, { once: true }));
-          }
         }
 
         const dataSource = links.map((link) => {
@@ -203,22 +200,16 @@ function initializePhotoSwipe(root = document) {
 
         viewer.on("destroy", () => {
           if (carousel) carousel.removeEventListener("slide.bs.carousel", stopSlide);
-          const restoreFocus = () => view.requestAnimationFrame(() => {
+          // Bring the opened image's slide back into view. Bootstrap 6
+          // scrolls the carousel and does not report a slide when it is
+          // already on that slide or looping, so nothing waits for it.
+          const slide = target.closest(".carousel-item");
+          if (carouselInstance && slide && !slide.classList.contains("active")) carouselInstance.to(index);
+          if (resumeCarousel) carouselInstance?.cycle();
+          view.requestAnimationFrame(() => {
             target.focus({ preventScroll: true });
             busy = false;
           });
-          const slide = target.closest(".carousel-item");
-
-          if (carousel && carouselInstance && slide && !slide.classList.contains("active")) {
-            carousel.addEventListener("slid.bs.carousel", () => {
-              if (resumeCarousel) carouselInstance.cycle();
-              restoreFocus();
-            }, { once: true });
-            carouselInstance.to(index);
-          } else {
-            if (resumeCarousel) carouselInstance?.cycle();
-            restoreFocus();
-          }
         });
 
         viewer.init();

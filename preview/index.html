@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-ES" data-bs-theme="light" prefix="og: https://ogp.me/ns#">
+<html lang="es-ES" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
   <head>
     <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
     <!-- MIT License -->
@@ -107,63 +107,50 @@
     <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/map-ui.css">
     <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/preview.css">
   </head>
-  <body class="map-screen preview-page h-entry" id="body">
-    <a class="u-url" href="https://dieghernan.github.io/leaflet-providersESP/preview/" hidden></a>
-<span class="p-name" hidden>Vista previa de capas</span>
-
-<span class="p-author h-card" hidden>
-  <span class="p-name">dieghernan</span>
-  <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
-  <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
-  <span class="p-region">Madrid, España</span>
-</span>
-
+  <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable" href="#preview-content">Saltar al contenido</a>
-    <header id="site-header" class="flex-shrink-0">
-      
-<nav class="chulapa-navbar navbar lg:navbar-expand bg-1 border-bottom" aria-label="Principal">
-  <div class="lg:container">
-    <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/leaflet-providersESP/">
-      <span><i class="bi bi-house-fill me-1" aria-hidden="true"></i> Leaflet-providersESP</span>
-    </a>
-    <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
-            data-more-label="Más">
-      <div class="drawer-header">
-        <h2 class="drawer-title" id="primary-menu-title"><span><i class="bi bi-house-fill me-1" aria-hidden="true"></i> Leaflet-providersESP</span></h2>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar el menú"></button>
-      </div>
-      <div class="drawer-body">
-        <ul class="navbar-nav text-start">
-          <li class="nav-item">
-            <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/guia/"><span>Guía de uso</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/capas/"><span>Capas</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link active fw-bold" href="https://dieghernan.github.io/leaflet-providersESP/preview/" aria-current="page"><span>Vista previa</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/visor/"><span>Visor</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="https://github.com/dieghernan/leaflet-providersESP/blob/main/CHANGELOG.md"><span>Cambios</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="https://github.com/dieghernan/leaflet-providersESP"><span><i class="bi bi-github me-1" aria-hidden="true"></i><span class="lg:d-none" aria-hidden="true">GitHub</span><span class="visually-hidden">Repositorio en GitHub</span></span></a>
-          </li>
-        </ul>
-      </div>
-    </dialog>
-    <div class="d-flex align-items-center gap-1 ms-auto">
-      <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Mostrar u ocultar la navegación">
-        <span class="navbar-toggler-icon" aria-hidden="true"></span>
-      </button>
-    </div>
-  </div>
-</nav>
-
-
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar lg:navbar-expand bg-1 border-bottom" aria-label="Principal">
+        <div class="lg:container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/leaflet-providersESP/">
+            <span><i class="bi bi-house-fill me-1" aria-hidden="true"></i> Leaflet-providersESP</span>
+          </a>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+                  data-more-label="Más">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><i class="bi bi-house-fill me-1" aria-hidden="true"></i> Leaflet-providersESP</span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar el menú"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/guia/"><span>Guía de uso</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/capas/"><span>Capas</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active fw-bold" href="https://dieghernan.github.io/leaflet-providersESP/preview/" aria-current="page"><span>Vista previa</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/leaflet-providersESP/visor/"><span>Visor</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/dieghernan/leaflet-providersESP/blob/main/CHANGELOG.md"><span>Cambios</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://github.com/dieghernan/leaflet-providersESP"><span><i class="bi bi-github me-1" aria-hidden="true"></i><span class="lg:d-none" aria-hidden="true">GitHub</span><span class="visually-hidden">Repositorio en GitHub</span></span></a>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+          <div class="d-flex align-items-center gap-1 ms-auto">
+            <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Mostrar u ocultar la navegación">
+              <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </nav>
     </header>
     <script type="application/ld+json">
 {
@@ -335,8 +322,18 @@
 
 
 
-    <a class="preview-skip" href="#preview-search">Ir a las capas</a>
-<main id="preview-content" class="map-workspace" tabindex="-1">
+<a class="preview-skip" href="#preview-search">Ir a las capas</a>
+<main id="preview-content" class="map-workspace h-entry" tabindex="-1">
+  <a class="u-url" href="https://dieghernan.github.io/leaflet-providersESP/preview/" hidden></a>
+<span class="p-name" hidden>Vista previa de capas</span>
+
+<span class="p-author h-card" hidden>
+  <span class="p-name">dieghernan</span>
+  <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
+  <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
+  <span class="p-region">Madrid, España</span>
+</span>
+
   <div id="preview-map" role="region" aria-label="Mapa de España con las capas seleccionadas" tabindex="0"></div>
   <section id="preview-info" class="map-panel" aria-label="Código de las capas activas">
     <div class="map-heading">
@@ -370,14 +367,22 @@
   <span id="preview-status" class="map-feedback" role="status" aria-live="polite" aria-atomic="true"></span>
 </main>
 
-    <script src="https://dieghernan.github.io/leaflet-providersESP/js/reset-map.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/dieghernan/leaflet-providersESP@v1.5.0/dist/leaflet-providersESP.min.js"></script>
-    <script src="https://dieghernan.github.io/leaflet-providersESP/js/layer-status.js"></script>
-    <script src="https://dieghernan.github.io/leaflet-providersESP/js/layer-code.js"></script>
-    <script src="https://dieghernan.github.io/leaflet-providersESP/js/preview.js"></script>
+<script src="https://dieghernan.github.io/leaflet-providersESP/js/reset-map.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/dieghernan/leaflet-providersESP@v1.5.0/dist/leaflet-providersESP.min.js"></script>
+<script src="https://dieghernan.github.io/leaflet-providersESP/js/layer-status.js"></script>
+<script src="https://dieghernan.github.io/leaflet-providersESP/js/layer-code.js"></script>
+
+<script src="https://dieghernan.github.io/leaflet-providersESP/js/preview.js"></script>
+
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
+            data-label="Copiar el código"
+            data-copied="¡Copiado!"
+            data-copied-spoken="Código copiado en el portapapeles"
+            data-failed="No se pudo copiar"
+            data-failed-spoken="No se pudo copiar el código"></script>
   </body>
 </html>
