@@ -2,14 +2,16 @@
 
 > Plugin para Leaflet que facilita el acceso a proveedores de mapas WMS y WMTS de organismos públicos de España, desarrollado por dieghernan.
 
-El plugin contiene configuraciones de servicios cartográficos y es compatible con leaflet-providers. La API utiliza L.tileLayer.providerESP para crear capas. La disponibilidad, la cobertura, las condiciones de uso y la atribución dependen de cada proveedor; que una configuración figure en el catálogo no garantiza que el servicio remoto esté disponible.
+El plugin contiene configuraciones de servicios cartográficos y puede usarse
+junto con leaflet-providers. Usa `L.tileLayer.providerESP()` para crear capas.
+La disponibilidad, la cobertura, las condiciones de uso y la atribución
+dependen de cada proveedor.
 
 ## Documentación
 
 - [Documentación del proyecto](https://dieghernan.github.io/leaflet-providersESP/): Instalación, ejemplos y catálogo de proveedores.
 - [README](https://raw.githubusercontent.com/dieghernan/leaflet-providersESP/main/README.md): Introducción y uso básico en Markdown.
 - [Fuente de la documentación](https://raw.githubusercontent.com/dieghernan/leaflet-providersESP/main/docs/guia.md): Instrucciones y ejemplos de integración con Leaflet.
-
 - [Referencia de capas](https://dieghernan.github.io/leaflet-providersESP/capas/): Nombre, contenido, cobertura y limitaciones de cada capa.
 - [Vista previa](https://dieghernan.github.io/leaflet-providersESP/preview/): Miniaturas sincronizadas y código de las capas.
 - [Visor](https://dieghernan.github.io/leaflet-providersESP/visor/): Composición de mapas combinando fondos y capas temáticas de organismos públicos.
@@ -18,7 +20,7 @@ El plugin contiene configuraciones de servicios cartográficos y es compatible c
 
 - [Distribución JavaScript](https://github.com/dieghernan/leaflet-providersESP/tree/main/dist): Archivos del plugin para su integración local.
 - [Versiones publicadas](https://github.com/dieghernan/leaflet-providersESP/releases): Versiones y cambios publicados.
-- [Licencia](https://raw.githubusercontent.com/dieghernan/leaflet-providersESP/main/LICENSE): Licencia del proyecto; consultar también las condiciones de los proveedores.
+- [Licencia](https://raw.githubusercontent.com/dieghernan/leaflet-providersESP/main/LICENSE): Licencia del código del proyecto. Consulta también las condiciones de los proveedores.
 
 ## Optional
 

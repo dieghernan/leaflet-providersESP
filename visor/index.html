@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-20 -->
+    <!-- Page build 2026-12-21 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -86,7 +86,6 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
     <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/main.css">
-    <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/custom.css">
     <link rel="describedby" type="text/plain" href="https://dieghernan.github.io/leaflet-providersESP/llms.txt">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
     <!-- Author identity and incoming Webmention discovery -->
@@ -120,7 +119,8 @@
 </span>
 
     <a class="visually-hidden-focusable" href="#viewer-content">Saltar al contenido</a>
-    
+    <header id="site-header" class="flex-shrink-0">
+      
 <nav class="chulapa-navbar navbar lg:navbar-expand bg-1 border-bottom" aria-label="Principal">
   <div class="lg:container">
     <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/leaflet-providersESP/">
@@ -164,6 +164,7 @@
 </nav>
 
 
+    </header>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -336,9 +337,11 @@
 
     <main id="viewer-content" class="map-workspace map-app" tabindex="-1">
   <header class="viewer-toolbar">
-    <h1>Visor de mapas</h1>
-    <button id="catalog-toggle" class="btn-solid theme-primary btn-sm" type="button" aria-expanded="false" aria-controls="viewer-controls">Capas</button>
-    <button class="btn-text theme-primary btn-sm" type="button" data-reset-map>Empezar de nuevo</button>
+    <div class="viewer-toolbar-row lg:container">
+      <h1>Visor de mapas</h1>
+      <button id="catalog-toggle" class="btn-solid theme-primary btn-sm" type="button" aria-expanded="false" aria-controls="viewer-controls">Capas</button>
+      <button class="btn-text theme-primary btn-sm" type="button" data-reset-map>Empezar de nuevo</button>
+    </div>
   </header>
   <dialog id="viewer-controls" class="layer-catalog" aria-labelledby="catalog-title" aria-describedby="catalog-help">
     <header class="catalog-header">
@@ -377,11 +380,11 @@
       <details id="my-map-code" class="my-map-code">
         <summary>Ver código</summary>
         <section aria-labelledby="code-plugin-heading">
-          <div class="my-map-code-heading"><h3 id="code-plugin-heading">Con el plugin</h3><button id="copy-plugin" class="btn-outline theme-primary btn-sm" type="button" aria-label="Copiar código con plugin">Copiar</button></div>
+          <div class="my-map-code-heading"><h3 id="code-plugin-heading">Con el plugin</h3><button id="copy-plugin" class="btn-outline theme-primary btn-sm" type="button" aria-label="Copiar código con plugin"><i class="bi bi-copy" aria-hidden="true"></i> <span>Copiar</span></button></div>
           <pre tabindex="0" aria-labelledby="code-plugin-heading"><code id="code-plugin"></code></pre>
         </section>
         <section aria-labelledby="code-native-heading">
-          <div class="my-map-code-heading"><h3 id="code-native-heading">Sin el plugin</h3><button id="copy-native" class="btn-outline theme-primary btn-sm" type="button" aria-label="Copiar código sin plugin">Copiar</button></div>
+          <div class="my-map-code-heading"><h3 id="code-native-heading">Sin el plugin</h3><button id="copy-native" class="btn-outline theme-primary btn-sm" type="button" aria-label="Copiar código sin plugin"><i class="bi bi-copy" aria-hidden="true"></i> <span>Copiar</span></button></div>
           <pre tabindex="0" aria-labelledby="code-native-heading"><code id="code-native"></code></pre>
         </section>
       </details>

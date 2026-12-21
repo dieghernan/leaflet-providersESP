@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-20 -->
+    <!-- Page build 2026-12-21 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,7 +87,6 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
     <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/main.css">
-    <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/custom.css">
     <link rel="describedby" type="text/plain" href="https://dieghernan.github.io/leaflet-providersESP/llms.txt">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
     <!-- Author identity and incoming Webmention discovery -->
@@ -206,7 +205,7 @@
         <div class="lg:container py-7">
           <div class="row justify-content-center">
             <div class="col-12">
-              <h1 class="p-name fs-5xl">Leaflet-providersESP</h1>
+              <h1 class="p-name">Leaflet-providersESP</h1>
               <hr class="chulapa-hero-divider mx-auto my-5">
               <p class="chulapa-subtitle p-summary fs-2xl">Cartografía pública de España para tus mapas Leaflet</p>
             </div>
@@ -229,24 +228,24 @@ y añádela a tu mapa <strong>Leaflet</strong>.</p>
 
 <h2 id="una-capa-una-línea" aria-label="Una capa, una línea">Una capa, una línea<a href="#una-capa-una-línea" class="chulapa-heading-anchor" title="Enlace permanente a Una capa, una línea"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Una capa, una línea</span></a></h2>
 
-<p>Una vez cargados <strong>Leaflet</strong> y el plugin, basta con indicar el proveedor:</p>
+<p>Una vez cargados <strong>Leaflet</strong> y el plugin, indica el nombre de la capa.</p>
 
 <div class="language-js highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">.</span><span class="nf">providerESP</span><span class="p">(</span><span class="dl">'</span><span class="s1">IGNBase.Todo</span><span class="dl">'</span><span class="p">).</span><span class="nf">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 </code></pre></div></div>
 
 <p><img src="/leaflet-providersESP/assets/example.jpg" alt="Mapa de España con cartografía de los proveedores incluidos" /></p>
 
-<p>La <a href="/leaflet-providersESP/guia/">guía de uso</a> incluye la instalación y un
-HTML completo que puedes guardar y abrir en el navegador. El plugin funciona
-con <strong>Leaflet</strong> y se puede combinar con <strong>leaflet-providers</strong>.</p>
+<p>La <a href="/leaflet-providersESP/guia/">guía de uso</a> explica cómo instalar el plugin e
+incluye un ejemplo HTML completo que puedes guardar y abrir en el navegador.
+También puedes usar <strong>leaflet-providers</strong> en el mismo mapa.</p>
 
 <h2 id="encuentra-la-cartografía-que-necesitas" aria-label="Encuentra la cartografía que necesitas">Encuentra la cartografía que necesitas<a href="#encuentra-la-cartografía-que-necesitas" class="chulapa-heading-anchor" title="Enlace permanente a Encuentra la cartografía que necesitas"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Encuentra la cartografía que necesitas</span></a></h2>
 
 <ul>
-  <li><strong>Mapas base y ortofotos</strong>: empieza por <code class="language-plaintext highlighter-rouge">IGNBase</code> o <code class="language-plaintext highlighter-rouge">PNOA</code>.</li>
-  <li><strong>Relieve</strong>: explora <code class="language-plaintext highlighter-rouge">LiDAR</code> y las variantes de <code class="language-plaintext highlighter-rouge">MDT</code>.</li>
-  <li><strong>Información temática</strong>: superpone límites administrativos, hidrografía,
-transporte o información geofísica.</li>
+  <li>Para mapas base y ortofotos, empieza por <code class="language-plaintext highlighter-rouge">IGNBase</code> o <code class="language-plaintext highlighter-rouge">PNOA</code>.</li>
+  <li>Para ver el relieve, explora <code class="language-plaintext highlighter-rouge">LiDAR</code> y las variantes de <code class="language-plaintext highlighter-rouge">MDT</code>.</li>
+  <li>Para añadir información temática, superpón límites administrativos,
+hidrografía, transporte o información geofísica.</li>
 </ul>
 
 <p>En la <a href="/leaflet-providersESP/preview/">vista previa</a> puedes comparar miniaturas y
@@ -261,9 +260,9 @@ su contenido y sus limitaciones. Las miniaturas de la
 <a href="/leaflet-providersESP/preview/">vista previa</a> se generan a partir de las
 definiciones del plugin.</p>
 
-<p>La cobertura y la disponibilidad dependen de cada organismo. Algunas capas solo
-se muestran a determinadas escalas. Consulta las condiciones del proveedor y
-mantén visible la atribución. La licencia MIT del plugin se aplica al código.</p>
+<p class="callout-note">La cobertura y la disponibilidad dependen de cada organismo, y algunas capas
+solo se muestran a determinadas escalas. Antes de publicar un mapa, revisa la
+<a href="/leaflet-providersESP/guia/#atribución-y-condiciones-de-uso">atribución y las condiciones de uso</a>.</p>
 
 <h2 id="colabora" aria-label="Colabora">Colabora<a href="#colabora" class="chulapa-heading-anchor" title="Enlace permanente a Colabora"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Enlace permanente a Colabora</span></a></h2>
 

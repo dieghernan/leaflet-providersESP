@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dieghernan.github.io/leaflet-providersESP/demo/leafletproviders/">
     <meta property="og:description" content="Compatible con el plugin leaflet-providers">
-    <meta property="og:locale" content="">
+    <meta property="og:locale" content="es_ES">
     <meta property="og:image" content="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -53,8 +53,6 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/dieghernan/leaflet-providersESP@v1.5.0/dist/leaflet-providersESP.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.css">
-    <script src="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.js"></script>
 
 </head>
 
@@ -139,12 +137,15 @@
     <div id="map"></div>
   <script src="https://unpkg.com/leaflet-providers@4.0.0/leaflet-providers.js"></script>
 <script>
-var map3 = L.map('map', { center: [38.8, -5.3],
-	zoom: 5 });
-var base = { 'OpenStreetMap.Mapnik': L.tileLayer.provider('OpenStreetMap.Mapnik').addTo(map3),
-	'Esri.WorldTopoMap': L.tileLayer.provider('Esri.WorldTopoMap') };
-var over = { 'Terremotos Ult. 30dias': L.tileLayer.providerESP('Geofisica.Terremotos30dias', { transparent: true }).addTo(map3) };
-L.control.layers(base, over, { collapsed: true }).addTo(map3);
+var map = L.map('map').setView([38.8, -5.3], 5);
+var base = {
+	'OpenStreetMap': L.tileLayer.provider('OpenStreetMap.Mapnik').addTo(map),
+	'Esri topográfico': L.tileLayer.provider('Esri.WorldTopoMap')
+};
+var over = {
+	'Terremotos (últimos 30 días)': L.tileLayer.providerESP('Geofisica.Terremotos30dias').addTo(map)
+};
+L.control.layers(base, over).addTo(map);
 
 </script>
 
