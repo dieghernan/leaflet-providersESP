@@ -323,7 +323,7 @@
 
 
 <a class="preview-skip" href="#preview-search">Ir a las capas</a>
-<main id="preview-content" class="map-workspace h-entry" tabindex="-1">
+<main id="preview-content" class="map-workspace h-entry" aria-label="Vista previa de capas" tabindex="-1">
   <a class="u-url" href="https://dieghernan.github.io/leaflet-providersESP/preview/" hidden></a>
 <span class="p-name" hidden>Vista previa de capas</span>
 
@@ -335,7 +335,7 @@
 </span>
 
   <div id="preview-map" role="region" aria-label="Mapa de España con las capas seleccionadas" tabindex="0"></div>
-  <section id="preview-info" class="map-panel" aria-label="Código de las capas activas">
+  <section id="preview-info" class="map-panel" aria-label="Código de las capas activas" tabindex="-1">
     <div class="map-heading">
   <h1><a href="/leaflet-providersESP/">leaflet-providersESP</a> · Vista previa</h1>
   <button class="btn-outline theme-primary btn-sm" type="button" data-reset-map title="Recarga la página y restablece las capas, la búsqueda y el mapa">Restablecer vista inicial</button>
@@ -348,11 +348,11 @@
       <p id="preview-base-active"></p>
       <p class="preview-load-note">Una capa activa puede no tener datos en esta zona o escala.</p>
       <section class="preview-code-block" aria-labelledby="plugin-heading">
-        <div class="preview-code-heading"><h2 id="plugin-heading">Con el plugin</h2><button id="preview-copy-plugin" class="btn-outline theme-primary btn-sm" type="button" aria-label="Copiar código con plugin">Copiar código con plugin</button></div>
+        <h2 id="plugin-heading">Con el plugin</h2>
         <pre tabindex="0" aria-label="Código con plugin"><code id="preview-plugin"></code></pre>
       </section>
       <section class="preview-code-block" aria-labelledby="native-heading">
-        <div class="preview-code-heading"><h2 id="native-heading">Sin el plugin · JavaScript</h2><button id="preview-copy" class="btn-outline theme-primary btn-sm" type="button" aria-label="Copiar código sin plugin">Copiar código sin plugin</button></div>
+        <h2 id="native-heading">Sin el plugin · JavaScript</h2>
         <pre tabindex="0" aria-label="Código sin plugin"><code id="preview-native"></code></pre>
       </section>
     </details>
@@ -361,9 +361,18 @@
     <label for="preview-search">Buscar capas</label>
     <input id="preview-search" class="form-control form-control-sm" type="search" placeholder="Buscar capas…">
     <p id="preview-count" role="status" aria-live="polite"></p>
+    <div class="preview-group-links">
+      <button class="btn-text theme-primary btn-sm" type="button" data-preview-group="base" aria-controls="preview-list">Ir a fondos</button>
+      <button class="btn-text theme-primary btn-sm" type="button" data-preview-group="overlay" aria-controls="preview-list">Ir a superposiciones</button>
+    </div>
     <div id="preview-empty" hidden><p role="status" aria-live="polite">No se han encontrado capas con ese nombre.</p><p>Prueba con otro nombre o borra la búsqueda para ver todas las capas.</p><button id="preview-clear-search" class="btn-outline theme-primary btn-sm" type="button">Borrar búsqueda</button></div>
     <div id="preview-list"></div>
   </aside>
+  <nav class="preview-tabbar" aria-label="Herramientas de la vista previa">
+    <button id="preview-layers-toggle" type="button" aria-controls="preview-layers" aria-expanded="true"><i class="bi bi-map" aria-hidden="true"></i><span>Minimapas</span></button>
+    <button id="preview-code-toggle" type="button" aria-controls="preview-info" aria-expanded="false"><i class="bi bi-code-slash" aria-hidden="true"></i><span>Código</span></button>
+    <button type="button" data-reset-map><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Restablecer</span></button>
+  </nav>
   <span id="preview-status" class="map-feedback" role="status" aria-live="polite" aria-atomic="true"></span>
 </main>
 

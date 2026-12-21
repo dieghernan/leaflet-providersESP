@@ -1,7 +1,42 @@
 // Adapted layout and interaction from leaflet-extras/leaflet-providers/preview (BSD-2-Clause).
 (() => {
 	'use strict';
-	document.getElementById('preview-code').open = !window.matchMedia('(max-width: 600px), (max-height: 500px)').matches;
+	const content = document.getElementById('preview-content');
+	const code = document.getElementById('preview-code');
+	const search = document.getElementById('preview-search');
+	const compact = window.matchMedia('(max-width: 600px), (max-height: 500px)');
+	const panels = {
+		layers: document.getElementById('preview-layers-toggle'),
+		code: document.getElementById('preview-code-toggle')
+	};
+	function showPanel(panel) {
+		content.dataset.previewPanel = panel;
+		for (const [name, button] of Object.entries(panels)) {
+			button.setAttribute('aria-expanded', String(name === panel));
+		}
+		code.open = !compact.matches || panel === 'code';
+	}
+	for (const [name, button] of Object.entries(panels)) {
+		button.addEventListener('click', () => {
+			const panel = content.dataset.previewPanel === name
+				? ''
+				: name;
+			showPanel(panel);
+			if (panel === 'code') document.getElementById('preview-info').focus();
+		});
+	}
+	document.querySelector('.preview-skip').addEventListener('click', (event) => {
+		event.preventDefault();
+		if (compact.matches) showPanel('layers');
+		search.focus();
+	});
+	compact.addEventListener('change', () => showPanel('layers'));
+	showPanel('layers');
+	content.addEventListener('keydown', (event) => {
+		if (!compact.matches || event.key !== 'Escape' || content.dataset.previewPanel !== 'code') return;
+		showPanel('layers');
+		panels.code.focus();
+	});
 	const status = document.getElementById('preview-status');
 	if (!window.L || typeof providersESP === 'undefined') {
 		status.textContent = 'No se ha podido cargar el mapa. Recarga la página.';
@@ -14,10 +49,12 @@
 	map.zoomControl.remove();
 	map.zoomControl.addTo(map);
 	const list = document.getElementById('preview-list');
-	const search = document.getElementById('preview-search');
 	const entries = [];
 	const active = new Map();
 	const miniatures = new Map();
+	const groups = [];
+	const mapSize = new ResizeObserver(() => map.invalidateSize());
+	mapSize.observe(map.getContainer());
 	function renderActiveStates() {
 		const selected = entries.filter((entry) => active.has(entry.name) && map.hasLayer(active.get(entry.name)));
 		const loading = selected.filter((entry) => entry.load?.loading);
@@ -43,7 +80,6 @@
 			.sort((a, b) => Number(a.overlay) - Number(b.overlay));
 		document.getElementById('preview-plugin').textContent = selected.map((entry) => window.layerCode.plugin(entry.name) + '.addTo(map);').join('\n');
 		document.getElementById('preview-native').textContent = selected.map((entry) => window.layerCode.native(entry.config) + '.addTo(map);').join('\n\n');
-		status.textContent = '';
 		const base = selected.find((entry) => !entry.overlay);
 		document.getElementById('preview-base-active').textContent = 'Fondo activo: ' + (base
 			? base.name
@@ -120,12 +156,23 @@
 			}
 		}
 	}, { root: list });
-	for (const overlay of [false, true]) {
+	for (const button of document.querySelectorAll('[data-preview-group]')) {
+		const overlay = button.dataset.previewGroup === 'overlay';
+		const group = document.createElement('section');
+		group.className = 'preview-group';
 		const heading = document.createElement('h2');
 		heading.textContent = overlay
 			? 'Superposiciones'
 			: 'Fondos';
-		list.append(heading);
+		const cards = document.createElement('div');
+		cards.className = 'preview-group-cards';
+		group.append(heading, cards); list.append(group);
+		button.addEventListener('click', () => {
+			list.scrollBy({ left: group.getBoundingClientRect().left - list.getBoundingClientRect().left });
+			cards.querySelector('.preview-card:not([hidden]) input')?.focus({ preventScroll: true });
+		});
+		groups.push({ button,
+			group });
 		for (const entry of entries.filter((item) => item.overlay === overlay)) {
 			const card = document.createElement('label'); card.className = 'preview-card'; card.entry = entry;
 			const canvas = document.createElement('div'); canvas.className = 'preview-mini'; canvas.setAttribute('aria-hidden', 'true'); entry.canvas = canvas;
@@ -140,7 +187,7 @@
 			input.addEventListener('change', () => choose(entry));
 			const name = document.createElement('span'); name.className = 'preview-name'; name.textContent = entry.name; caption.title = entry.name;
 			const indicator = document.createElement('span'); indicator.className = 'map-layer-badge preview-active'; indicator.textContent = 'Activa'; indicator.setAttribute('aria-hidden', 'true');
-			caption.append(input, name, indicator); card.append(canvas, tileStatus, caption); list.append(card); entry.card = card;
+			caption.append(input, name, indicator); card.append(canvas, tileStatus, caption); cards.append(card); entry.card = card;
 			observer.observe(card);
 		}
 	}
@@ -155,10 +202,12 @@
 		}
 		document.getElementById('preview-count').textContent = count + ' de ' + entries.length + ' capas';
 		document.getElementById('preview-empty').hidden = count !== 0;
-		for (const heading of list.querySelectorAll('h2')) {
-			const overlay = heading.textContent === 'Superposiciones';
-			heading.hidden = !entries.some((entry) => entry.overlay === overlay && !entry.card.hidden);
+		for (const { button, group } of groups) {
+			const hidden = !group.querySelector('.preview-card:not([hidden])');
+			group.hidden = hidden;
+			button.hidden = hidden;
 		}
+		list.scrollLeft = 0;
 	}
 	search.addEventListener('input', filter);
 	document.getElementById('preview-clear-search').addEventListener('click', () => {
@@ -172,30 +221,4 @@
 	readHash();
 	const initial = entries.find((entry) => entry.name === 'IGNBase.Todo') || entries.find((entry) => !entry.overlay);
 	choose(initial);
-	let statusTimer;
-	for (const [buttonId, codeId] of [['preview-copy-plugin', 'preview-plugin'], ['preview-copy', 'preview-native']]) {
-		const button = document.getElementById(buttonId);
-		const original = button.textContent;
-		let buttonTimer;
-		button.addEventListener('click', async() => {
-			window.clearTimeout(statusTimer); window.clearTimeout(buttonTimer);
-			button.textContent = original; button.disabled = true;
-			try {
-				await navigator.clipboard.writeText(document.getElementById(codeId).textContent);
-				status.textContent = 'Código copiado al portapapeles'; button.textContent = '¡Copiado!';
-				statusTimer = window.setTimeout(() => {
-					status.textContent = '';
-				}, 2000);
-				buttonTimer = window.setTimeout(() => {
-					button.textContent = original;
-				}, 2000);
-			} catch {
-				const selection = window.getSelection(); const range = document.createRange();
-				range.selectNodeContents(document.getElementById(codeId)); selection.removeAllRanges(); selection.addRange(range);
-				status.textContent = 'Código seleccionado. Usa la opción Copiar de tu navegador.';
-			} finally {
-				button.disabled = false;
-			}
-		});
-	}
 })();

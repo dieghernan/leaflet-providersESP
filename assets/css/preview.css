@@ -21,14 +21,12 @@
 .preview-card:has(.preview-tile-status[data-error="true"]:not([hidden])) { box-shadow: inset 0 0 0 2px var(--bs-danger-base, #8b3026); }
 .preview-tile-status[hidden] { display: none; }
 .preview-code-block { margin-top: .5rem; }
-.preview-code-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 3px 8px; margin-bottom: 4px; }
-#preview-info .preview-code-heading h2 { margin: 0; }
-.preview-code-block pre { background: var(--bs-bg-1, #f6f8fa); color: var(--bs-fg-body, #22272e); border: 1px solid var(--bs-border-muted, #b8c2c9); border-radius: var(--bs-radius-2, 3px); padding: .375rem; }
-.preview-code-heading button:disabled { cursor: wait; opacity: .7; }
+.preview-code-block pre { background: var(--bs-bg-1, #f6f8fa); color: var(--bs-fg-body, #22272e); border: 1px solid var(--bs-border-muted, #b8c2c9); border-radius: var(--bs-radius-2, 3px); padding-inline: .375rem; padding-block-end: .375rem; }
 #preview-layers { top: 10px; right: 10px; bottom: 30px; width: 240px; display: flex; flex-direction: column; }
 #preview-layers > label { font-weight: bold; font-size: 12px; }
 #preview-search { flex: none; min-width: 0; width: 100%; margin-top: .25rem; }
 #preview-count { font-size: 11px; margin: 3px 0; }
+.preview-group-links, .preview-tabbar { display: none; }
 #preview-empty { padding: .5rem; font-size: 12px; background: var(--bs-bg-1, #f0f4f6); border-radius: var(--bs-radius-2, 3px); }
 #preview-empty p { margin: 0 0 .375rem; }
 #preview-empty[hidden] { display: none; }
@@ -46,12 +44,80 @@
 .preview-card:has(input:checked) .preview-active { display: inline; }
 .preview-skip { position: absolute; top: -100px; z-index: 2000; background: var(--bs-bg-body, white); padding: 8px; }
 .preview-skip:focus { top: 0; }
-@media (max-width: 600px) {
-  #preview-info { left: 10px; right: 10px; width: auto; max-height: 36%; }
-  #preview-info > p { display: none; }
-  #preview-info > #preview-load-status:not(:empty) { display: block; }
-  #preview-layers { top: 39%; width: 170px; }
+@media (max-width: 600px), (max-height: 500px) {
+  #preview-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+  #preview-map { grid-row: 1; min-height: 0; }
+  #preview-info {
+    display: none;
+    position: relative;
+    grid-row: 2;
+    inset: auto;
+    width: auto;
+    max-height: min(45dvh, 23rem);
+    border-radius: 0;
+  }
+  #preview-info > .map-heading, #preview-info > p:not(#preview-load-status),
+  #preview-code > summary { display: none; }
   #preview-info pre { max-height: 75px; }
+  #preview-content[data-preview-panel="code"] #preview-info { display: block; }
+  #preview-layers { grid-row: 1 / 2; }
+  #preview-content:not([data-preview-panel="layers"]) #preview-layers { display: none; }
+  .preview-tabbar {
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    border-block-start: 1px solid var(--bs-border-subtle, #ddd);
+    background: var(--bs-bg-body, white);
+  }
+  .preview-tabbar button {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: .125rem;
+    min-height: 3.25rem;
+    padding: .25rem;
+    border: 0;
+    background: transparent;
+    color: var(--bs-fg-2, #555);
+    font: 600 .75rem/1.15 var(--bs-body-font-family, system-ui);
+  }
+  .preview-tabbar i { font-size: 1.25rem; }
+  .preview-tabbar button[aria-expanded="true"] { color: var(--bs-primary-fg-emphasis, #245775); box-shadow: inset 0 3px var(--bs-primary-base, #245775); }
+  .preview-tabbar button:focus-visible { outline-offset: -4px; }
+  #preview-status { grid-row: 1 / 2; bottom: .75rem; }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  #preview-layers {
+    position: relative;
+    grid-row: 2;
+    inset: auto;
+    width: auto;
+    border-radius: 0;
+  }
+  .preview-group-links { display: flex; flex-wrap: wrap; gap: .25rem; }
+  .preview-group-links button { min-height: 2rem; }
+  .preview-group-links button[hidden] { display: none; }
+  #preview-list {
+    display: flex;
+    flex: none;
+    gap: .75rem;
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    padding: 0 3px 3px;
+  }
+  .preview-group { flex: none; }
+  .preview-group h2 { position: sticky; inset-inline-start: 3px; width: fit-content; }
+  .preview-group-cards { display: flex; gap: .375rem; }
+  .preview-card { width: clamp(126px, 42vw, 180px); margin: 0; }
+}
+
+@media (max-width: 360px) and (orientation: portrait) {
   #preview-map .leaflet-bottom.leaflet-left { bottom: 1.5rem; }
 }
 
