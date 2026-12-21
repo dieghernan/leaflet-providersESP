@@ -20,7 +20,7 @@ y añádela a tu mapa **Leaflet**.
 
 ## Una capa, una línea
 
-Una vez cargados **Leaflet** y el plugin, basta con indicar el proveedor:
+Una vez cargados **Leaflet** y el plugin, indica el nombre de la capa.
 
 ```js
 L.tileLayer.providerESP('IGNBase.Todo').addTo(map);
@@ -28,16 +28,16 @@ L.tileLayer.providerESP('IGNBase.Todo').addTo(map);
 
 ![Mapa de España con cartografía de los proveedores incluidos]({{ '/assets/example.jpg' | relative_url }})
 
-La [guía de uso]({{ '/guia/' | relative_url }}) incluye la instalación y un
-HTML completo que puedes guardar y abrir en el navegador. El plugin funciona
-con **Leaflet** y se puede combinar con **leaflet-providers**.
+La [guía de uso]({{ '/guia/' | relative_url }}) explica cómo instalar el plugin e
+incluye un ejemplo HTML completo que puedes guardar y abrir en el navegador.
+También puedes usar **leaflet-providers** en el mismo mapa.
 
 ## Encuentra la cartografía que necesitas
 
-- **Mapas base y ortofotos**: empieza por `IGNBase` o `PNOA`.
-- **Relieve**: explora `LiDAR` y las variantes de `MDT`.
-- **Información temática**: superpone límites administrativos, hidrografía,
-  transporte o información geofísica.
+- Para mapas base y ortofotos, empieza por `IGNBase` o `PNOA`.
+- Para ver el relieve, explora `LiDAR` y las variantes de `MDT`.
+- Para añadir información temática, superpón límites administrativos,
+  hidrografía, transporte o información geofísica.
 
 En la [vista previa]({{ '/preview/' | relative_url }}) puedes comparar miniaturas y
 copiar el código. En el [visor]({{ '/visor/' | relative_url }}) puedes componer tu
@@ -51,9 +51,10 @@ su contenido y sus limitaciones. Las miniaturas de la
 [vista previa]({{ '/preview/' | relative_url }}) se generan a partir de las
 definiciones del plugin.
 
-La cobertura y la disponibilidad dependen de cada organismo. Algunas capas solo
-se muestran a determinadas escalas. Consulta las condiciones del proveedor y
-mantén visible la atribución. La licencia MIT del plugin se aplica al código.
+La cobertura y la disponibilidad dependen de cada organismo, y algunas capas
+solo se muestran a determinadas escalas. Antes de publicar un mapa, revisa la
+[atribución y las condiciones de uso]({{ '/guia/' | relative_url }}#atribución-y-condiciones-de-uso).
+{: .callout-note}
 
 ## Colabora
 

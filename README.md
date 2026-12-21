@@ -20,8 +20,8 @@ same map.
 
 ## Installation
 
-Load the **Leaflet** CSS and **JavaScript** first, then load
-**leaflet-providersESP**. You can optionally load **leaflet-providers**.
+Load the **Leaflet** CSS and JavaScript first, then load **leaflet-providersESP**.
+Add **leaflet-providers** if you also want to use its layers.
 
 ### Via CDN
 
@@ -39,8 +39,8 @@ To follow development on `main`, replace only the plugin script with this URL:
 <script src="https://cdn.jsdelivr.net/gh/dieghernan/leaflet-providersESP@main/dist/leaflet-providersESP.min.js"></script>
 ```
 
-The `main` URL follows that branch and may change. Changes in this checkout
-can be tested with the local files below.
+The `main` URL loads the latest code on that branch. Use a published release to
+pin the plugin version or the local files below to test changes in your checkout.
 
 ### Local
 
@@ -53,7 +53,8 @@ plugin script in the complete example below with:
 
 You can also copy `dist/leaflet-providersESP.js` and use
 `src="./leaflet-providersESP.js"` for the readable source. Both files are in
-[dist/](dist/). Keep the **Leaflet** CSS and **JavaScript** includes before the plugin.
+[dist/](dist/). Keep the **Leaflet** CSS and JavaScript includes before the
+plugin.
 
 ## Usage
 
@@ -87,8 +88,8 @@ L.tileLayer.providerESP('IGNBase.Todo').addTo(map);
 
 ## Choose and combine layers
 
-Use `Provider.Variant` to select a layer. Omitting the variant selects the
-provider's default: `IGNBase` and `IGNBase.Todo` display the same cartography.
+Use `Provider.Variant` to select a layer. If you omit the variant, the plugin
+uses the provider's default. `IGNBase` and `IGNBase.Todo` display the same map.
 Each call creates a separate **Leaflet** layer.
 
 ```js
@@ -111,13 +112,13 @@ describes every layer, including coverage, scale and availability limitations.
 ## Availability and attribution
 
 Coverage, zoom limits, availability and terms of use depend on each service.
-Keep the **Leaflet** attribution control visible and check the provider's terms before
-reusing its maps. The MIT license covers this plugin's code.
+Keep the **Leaflet** attribution control visible and check the provider's terms
+before reusing its maps. The MIT license covers this plugin's code.
 
 See the [changelog](CHANGELOG.md) for aliases, deprecated layers and known
 issues, including `Copernicus.RiparianGreen`. The
-[service audit](dev/audit/capabilities-audit.md) records dated checks; inclusion in the
-catalog does not guarantee that a remote service is currently available.
+[service audit](dev/audit/capabilities-audit.md) lists the checks and when they
+were performed. Availability can change after the audit.
 
 ## Webmentions
 

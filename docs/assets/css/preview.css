@@ -56,6 +56,6 @@
 }
 
 /* iOS Safari zooms the page when it focuses a field with text below 16 px. */
-@media (max-width: 760px), (pointer: coarse) {
+@media (width < 768px), (pointer: coarse) {
   #preview-search { font-size: 1rem; }
 }

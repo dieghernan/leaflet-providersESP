@@ -19,9 +19,9 @@ varias capas, usa el [visor]({{ '/visor/' | relative_url }}).
 
 - Los nombres sin variante seleccionan una capa predeterminada. Cuando dos nombres
   aparecen en la misma fila, representan la misma configuración.
-- **Zoom mínimo** significa el mínimo configurado en el plugin. No garantiza que
-  haya datos visibles en todo el territorio a esa escala. Si no se indica, el
-  plugin no fija un mínimo específico para esa capa.
+- **Zoom mínimo** es el mínimo configurado en el plugin. La disponibilidad de
+  datos a esa escala depende de la zona. Si la tabla omite el valor, el plugin
+  no fija un mínimo específico para la capa.
 - **Zoom nativo 20** significa que el servicio WMTS proporciona teselas hasta ese
   nivel. Al ampliar más, Leaflet reutiliza esas teselas si la aplicación lo permite.
   No obtiene más detalle. Este límite no se aplica a las variantes WMS.
@@ -30,10 +30,11 @@ varias capas, usa el [visor]({{ '/visor/' | relative_url }}).
 - Las capas son imágenes de servicios remotos: no descargan entidades vectoriales.
   Conserva la atribución y consulta las condiciones y metadatos de cada organismo.
 
-Las observaciones de disponibilidad proceden de las comprobaciones del **27 al 29
-de octubre de 2026**. No son una monitorización en tiempo real. Puedes consultar
+Las observaciones de disponibilidad reflejan las comprobaciones del **27 al 29
+de octubre de 2026**. Para consultar las pruebas realizadas, revisa
 la [auditoría de servicios](https://github.com/dieghernan/leaflet-providersESP/blob/main/dev/audit/capabilities-audit.md)
 y las [comprobaciones de capas adicionales](https://github.com/dieghernan/leaflet-providersESP/blob/main/dev/audit/additional-layers-audit.md).
+{: .callout-note}
 
 <div class="layer-reference" markdown="1">
 {% for provider in site.data.layer_reference %}

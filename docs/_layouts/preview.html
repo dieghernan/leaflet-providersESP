@@ -6,7 +6,9 @@
   <body class="map-screen preview-page h-entry" id="body">
     {% include custom/page-identity.html %}
     <a class="visually-hidden-focusable" href="#preview-content">{{ ui.skip_to_content | escape }}</a>
-    {% include navbar.html %}
+    <header id="site-header" class="flex-shrink-0">
+      {% include navbar.html %}
+    </header>
     {% include map-application.html %}
     {% include preview.html %}
     <script src="{{ '/js/reset-map.js' | absolute_url }}"></script>

@@ -178,13 +178,15 @@ test('the catalog opens beside the map on desktop and overlays it on compact scr
 		{ width: 320,
 			height: 480 }, { width: 320,
 			height: 568 }, { width: 390,
-			height: 844 }, { width: 844,
+			height: 844 }, { width: 767,
+			height: 900 }, { width: 768,
+			height: 900 }, { width: 844,
 			height: 390 }, { width: 1440,
 			height: 900 }
 	]) {
 		await page.setViewportSize(viewport);
 		await page.goto('/viewer.html');
-		const desktop = viewport.width === 1440;
+		const desktop = viewport.width >= 768 && viewport.height > 500;
 		const catalog = page.locator('#viewer-controls');
 		// Compact screens open the catalog from the bottom bar.
 		const toggle = desktop

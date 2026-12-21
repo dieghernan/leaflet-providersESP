@@ -2,6 +2,7 @@
 
 ## Changed
 
+- On computers, the viewer's toolbar shares the navbar's container, so its title and buttons line up with the navbar. The code copy buttons in **Tu mapa** confirm in place like **Copiar enlace**: their icon turns into a check and their text into **Copiado** for two seconds.
 - On phones, a bottom bar opens **Fondos**, **Transparencias**, **Tu mapa** and the address search, like an installed app. It replaces the toolbar and the sheet's tabs; **Empezar de nuevo** moves to **Tu mapa**, and the address search opens across the top of the map.
 - The layer panel closes with an × button to the right of its title, on phones and computers.
 - **Tu mapa** is more compact: each layer's actions are icon buttons beside its name, and the phone sheet uses one 14 px type scale with 44 px touch targets.

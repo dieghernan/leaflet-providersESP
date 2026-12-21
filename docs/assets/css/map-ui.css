@@ -1,6 +1,5 @@
 /* Shared presentation for the viewer and the layer preview. */
 .map-screen { display: flex; flex-direction: column; height: 100vh; height: 100dvh; margin: 0; overflow: hidden; }
-.map-screen > .chulapa-navbar { flex-shrink: 0; }
 .map-workspace, .map-workspace * { box-sizing: border-box; }
 .map-workspace {
   position: relative;
