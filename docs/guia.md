@@ -161,11 +161,11 @@ L.tileLayer.providerESP('UnidadesAdm.Limites', {
 
 - En la [vista previa]({{ '/preview/' | relative_url }}), los minimapas siguen
   el centro y el zoom del mapa principal. Busca una capa por nombre y pulsa
-  su miniatura para activarla. En móvil vertical, desliza la fila de
-  minimapas para comparar más capas. Usa **Minimapas** en la barra inferior
-  para plegarla o volver a mostrarla y **Código** para ver el código de las
-  capas activas. En escritorio, ese código aparece en **Capas activas y
-  código**. Cada bloque tiene un botón de copia.
+  su miniatura para activarla. En móvil, abre **Fondos** o **Transparencias**
+  en la barra inferior para ver sus minimapas. Abre **Código** para ver el
+  código de las capas activas y pulsa la **X** para volver al mapa. En
+  escritorio, el código aparece en **Capas activas y código**. Cada bloque
+  tiene un botón de copia.
 - El [visor]({{ '/visor/' | relative_url }}) sirve para componer tu mapa a
   pantalla completa: añade fondos y transparencias, cambia entre ellos con el
   control de capas estándar de **Leaflet** y ordénalos o ajusta su opacidad en

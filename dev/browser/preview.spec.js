@@ -10,6 +10,7 @@ test('preview synchronizes lazy miniatures and generates code for selected Spani
 	const errors = [];
 	page.on('pageerror', (error) => errors.push(error.message));
 	await page.goto('/preview.html');
+	await expect(page.locator('.leaflet-bottom.leaflet-left .leaflet-control-zoom')).toBeVisible();
 	await expect(page.locator('#preview-plugin')).toContainText('IGNBase.Todo');
 	await expect(page.getByRole('radio', { name: 'IGNBase.Todo',
 		exact: true })).toBeChecked();
@@ -41,10 +42,11 @@ test('preview synchronizes lazy miniatures and generates code for selected Spani
 		height: 844 });
 	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 	await expect(page.locator('#preview-map')).toBeVisible();
+	await expect(page.locator('.leaflet-top.leaflet-left .leaflet-control-zoom')).toBeVisible();
 	expect(errors).toEqual([]);
 });
 
-test('compact preview opens code from the bottom bar and starts with miniatures', async({ page }) => {
+test('compact preview starts closed and its four controls open or dismiss each sheet', async({ page }) => {
 	for (const viewport of [
 		{ width: 390,
 			height: 844 }, { width: 844,
@@ -52,58 +54,59 @@ test('compact preview opens code from the bottom bar and starts with miniatures'
 	]) {
 		await page.setViewportSize(viewport);
 		await page.goto('/preview.html', { waitUntil: 'domcontentloaded' });
-		const code = page.locator('#preview-code');
-		const codeToggle = page.getByRole('button', { name: 'Código',
-			exact: true });
-		const miniatures = page.getByRole('button', { name: 'Minimapas' });
-		await expect(code).toHaveJSProperty('open', false);
-		await expect(miniatures).toHaveAttribute('aria-expanded', 'true');
-		await expect(page.locator('#preview-plugin')).toBeHidden();
-		await codeToggle.click();
-		await expect(codeToggle).toHaveAttribute('aria-expanded', 'true');
-		await expect(code).toHaveJSProperty('open', true);
-		await expect(page.locator('#preview-info')).toBeFocused();
-		await expect(page.locator('#preview-plugin')).toContainText('IGNBase.Todo');
-		await expect(page.locator('#preview-layers')).toBeHidden();
-		await page.keyboard.press('Escape');
-		await expect(codeToggle).toBeFocused();
-		await expect(page.locator('#preview-layers')).toBeVisible();
-		await miniatures.click();
-		await expect(page.locator('#preview-layers')).toBeHidden();
-		await page.reload({ waitUntil: 'domcontentloaded' });
-		await expect(code).toHaveJSProperty('open', false);
-		await expect(page.locator('#preview-layers')).toBeVisible();
+		await expect(page.locator('.leaflet-top.leaflet-left .leaflet-control-zoom')).toBeVisible();
+		const bar = page.getByRole('navigation', { name: 'Herramientas de la vista previa' });
+		const layers = page.locator('#preview-layers');
+		const code = page.locator('#preview-info');
+		await expect(bar.getByRole('button')).toHaveText(['Fondos', 'Transparencias', 'Código', 'Restablecer']);
+		await expect(layers).toBeHidden();
+		await expect(code).toBeHidden();
+
+		for (const name of ['Fondos', 'Transparencias', 'Código']) {
+			const button = bar.getByRole('button', { name });
+			const panel = name === 'Código'
+				? code
+				: layers;
+			await button.click();
+			const close = panel.getByRole('button', { name: 'Volver al mapa' });
+			await expect(panel.getByRole('heading', { name,
+				exact: true })).toBeVisible();
+			await expect(button).toHaveAttribute('aria-expanded', 'true');
+			await expect(close).toBeFocused();
+			if (name === 'Código') await page.keyboard.press('Escape');
+			else await close.click();
+			await expect(button).toBeFocused();
+			await expect(button).toHaveAttribute('aria-expanded', 'false');
+			await expect(panel).toBeHidden();
+		}
 	}
 });
 
-test('portrait preview keeps the map above a scrollable strip of live miniatures', async({ page }) => {
+test('portrait preview keeps live minimaps in independent background and overlay sheets', async({ page }) => {
 	await page.setViewportSize({ width: 390,
 		height: 844 });
 	await page.goto('/preview.html', { waitUntil: 'domcontentloaded' });
-	const list = page.locator('#preview-list');
+	const layers = page.locator('#preview-layers');
 	const map = await page.locator('#preview-map').boundingBox();
-	const strip = await page.locator('#preview-layers').boundingBox();
-	expect(map.y + map.height).toBeCloseTo(strip.y);
-	expect(strip.width).toBe(390);
+	await page.getByRole('button', { name: 'Fondos' }).click();
+	const sheet = await layers.boundingBox();
+	expect(sheet.y + sheet.height).toBeCloseTo(map.y + map.height);
+	expect(await page.locator('#preview-map').boundingBox()).toEqual(map);
+	await expect(layers.getByRole('checkbox')).toHaveCount(0);
 	for (const index of [0, 1]) {
-		const card = page.locator('.preview-card').nth(index);
+		const card = layers.locator('.preview-card:not([hidden])').nth(index);
 		await expect(card).toBeInViewport({ ratio: 1 });
 		await expect(card.locator('.leaflet-container')).toBeVisible();
 	}
-	await page.getByRole('button', { name: 'Ir a superposiciones' }).click();
-	expect(await list.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
-	await expect(page.locator('.preview-group').last()
-		.locator('input')
-		.first()).toBeFocused();
-	await page.getByRole('button', { name: 'Ir a fondos' }).click();
-	await expect(page.locator('.preview-card').first()).toBeInViewport({ ratio: 1 });
-	await page.locator('#preview-search').fill('IGNBase');
-	await expect(page.getByRole('button', { name: 'Ir a superposiciones' })).toBeHidden();
-	await page.getByRole('radio', { name: 'IGNBase.Gris',
+	await page.getByRole('button', { name: 'Transparencias' }).click();
+	await expect(layers.getByRole('radio')).toHaveCount(0);
+	await page.locator('#preview-search').fill('UnidadesAdm.Limites');
+	await layers.getByRole('checkbox', { name: 'UnidadesAdm.Limites',
 		exact: true }).check();
 	await page.getByRole('button', { name: 'Código',
 		exact: true }).click();
-	await expect(page.locator('#preview-plugin')).toContainText('IGNBase.Gris');
+	await expect(layers).toBeHidden();
+	await expect(page.locator('#preview-plugin')).toContainText('UnidadesAdm.Limites');
 });
 
 test('active indicators follow selections and empty search preserves the applied layers', async({ page }) => {

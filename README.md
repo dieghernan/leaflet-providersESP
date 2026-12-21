@@ -103,8 +103,8 @@ L.control.layers({ 'IGN gray': base }, { Boundaries: boundaries }).addTo(map);
 
 The [layer preview](https://dieghernan.github.io/leaflet-providersESP/preview/)
 lets you compare minimaps that follow the main map's center and zoom. On phones,
-use **Minimapas** to show or hide them and **Código** to open the snippets with
-and without the plugin. Each snippet has its own copy button.
+use **Fondos** for basemaps, **Transparencias** for overlays and **Código** for
+the snippets with and without the plugin. Each snippet has its own copy button.
 The [map viewer](https://dieghernan.github.io/leaflet-providersESP/visor/)
 lets you compose a full-page map by combining basemaps and thematic overlays.
 Documentation and map controls are in Spanish.

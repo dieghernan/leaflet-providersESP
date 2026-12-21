@@ -1,54 +1,73 @@
 // Adapted layout and interaction from leaflet-extras/leaflet-providers/preview (BSD-2-Clause).
 (() => {
 	'use strict';
-	const content = document.getElementById('preview-content');
-	const code = document.getElementById('preview-code');
-	const search = document.getElementById('preview-search');
-	const compact = window.matchMedia('(max-width: 600px), (max-height: 500px)');
-	const panels = {
-		layers: document.getElementById('preview-layers-toggle'),
-		code: document.getElementById('preview-code-toggle')
-	};
-	function showPanel(panel) {
-		content.dataset.previewPanel = panel;
-		for (const [name, button] of Object.entries(panels)) {
-			button.setAttribute('aria-expanded', String(name === panel));
-		}
-		code.open = !compact.matches || panel === 'code';
-	}
-	for (const [name, button] of Object.entries(panels)) {
-		button.addEventListener('click', () => {
-			const panel = content.dataset.previewPanel === name
-				? ''
-				: name;
-			showPanel(panel);
-			if (panel === 'code') document.getElementById('preview-info').focus();
-		});
-	}
-	document.querySelector('.preview-skip').addEventListener('click', (event) => {
-		event.preventDefault();
-		if (compact.matches) showPanel('layers');
-		search.focus();
-	});
-	compact.addEventListener('change', () => showPanel('layers'));
-	showPanel('layers');
-	content.addEventListener('keydown', (event) => {
-		if (!compact.matches || event.key !== 'Escape' || content.dataset.previewPanel !== 'code') return;
-		showPanel('layers');
-		panels.code.focus();
-	});
 	const status = document.getElementById('preview-status');
 	if (!window.L || typeof providersESP === 'undefined') {
 		status.textContent = 'No se ha podido cargar el mapa. Recarga la página.';
 		return;
 	}
+	const content = document.getElementById('preview-content');
+	const code = document.getElementById('preview-code');
+	const search = document.getElementById('preview-search');
+	const compact = window.matchMedia('(width < 768px), (max-height: 500px)');
+	const panelButtons = [...document.querySelectorAll('.preview-tabbar [data-preview-panel]')];
+	const layerPanel = document.getElementById('preview-layers');
+	const layerTitle = document.getElementById('preview-layers-title');
+	const list = document.getElementById('preview-list');
+	function showPanel(panel) {
+		content.dataset.previewPanel = panel;
+		for (const button of panelButtons) {
+			button.setAttribute('aria-expanded', String(button.dataset.previewPanel === panel));
+		}
+		code.open = !compact.matches || panel === 'code';
+		layerTitle.textContent = panel === 'overlay'
+			? 'Transparencias'
+			: 'Fondos';
+		layerPanel.setAttribute('aria-label', compact.matches
+			? layerTitle.textContent
+			: 'Capas disponibles');
+		list.scrollTop = 0;
+		filter();
+	}
+	function closePanel() {
+		const active = panelButtons.find((button) => button.dataset.previewPanel === content.dataset.previewPanel);
+		showPanel('');
+		active?.focus();
+	}
+	for (const button of panelButtons) {
+		button.addEventListener('click', () => {
+			const panel = button.dataset.previewPanel;
+			if (content.dataset.previewPanel === panel) {
+				closePanel();
+				return;
+			}
+			showPanel(panel);
+			document.getElementById(button.getAttribute('aria-controls')).querySelector('.preview-sheet-close')
+				.focus();
+		});
+	}
+	for (const button of content.querySelectorAll('.preview-sheet-close')) button.addEventListener('click', closePanel);
+	document.querySelector('.preview-skip').addEventListener('click', (event) => {
+		event.preventDefault();
+		if (compact.matches && !['base', 'overlay'].includes(content.dataset.previewPanel)) showPanel('base');
+		search.focus();
+	});
+	content.addEventListener('keydown', (event) => {
+		if (compact.matches && event.key === 'Escape' && content.dataset.previewPanel) closePanel();
+	});
 	const map = L.map('preview-map').setView([40, -3], 5);
-	map.zoomControl.setPosition('bottomleft');
 	map.zoomControl.options.zoomInTitle = 'Acercar';
 	map.zoomControl.options.zoomOutTitle = 'Alejar';
-	map.zoomControl.remove();
-	map.zoomControl.addTo(map);
-	const list = document.getElementById('preview-list');
+	function positionZoom() {
+		map.zoomControl.setPosition(compact.matches
+			? 'topleft'
+			: 'bottomleft');
+	}
+	positionZoom();
+	compact.addEventListener('change', () => {
+		showPanel('');
+		positionZoom();
+	});
 	const entries = [];
 	const active = new Map();
 	const miniatures = new Map();
@@ -156,8 +175,7 @@
 			}
 		}
 	}, { root: list });
-	for (const button of document.querySelectorAll('[data-preview-group]')) {
-		const overlay = button.dataset.previewGroup === 'overlay';
+	for (const overlay of [false, true]) {
 		const group = document.createElement('section');
 		group.className = 'preview-group';
 		const heading = document.createElement('h2');
@@ -167,12 +185,7 @@
 		const cards = document.createElement('div');
 		cards.className = 'preview-group-cards';
 		group.append(heading, cards); list.append(group);
-		button.addEventListener('click', () => {
-			list.scrollBy({ left: group.getBoundingClientRect().left - list.getBoundingClientRect().left });
-			cards.querySelector('.preview-card:not([hidden]) input')?.focus({ preventScroll: true });
-		});
-		groups.push({ button,
-			group });
+		groups.push(group);
 		for (const entry of entries.filter((item) => item.overlay === overlay)) {
 			const card = document.createElement('label'); card.className = 'preview-card'; card.entry = entry;
 			const canvas = document.createElement('div'); canvas.className = 'preview-mini'; canvas.setAttribute('aria-hidden', 'true'); entry.canvas = canvas;
@@ -196,18 +209,19 @@
 	});
 	function filter() {
 		let count = 0;
+		let total = 0;
+		const panel = compact.matches && content.dataset.previewPanel;
+		const restrictGroup = panel === 'base' || panel === 'overlay';
+		const query = normalize(search.value.trim());
 		for (const entry of entries) {
-			entry.card.hidden = !normalize(entry.name).includes(normalize(search.value.trim()));
+			const inGroup = !restrictGroup || entry.overlay === (panel === 'overlay');
+			if (inGroup) total++;
+			entry.card.hidden = !inGroup || !normalize(entry.name).includes(query);
 			if (!entry.card.hidden) count++;
 		}
-		document.getElementById('preview-count').textContent = count + ' de ' + entries.length + ' capas';
+		document.getElementById('preview-count').textContent = count + ' de ' + total + ' capas';
 		document.getElementById('preview-empty').hidden = count !== 0;
-		for (const { button, group } of groups) {
-			const hidden = !group.querySelector('.preview-card:not([hidden])');
-			group.hidden = hidden;
-			button.hidden = hidden;
-		}
-		list.scrollLeft = 0;
+		for (const group of groups) group.hidden = !group.querySelector('.preview-card:not([hidden])');
 	}
 	search.addEventListener('input', filter);
 	document.getElementById('preview-clear-search').addEventListener('click', () => {
@@ -219,6 +233,7 @@
 	}
 	window.addEventListener('hashchange', readHash);
 	readHash();
+	showPanel('');
 	const initial = entries.find((entry) => entry.name === 'IGNBase.Todo') || entries.find((entry) => !entry.overlay);
 	choose(initial);
 })();

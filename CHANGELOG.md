@@ -2,7 +2,7 @@
 
 ## Changed
 
-- On phones, the layer preview starts with synchronized minimaps and uses a bottom bar to toggle them, open the code panel or reset the view. In portrait orientation, the minimaps scroll horizontally. Chulapa2 provides one native copy button per code block.
+- On phones, the layer preview starts with the map unobstructed. The bottom bar opens separate panels for basemap minimaps, overlay minimaps and code, and can reset the view. Each panel has a close button. Chulapa2 provides one native copy button per code block.
 - On computers, the viewer's toolbar shares the navbar's container, so its title and buttons line up with the navbar. The code copy buttons in **Tu mapa** confirm in place like **Copiar enlace**: their icon turns into a check and their text into **Copiado** for two seconds.
 - On phones, a bottom bar opens **Fondos**, **Transparencias**, **Tu mapa** and the address search, like an installed app. It replaces the toolbar and the sheet's tabs; **Empezar de nuevo** moves to **Tu mapa**, and the address search opens across the top of the map.
 - The layer panel closes with an × button to the right of its title, on phones and computers.

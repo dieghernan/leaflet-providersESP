@@ -3,6 +3,10 @@
   {% include custom/page-identity.html %}
   <div id="preview-map" role="region" aria-label="Mapa de España con las capas seleccionadas" tabindex="0"></div>
   <section id="preview-info" class="map-panel" aria-label="Código de las capas activas" tabindex="-1">
+    <header class="preview-sheet-header">
+      <h2>Código</h2>
+      <button class="preview-sheet-close" type="button" aria-label="Volver al mapa" title="Volver al mapa"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </header>
     {% include map-heading.html title='Vista previa' %}
     <p>Miniaturas de todas las capas disponibles, sincronizadas con el mapa.</p>
     <p id="preview-load-status" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -21,19 +25,23 @@
     </details>
   </section>
   <aside id="preview-layers" class="map-panel" aria-label="Capas disponibles">
+    <header class="preview-sheet-header">
+      <h2 id="preview-layers-title">Fondos</h2>
+      <button class="preview-sheet-close" type="button" aria-label="Volver al mapa" title="Volver al mapa"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </header>
     <label for="preview-search">Buscar capas</label>
-    <input id="preview-search" class="form-control form-control-sm" type="search" placeholder="Buscar capas…">
-    <p id="preview-count" role="status" aria-live="polite"></p>
-    <div class="preview-group-links">
-      <button class="btn-text theme-primary btn-sm" type="button" data-preview-group="base" aria-controls="preview-list">Ir a fondos</button>
-      <button class="btn-text theme-primary btn-sm" type="button" data-preview-group="overlay" aria-controls="preview-list">Ir a superposiciones</button>
+    <div class="preview-search-field">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input id="preview-search" class="form-control form-control-sm" type="search" placeholder="Buscar capas…">
     </div>
+    <p id="preview-count" role="status" aria-live="polite"></p>
     <div id="preview-empty" hidden><p role="status" aria-live="polite">No se han encontrado capas con ese nombre.</p><p>Prueba con otro nombre o borra la búsqueda para ver todas las capas.</p><button id="preview-clear-search" class="btn-outline theme-primary btn-sm" type="button">Borrar búsqueda</button></div>
     <div id="preview-list"></div>
   </aside>
   <nav class="preview-tabbar" aria-label="Herramientas de la vista previa">
-    <button id="preview-layers-toggle" type="button" aria-controls="preview-layers" aria-expanded="true"><i class="bi bi-map" aria-hidden="true"></i><span>Minimapas</span></button>
-    <button id="preview-code-toggle" type="button" aria-controls="preview-info" aria-expanded="false"><i class="bi bi-code-slash" aria-hidden="true"></i><span>Código</span></button>
+    <button type="button" data-preview-panel="base" aria-controls="preview-layers" aria-expanded="false"><i class="bi bi-map" aria-hidden="true"></i><span>Fondos</span></button>
+    <button type="button" data-preview-panel="overlay" aria-controls="preview-layers" aria-expanded="false"><i class="bi bi-layers" aria-hidden="true"></i><span>Transparencias</span></button>
+    <button type="button" data-preview-panel="code" aria-controls="preview-info" aria-expanded="false"><i class="bi bi-code-slash" aria-hidden="true"></i><span>Código</span></button>
     <button type="button" data-reset-map><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Restablecer</span></button>
   </nav>
   <span id="preview-status" class="map-feedback" role="status" aria-live="polite" aria-atomic="true"></span>
