@@ -70,7 +70,7 @@ test('transparencies are reordered with the keyboard, in Leaflet and in the URL'
 	await expect(page.locator('#my-map-list .my-map-id').first()).toHaveText('UnidadesAdm.Limites');
 	await expect(page.locator('#layer-feedback')).toHaveText('UnidadesAdm.Unidades baja en tu mapa.');
 	// Opening the side panel resizes the map, so only the layers are compared here.
-	expect(hash(page)).toMatch(/^mapa=5\/[^&]+&fondos=IGNBase\.Todo&capas=UnidadesAdm\.Unidades,UnidadesAdm\.Limites$/);
+	expect(hash(page)).toMatch(/^mapa=\d+\/[^&]+&fondos=IGNBase\.Todo&capas=UnidadesAdm\.Unidades,UnidadesAdm\.Limites$/);
 	await page.locator('.leaflet-control-layers-toggle').click();
 	await expect(page.locator('.leaflet-control-layers-overlays label')).toHaveText([/UnidadesAdm\.Limites/, /UnidadesAdm\.Unidades/]);
 	const zIndex = (name) => page.evaluate((url) => Number([...document.querySelectorAll('.leaflet-layer')].find((layer) => layer.querySelector('img')?.src.includes(url))?.style.zIndex), name);
@@ -198,4 +198,17 @@ test('the compact sheet leaves the map usable while composing', async({ page }) 
 	await expect.poll(() => hash(page)).toContain('mapa=6/');
 	await expect(page.locator('#viewer-controls')).toHaveJSProperty('open', true);
 	await expect(page.locator('#close-catalog')).toBeVisible();
+});
+
+test('the map opens fitted to Spain on phones and computers, with a clean URL', async({ page }) => {
+	for (const [width, height, zoom] of [[1366, 800, 7], [390, 664, 6]]) {
+		await page.setViewportSize({ width,
+			height });
+		await page.goto('/viewer.html');
+		await expect(page.locator('.leaflet-tile-pane .leaflet-layer')).toHaveCount(1);
+		expect(hash(page)).toBe('');
+		// One step in reveals the opening view in the URL: one zoom level above the fitted one, centred on Spain.
+		await page.getByRole('button', { name: 'Acercar' }).click();
+		await expect.poll(() => hash(page)).toMatch(new RegExp('^mapa=' + zoom + '/(39|40)\\.\\d{4}/-2\\.\\d{4}&fondos=IGNBase\\.Todo$'));
+	}
 });
