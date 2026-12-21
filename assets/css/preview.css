@@ -8,6 +8,8 @@
 #preview-info pre { font-size: 10px; line-height: 1.3; max-height: 120px; }
 #preview-content summary, #preview-content button, #preview-content .preview-card { cursor: pointer; }
 #preview-content pre { margin: 0; overflow: auto; font-size: 11px; line-height: 1.4; max-height: 180px; white-space: pre; }
+/* chulapa2 appends its copy tooltip to the body: keep it above the bottom sheets (z-index 1100). */
+body > .tooltip { z-index: 1150; }
 #preview-status { position: absolute; z-index: 1100; bottom: 40px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 32px); }
 #preview-load-status[data-state="error"] { background: var(--bs-danger-bg-subtle, #fff0ed); color: var(--bs-danger-fg-emphasis, #8b3026); border-left: 4px solid var(--bs-danger-base, #8b3026); }
 #preview-load-status[data-state="loading"] { background: var(--bs-info-bg-subtle, #edf4fb); color: var(--bs-info-fg-emphasis, #245775); border-left: 4px solid var(--bs-info-base, #245775); }
