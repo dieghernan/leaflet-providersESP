@@ -231,7 +231,9 @@ y añádela a tu mapa <strong>Leaflet</strong>.</p>
 <div class="language-js highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">.</span><span class="nf">providerESP</span><span class="p">(</span><span class="dl">'</span><span class="s1">IGNBase.Todo</span><span class="dl">'</span><span class="p">).</span><span class="nf">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 </code></pre></div></div>
 
-<p><a href="/leaflet-providersESP/assets/example.jpg" data-photoswipe="image"><img src="/leaflet-providersESP/assets/example.jpg" alt="Mapa de España con cartografía de los proveedores incluidos" /></a></p>
+<div class="my-3 rounded-4 overflow-hidden border border-primary">
+  <iframe class="d-block w-100 ratio-4x3" title="Mapa interactivo con la capa IGNBase.Todo" src="/leaflet-providersESP/demo/minimal/" allowfullscreen="" loading="lazy"></iframe>
+</div>
 
 <p>La <a href="/leaflet-providersESP/guia/">guía de uso</a> explica cómo instalar el plugin e
 incluye un ejemplo HTML completo que puedes guardar y abrir en el navegador.
@@ -302,15 +304,6 @@ y la <a href="https://github.com/dieghernan/leaflet-providersESP/blob/main/dev/a
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/navbar.js"></script>
-    <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/chulapa_photoswipe.js" data-chulapa-photoswipe
-            data-viewer-label="Galería de imágenes"
-            data-viewer-image="Visor de imágenes"
-            data-viewer-open-number="Abrir la imagen %number%"
-            data-viewer-close="Cerrar"
-            data-viewer-zoom="Ampliar"
-            data-viewer-previous="Anterior"
-            data-viewer-next="Siguiente"
-            data-viewer-error="No se puede cargar la imagen."></script>
     <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copiar el código"
             data-copied="¡Copiado!"
