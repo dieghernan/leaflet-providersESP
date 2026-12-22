@@ -34,8 +34,8 @@ author:
       icon: bi bi-stack-overflow
       label: Stack Overflow
     - url: https://orcid.org/0000-0001-8457-4658
-      icon: fa-brands fa-orcid
-      label: ORCID
+      icon: icon-orcid
+      label: ORCID (sin autenticar)
 
 # =============================================================================
 # 2. Navegación y apariencia
@@ -80,14 +80,12 @@ footer:
       url: https://bsky.app/profile/dieghernan.bsky.social
 
 google_fonts:
-  - url: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap
   - url: https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap
 
 chulapa-skin:
   skin: gitdev
   vars:
     font-mono: Fira Code
-  highlight: github
 
 # =============================================================================
 # 3. Configuración avanzada
@@ -111,9 +109,6 @@ publisher:
   name: dieghernan
   url: https://dieghernan.github.io/
   image: https://dieghernan.github.io/assets/img/site/avatar.png
-
-# Font Awesome proporciona el icono de ORCID.
-fa_version: 7
 
 # Analítica.
 gtag_id: G-B7DT123587
@@ -143,6 +138,12 @@ include:
 # Jekyll ya excluye Gemfile, Gemfile.lock, vendor/bundle y los archivos ocultos.
 exclude:
   - vendor
+  # Archivos del repositorio que ninguna página usa.
+  - assets/example.png
+  - assets/github-preview.jpg
+  - assets/leaflet-providersESP.png
+  - assets/icon/logo.png
+  - js/shared.js
 
 markdown: kramdown
 highlighter: rouge

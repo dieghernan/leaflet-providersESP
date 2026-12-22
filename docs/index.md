@@ -26,7 +26,7 @@ Una vez cargados **Leaflet** y el plugin, indica el nombre de la capa.
 L.tileLayer.providerESP('IGNBase.Todo').addTo(map);
 ```
 
-![Mapa de España con cartografía de los proveedores incluidos]({{ '/assets/example.jpg' | relative_url }})
+[![Mapa de España con cartografía de los proveedores incluidos]({{ '/assets/example.jpg' | relative_url }})]({{ '/assets/example.jpg' | relative_url }}){: data-photoswipe="image"}
 
 La [guía de uso]({{ '/guia/' | relative_url }}) explica cómo instalar el plugin e
 incluye un ejemplo HTML completo que puedes guardar y abrir en el navegador.

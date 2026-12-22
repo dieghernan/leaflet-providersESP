@@ -1,0 +1,14 @@
+---
+---
+// ORCID's official icon for iDs that were typed in rather than authenticated,
+// unaltered and at least 16px, as its display guidelines ask.
+// https://info.orcid.org/documentation/integration-guide/orcid-id-display-guidelines/
+.icon-orcid {
+  display: inline-block;
+  inline-size: max(1em, 16px);
+  block-size: max(1em, 16px);
+  // Centered on the 1em icons next to it.
+  vertical-align: calc((1em - max(1em, 16px)) / 2 - 0.125em);
+  background: url("../img/orcid.svg") center / contain no-repeat;
+  forced-color-adjust: none;
+}
