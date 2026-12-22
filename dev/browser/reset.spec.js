@@ -7,9 +7,8 @@ test.beforeEach(async({ page }, testInfo) => {
 		body: tile }));
 });
 
-// Both pages call it Empezar de nuevo. The viewer asks before discarding a composition; the preview reloads directly.
+// Both pages call it Empezar de nuevo. It reloads the page without asking.
 async function reset(page) {
-	page.once('dialog', (dialog) => dialog.accept());
 	await Promise.all([
 		page.waitForEvent('domcontentloaded'),
 		page.getByRole('button', { name: 'Empezar de nuevo' }).click()

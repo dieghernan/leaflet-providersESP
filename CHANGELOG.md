@@ -2,6 +2,8 @@
 
 ## Changed
 
+- **Empezar de nuevo** no longer asks for confirmation before discarding a composition.
+- The code in **Tu mapa** keeps a single copy button per block, the one chulapa2 provides, and it no longer covers the code.
 - On phones, the viewer and the preview fold the map credits into one line with a button to unfold them, and the viewer's bottom bar calls the address search **Buscar**, as the codigospostales viewer does.
 - **Empezar de nuevo** shows the same icon in the viewer's toolbar and in the phone sheets.
 - On phones, the preview counts its backgrounds and transparencies with the viewer's wording.
@@ -10,7 +12,7 @@
 - The preview calls its reset **Empezar de nuevo**, as the viewer does. On phones it moves from the bottom bar to the **Código** sheet, leaving three sections in the bar. The preview's list opens on the active layer, and its panel title no longer repeats the site name.
 - The map viewer opens fitted to the Peninsula and the Balearic Islands, so Spain fills the screen on phones and computers. On computers the toolbar button reads **Añadir capas**, the layer panel's help is one line, and each catalog group shows its organization and layer count under its name.
 - On phones, the layer preview starts with the map unobstructed. The bottom bar opens separate panels for basemap minimaps, overlay minimaps and code, and can reset the view. Each panel has a close button. Chulapa2 provides one native copy button per code block.
-- On computers, the viewer's toolbar shares the navbar's container, so its title and buttons line up with the navbar. The code copy buttons in **Tu mapa** confirm in place like **Copiar enlace**: their icon turns into a check and their text into **Copiado** for two seconds.
+- On computers, the viewer's toolbar shares the navbar's container, so its title and buttons line up with the navbar.
 - On phones, a bottom bar opens **Fondos**, **Transparencias**, **Tu mapa** and the address search, like an installed app. It replaces the toolbar and the sheet's tabs; **Empezar de nuevo** moves to **Tu mapa**, and the address search opens across the top of the map.
 - The layer panel closes with an × button to the right of its title, on phones and computers.
 - **Tu mapa** is more compact: each layer's actions are icon buttons beside its name, and the phone sheet uses one 14 px type scale with 44 px touch targets.
@@ -18,7 +20,7 @@
 - Text fields in the viewer and the preview use 16 px text on phones and touch screens, so iOS Safari no longer zooms the page when the address search opens or a search field gets focus. The address search controls are 44 px tall there, and its placeholder is shorter so it fits.
 - The viewer normalizes the longitude of saved links and exported code after panning past the antimeridian, keeps coverage checks right on other world copies, and exports the map with its maximum zoom of 22.
 - The map viewer saves the composition in the URL hash (view, backgrounds, transparencies, order, opacity and visibility), so a copied link reopens the same map. **Tu mapa** adds **Copiar enlace**, up and down buttons to reorder transparencies, and **Ver código** with and without the plugin (#30).
-- **Restablecer** becomes **Empezar de nuevo**, with less visual weight, and asks for confirmation before discarding a composition (#30).
+- **Restablecer** becomes **Empezar de nuevo**, with less visual weight (#30).
 - On compact screens the layer panel is a non-modal sheet, so the map stays visible and usable while composing (#30).
 - The preview and the viewer share the code generator in `docs/js/layer-code.js`. The preview's code is unchanged (#30).
 - The map viewer groups layers by provider, with readable names, the organization and a link to the layer reference. Search ignores accents and matches names, descriptions, providers and organizations. Alias layers no longer appear twice (#29).

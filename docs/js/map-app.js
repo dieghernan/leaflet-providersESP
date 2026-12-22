@@ -518,18 +518,12 @@
 	}
 	codeDetails.addEventListener('toggle', updateCode);
 
-	async function copyText(text, success, failure, selectable) {
+	async function copyText(text, success, failure) {
 		try {
 			await navigator.clipboard.writeText(text);
 			announce(success);
 			return true;
 		} catch {
-			if (selectable) {
-				const range = document.createRange();
-				range.selectNodeContents(selectable);
-				window.getSelection().removeAllRanges();
-				window.getSelection().addRange(range);
-			}
 			announce(failure, 6000);
 			return false;
 		}
@@ -556,22 +550,7 @@
 		saveState();
 		if (await copyText(window.location.href, 'Enlace copiado. Quien lo abra verá tu mapa.', 'No se ha podido copiar. Copia la dirección de la barra del navegador.')) confirmCopy(copyLink);
 	});
-	for (const [buttonId, codeId] of [['copy-plugin', 'code-plugin'], ['copy-native', 'code-native']]) {
-		const button = document.getElementById(buttonId);
-		button.addEventListener('click', async() => {
-			const code = document.getElementById(codeId);
-			if (await copyText(code.textContent, 'Código copiado al portapapeles.', 'Código seleccionado. Usa la opción Copiar de tu navegador.', code)) confirmCopy(button);
-		});
-	}
 
-	// Starting again reloads the page without the hash; ask first when there is a composition to lose.
-	document.addEventListener('click', (event) => {
-		if (!event.target.closest('[data-reset-map]') || !window.location.hash) return;
-		if (!window.confirm('¿Empezar de nuevo? Se quitarán las capas añadidas y el mapa volverá a la vista inicial.')) {
-			event.preventDefault();
-			event.stopImmediatePropagation();
-		}
-	}, true);
 	window.addEventListener('hashchange', () => window.location.reload());
 
 	const normalize = (value) => value.normalize('NFD').replace(/[̀-ͯ]/g, '')

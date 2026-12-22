@@ -387,7 +387,6 @@ test('the mobile bar opens the address search across the map and Tu mapa starts 
 		.click();
 	const restart = page.locator('#my-map-panel').getByRole('button', { name: 'Empezar de nuevo' });
 	expect((await restart.boundingBox()).height).toBeGreaterThanOrEqual(44);
-	page.once('dialog', (dialog) => dialog.accept());
 	await Promise.all([page.waitForEvent('domcontentloaded'), restart.click()]);
 	await expect.poll(() => new URL(page.url()).hash).toBe('');
 });

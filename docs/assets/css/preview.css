@@ -8,8 +8,6 @@
 #preview-info pre { font-size: 10px; line-height: 1.3; max-height: 120px; }
 #preview-content summary, #preview-content button, #preview-content .preview-card { cursor: pointer; }
 #preview-content pre { margin: 0; overflow: auto; font-size: 11px; line-height: 1.4; max-height: 180px; white-space: pre; }
-/* chulapa2 appends its copy tooltip to the body: keep it above the bottom sheets (z-index 1100). */
-body > .tooltip { z-index: 1150; }
 /* Closing the Código sheet hides the copy button, and its tooltip would jump to the corner. */
 /* On desktop the preview keeps leaflet-providers' look, so its reset stays a plain outlined button. */
 #preview-info > .map-heading .bi { display: none; }

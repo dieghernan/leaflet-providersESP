@@ -138,14 +138,9 @@ test('the link and both versions of the code reproduce the composition', async({
 	await expect(plugin).toContainText('L.control.layers({');
 	await page.getByRole('button', { name: 'Ocultar UnidadesAdm.Limites' }).click();
 	await expect(plugin).toContainText('const transparencia1 = L.tileLayer.providerESP("UnidadesAdm.Limites");');
-	for (const [button, code] of [['Copiar código con plugin', '#code-plugin'], ['Copiar código sin plugin', '#code-native']]) {
-		const copyButton = page.getByRole('button', { name: button });
-		await copyButton.click();
-		await expect(page.locator('#layer-feedback')).toHaveText('Código copiado al portapapeles.');
-		await expect(copyButton).toHaveText('Copiado');
-		await expect(copyButton.locator('i')).toHaveClass('bi bi-check-lg');
-		const copied = await page.evaluate(() => navigator.clipboard.readText());
-		expect(copied.replace(/\r\n/g, '\n')).toBe(await page.locator(code).textContent());
+	// chulapa2 adds the only copy button of each code block.
+	await expect(page.locator('#my-map-code button')).toHaveCount(0);
+	for (const code of ['#code-plugin', '#code-native']) {
 		// The code must run as written in a page that already loads Leaflet and the plugin.
 		const layers = await page.evaluate((source) => {
 			const container = document.createElement('div');
@@ -158,30 +153,20 @@ test('the link and both versions of the code reproduce the composition', async({
 			created.remove();
 			container.remove();
 			return count;
-		}, copied);
+		}, await page.locator(code).textContent());
 		expect(layers).toBe(1);
 	}
 	await expect(page.locator('#code-native')).toContainText('"opacity": 0.95');
 });
 
-test('starting again asks before discarding a composition', async({ page }) => {
+test('starting again discards the composition without asking', async({ page }) => {
 	await page.goto('/viewer.html');
 	page.on('dialog', () => {
-		throw new Error('No composition to discard');
+		throw new Error('Starting again must not ask');
 	});
-	await Promise.all([page.waitForEvent('domcontentloaded'), page.getByRole('button', { name: 'Empezar de nuevo' }).click()]);
-	page.removeAllListeners('dialog');
 	await page.locator('#catalog-toggle').click();
 	await addLayer(page, 'Transparencias', 'UnidadesAdm.Limites');
-	const kept = hash(page);
-	page.once('dialog', (dialog) => {
-		expect(dialog.message()).toContain('Empezar de nuevo');
-		dialog.dismiss();
-	});
-	await page.getByRole('button', { name: 'Empezar de nuevo' }).click();
 	await expect(page.locator('#my-map-count')).toHaveText('2');
-	expect(hash(page)).toBe(kept);
-	page.once('dialog', (dialog) => dialog.accept());
 	await Promise.all([page.waitForEvent('domcontentloaded'), page.getByRole('button', { name: 'Empezar de nuevo' }).click()]);
 	await expect(page.locator('.layer-count-badge')).toHaveText('1');
 	expect(hash(page)).toBe('');
