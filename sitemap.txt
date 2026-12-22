@@ -1,4 +1,3 @@
-https://dieghernan.github.io/leaflet-providersESP/404.html
 https://dieghernan.github.io/leaflet-providersESP/capas/
 https://dieghernan.github.io/leaflet-providersESP/guia/
 https://dieghernan.github.io/leaflet-providersESP/

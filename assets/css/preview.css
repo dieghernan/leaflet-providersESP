@@ -27,7 +27,7 @@ body > .tooltip { z-index: 1150; }
 .preview-card:has(.preview-tile-status[data-error="true"]:not([hidden])) { box-shadow: inset 0 0 0 2px var(--bs-danger-base, #8b3026); }
 .preview-tile-status[hidden] { display: none; }
 .preview-code-block { margin-top: .5rem; }
-.preview-code-block pre { background: var(--bs-bg-1, #f6f8fa); color: var(--bs-fg-body, #22272e); border: 1px solid var(--bs-border-muted, #b8c2c9); border-radius: var(--bs-radius-2, 3px); padding-inline: .375rem; padding-block-end: .375rem; }
+.preview-code-block pre { background: var(--bs-bg-1, #f6f8fa); color: var(--bs-fg-body, #22272e); border: 1px solid var(--bs-border-muted, #b8c2c9); border-radius: var(--bs-radius-2, 3px); padding-block: .875rem; padding-inline-start: .5rem; }
 #preview-layers { top: 10px; right: 10px; bottom: 30px; width: 240px; display: flex; flex-direction: column; }
 #preview-layers > label { font-weight: bold; font-size: 12px; }
 #preview-search { flex: none; min-width: 0; width: 100%; margin-top: .25rem; }

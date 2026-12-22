@@ -79,14 +79,12 @@
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
           integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
-          integrity="sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS" crossorigin="anonymous">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&amp;family=Inter:wght@100..900&amp;family=Inter+Tight:wght@100..900&amp;display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
     <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/main.css">
+    <link rel="stylesheet" href="https://dieghernan.github.io/leaflet-providersESP/assets/css/custom.css">
     <link rel="describedby" type="text/plain" href="https://dieghernan.github.io/leaflet-providersESP/llms.txt">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8" data-domains="dieghernan.github.io"></script>
     <!-- Author identity and incoming Webmention discovery -->
@@ -134,7 +132,7 @@
   
   "@type": "Person",
   
-  "name": "Diego Hernangómez",
+  "name": "dieghernan",
   
   "url": "https://dieghernan.github.io/",
   
@@ -233,7 +231,7 @@ y añádela a tu mapa <strong>Leaflet</strong>.</p>
 <div class="language-js highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">.</span><span class="nf">providerESP</span><span class="p">(</span><span class="dl">'</span><span class="s1">IGNBase.Todo</span><span class="dl">'</span><span class="p">).</span><span class="nf">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 </code></pre></div></div>
 
-<p><img src="/leaflet-providersESP/assets/example.jpg" alt="Mapa de España con cartografía de los proveedores incluidos" /></p>
+<p><a href="/leaflet-providersESP/assets/example.jpg" data-photoswipe="image"><img src="/leaflet-providersESP/assets/example.jpg" alt="Mapa de España con cartografía de los proveedores incluidos" /></a></p>
 
 <p>La <a href="/leaflet-providersESP/guia/">guía de uso</a> explica cómo instalar el plugin e
 incluye un ejemplo HTML completo que puedes guardar y abrir en el navegador.
@@ -304,6 +302,15 @@ y la <a href="https://github.com/dieghernan/leaflet-providersESP/blob/main/dev/a
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/chulapa_photoswipe.js" data-chulapa-photoswipe
+            data-viewer-label="Galería de imágenes"
+            data-viewer-image="Visor de imágenes"
+            data-viewer-open-number="Abrir la imagen %number%"
+            data-viewer-close="Cerrar"
+            data-viewer-zoom="Ampliar"
+            data-viewer-previous="Anterior"
+            data-viewer-next="Siguiente"
+            data-viewer-error="No se puede cargar la imagen."></script>
     <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copiar el código"
             data-copied="¡Copiado!"

@@ -45,7 +45,7 @@ body:has(> main.map-workspace) { overflow: hidden; }
   font-size: 10px;
   font-weight: 700;
 }
-.is-visible .map-layer-badge, .preview-card:has(input:checked) .map-layer-badge {
+.preview-card:has(input:checked) .map-layer-badge {
   background: var(--bs-success-bg-subtle, #dceee3);
   color: var(--bs-success-fg-emphasis, #215d42);
 }
