@@ -1,15 +1,6 @@
 /* Shared presentation for the viewer and the layer preview. */
-body:has(> main.map-workspace) {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
-  /* The theme's minimum height uses 100vh, which can extend below mobile toolbars. */
-  min-height: 0 !important;
-  margin: 0;
-  overflow: hidden;
-}
-body:has(> main.map-workspace) > #site-header { flex-shrink: 0; }
+/* fill_viewport fits the page to the screen; nothing inside the map may scroll it. */
+body:has(> main.map-workspace) { overflow: hidden; }
 .map-workspace, .map-workspace * { box-sizing: border-box; }
 .map-workspace {
   position: relative;

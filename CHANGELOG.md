@@ -2,6 +2,7 @@
 
 ## Changed
 
+- The viewer and the preview fit the screen with chulapa2's `fill_viewport` option instead of their own full-height CSS.
 - On phones, the preview's **¡Copiado!** tooltip shows above the **Código** sheet instead of behind it, and closing the sheet no longer leaves it in the corner of the screen.
 - The preview calls its reset **Empezar de nuevo**, as the viewer does. On phones it moves from the bottom bar to the **Código** sheet, leaving three sections in the bar. The preview's list opens on the active layer, and its panel title no longer repeats the site name.
 - The map viewer opens fitted to the Peninsula and the Balearic Islands, so Spain fills the screen on phones and computers. On computers the toolbar button reads **Añadir capas**, the layer panel's help is one line, and each catalog group shows its organization and layer count under its name.
