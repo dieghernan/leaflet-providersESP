@@ -2,6 +2,7 @@
 
 ## Changed
 
+- The home page shows an interactive map of its one-line example instead of a picture. Over an embedded demo, the mouse wheel scrolls the page instead of zooming the map.
 - **Empezar de nuevo** no longer asks for confirmation before discarding a composition.
 - The code in **Tu mapa** keeps a single copy button per block, the one chulapa2 provides, and it no longer covers the code.
 - On phones, the viewer and the preview fold the map credits into one line with a button to unfold them, and the viewer's bottom bar calls the address search **Buscar**, as the codigospostales viewer does.

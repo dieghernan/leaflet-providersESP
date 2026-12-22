@@ -26,7 +26,9 @@ Una vez cargados **Leaflet** y el plugin, indica el nombre de la capa.
 L.tileLayer.providerESP('IGNBase.Todo').addTo(map);
 ```
 
-[![Mapa de España con cartografía de los proveedores incluidos]({{ '/assets/example.jpg' | relative_url }})]({{ '/assets/example.jpg' | relative_url }}){: data-photoswipe="image"}
+<div class="my-3 rounded-4 overflow-hidden border border-primary">
+  <iframe class="d-block w-100 ratio-4x3" title="Mapa interactivo con la capa IGNBase.Todo" src="{{ '/demo/minimal/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
+</div>
 
 La [guía de uso]({{ '/guia/' | relative_url }}) explica cómo instalar el plugin e
 incluye un ejemplo HTML completo que puedes guardar y abrir en el navegador.
