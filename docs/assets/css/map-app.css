@@ -252,6 +252,8 @@
   /* .map-workspace outranks the compact .btn-sm height from map-ui.css. */
   .map-workspace .viewer-toolbar button, .map-workspace .my-map-actions button, .map-workspace #my-map-empty button, .map-workspace .layer-notice button, .map-workspace .my-map-tools button, .map-workspace .my-map-code-heading button { min-height: 2.75rem; }
   .map-workspace .my-map-actions button { min-width: 2.75rem; }
+  /* The text button's icon lines up with the sheet's text. */
+  .map-workspace .my-map-tools [data-reset-map] { margin-inline-start: -.75rem; }
   .catalog-more { padding-block: .625rem; margin-block: 0; }
   /* The sheet is not modal, so it must sit above Leaflet's panes and controls. */
   .layer-catalog {

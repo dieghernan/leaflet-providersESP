@@ -349,7 +349,7 @@ test('the mobile bar opens the address search across the map and Tu mapa starts 
 	await page.route('https://**/*', (route) => route.abort());
 	await page.goto('/viewer.html#fondos=IGNBase.Gris');
 	await expect(page.locator('#address-toggle')).toBeHidden();
-	const address = page.getByRole('button', { name: 'Dirección',
+	const address = page.getByRole('navigation', { name: 'Herramientas del visor' }).getByRole('button', { name: 'Buscar',
 		exact: true });
 	await page.getByRole('button', { name: 'Fondos',
 		exact: true }).click();
@@ -521,4 +521,23 @@ test('geolocation runs only on demand and handles success and permission denial'
 	await page.locator('#locate').click();
 	await expect(page.locator('#map-status')).toContainText('permiso');
 	await expect(page.locator('#locate')).toBeEnabled();
+});
+
+test('phones fold the map credits into one line and computers show them whole', async({ page }) => {
+	await page.route('https://**/*', (route) => route.abort());
+	for (const path of ['/viewer.html', '/preview.html']) {
+		await page.setViewportSize({ width: 320,
+			height: 844 });
+		await page.goto(path);
+		const credits = page.locator('.leaflet-control-attribution').first();
+		await credits.evaluate((node) => node.append(' · Centro Nacional de Información Geográfica · Cartografía de referencia'));
+		const folded = (await credits.boundingBox()).height;
+		await page.getByRole('button', { name: 'Mostrar créditos del mapa' }).click();
+		expect((await credits.boundingBox()).height).toBeGreaterThan(folded);
+		await page.getByRole('button', { name: 'Ocultar créditos del mapa' }).click();
+		expect((await credits.boundingBox()).height).toBeCloseTo(folded, 0);
+		await page.setViewportSize({ width: 1280,
+			height: 844 });
+		await expect(page.locator('.map-credits-toggle')).toBeHidden();
+	}
 });

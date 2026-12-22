@@ -64,6 +64,7 @@
 		if (compact.matches && event.key === 'Escape' && content.dataset.previewPanel) closePanel();
 	});
 	const map = L.map('preview-map').setView([40, -3], 5);
+	window.addCreditsToggle(map);
 	map.zoomControl.options.zoomInTitle = 'Acercar';
 	map.zoomControl.options.zoomOutTitle = 'Alejar';
 	function positionZoom() {
@@ -227,7 +228,12 @@
 			entry.card.hidden = !inGroup || !normalize(entry.name).includes(query);
 			if (!entry.card.hidden) count++;
 		}
-		document.getElementById('preview-count').textContent = count + ' de ' + total + ' capas';
+		// On phones each sheet lists one kind of layer, counted as in the viewer.
+		document.getElementById('preview-count').textContent = restrictGroup && count === total
+			? count + (panel === 'overlay'
+				? ' transparencias disponibles'
+				: ' fondos disponibles')
+			: count + ' de ' + total + ' capas';
 		document.getElementById('preview-empty').hidden = count !== 0;
 		for (const group of groups) group.hidden = !group.querySelector('.preview-card:not([hidden])');
 	}

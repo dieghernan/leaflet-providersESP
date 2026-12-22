@@ -2,6 +2,9 @@
 
 ## Changed
 
+- On phones, the viewer and the preview fold the map credits into one line with a button to unfold them, and the viewer's bottom bar calls the address search **Buscar**, as the codigospostales viewer does.
+- **Empezar de nuevo** shows the same icon in the viewer's toolbar and in the phone sheets.
+- On phones, the preview counts its backgrounds and transparencies with the viewer's wording.
 - The viewer and the preview fit the screen with chulapa2's `fill_viewport` option instead of their own full-height CSS.
 - On phones, the preview's **¡Copiado!** tooltip shows above the **Código** sheet instead of behind it, and closing the sheet no longer leaves it in the corner of the screen.
 - The preview calls its reset **Empezar de nuevo**, as the viewer does. On phones it moves from the bottom bar to the **Código** sheet, leaving three sections in the bar. The preview's list opens on the active layer, and its panel title no longer repeats the site name.

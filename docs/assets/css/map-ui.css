@@ -61,3 +61,33 @@ body:has(> main.map-workspace) { overflow: hidden; }
   font-weight: 700;
 }
 .map-feedback:empty { display: none; }
+/* Compact screens fold the map credits into one line; the toggle only shows there. */
+.map-credits-toggle { display: none; }
+@media (width < 768px), (max-height: 500px) {
+  .map-workspace .leaflet-control-attribution {
+    max-width: calc(100vw - 2.75rem);
+    margin-inline-end: 2.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .map-workspace .leaflet-control-attribution.is-open { white-space: normal; }
+  .map-credits-toggle {
+    position: absolute;
+    z-index: 800;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    background: var(--bs-bg-body, white);
+    color: var(--bs-fg-body, #22272e);
+    font-size: .875rem;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .map-credits-toggle[aria-expanded="true"] .bi { transform: rotate(180deg); }
+}

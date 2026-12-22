@@ -4,7 +4,7 @@
     <div class="viewer-toolbar-row lg:container">
       <h1>{{ page.title | escape }}</h1>
       <button id="catalog-toggle" class="btn-solid theme-primary btn-sm" type="button" aria-expanded="false" aria-controls="viewer-controls">Añadir capas</button>
-      <button class="btn-text theme-primary btn-sm" type="button" data-reset-map>Empezar de nuevo</button>
+      <button class="btn-text theme-primary btn-sm" type="button" data-reset-map><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Empezar de nuevo</button>
     </div>
   </header>
   <dialog id="viewer-controls" class="layer-catalog" aria-labelledby="catalog-title" aria-describedby="catalog-help">
@@ -64,6 +64,6 @@
     <button type="button" data-catalog-tab="backgrounds" aria-controls="viewer-controls" aria-expanded="false"><i class="bi bi-map" aria-hidden="true"></i><span>Fondos</span></button>
     <button type="button" data-catalog-tab="overlays" aria-controls="viewer-controls" aria-expanded="false"><i class="bi bi-layers" aria-hidden="true"></i><span>Transparencias</span></button>
     <button type="button" data-catalog-tab="my-map" aria-controls="viewer-controls" aria-expanded="false"><i class="bi bi-pin-map" aria-hidden="true"></i><span>Tu mapa <span class="map-layer-badge" data-my-map-count></span></span></button>
-    <button id="address-open" type="button" aria-controls="address-panel" aria-expanded="false"><i class="bi bi-search" aria-hidden="true"></i><span>Dirección</span></button>
+    <button id="address-open" type="button" aria-controls="address-panel" aria-expanded="false"><i class="bi bi-search" aria-hidden="true"></i><span>Buscar</span></button>
   </nav>
 </main>
