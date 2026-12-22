@@ -6,7 +6,9 @@
 		return;
 	}
 	// The map opens fitted to the Peninsula and the Balearic Islands, so Spain fills the screen at any size.
+	// Embedded, the mouse wheel scrolls the page around the map.
 	const map = L.map('map', { zoomControl: false,
+		scrollWheelZoom: window.self === window.top,
 		maxZoom: 22 }).fitBounds([[36, -9.3], [43.8, 4.3]]);
 	L.control.zoom({ zoomInTitle: 'Acercar',
 		zoomOutTitle: 'Alejar' }).addTo(map);

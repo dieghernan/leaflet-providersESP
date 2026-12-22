@@ -197,3 +197,29 @@ test('the map opens fitted to Spain on phones and computers, with a clean URL', 
 		await expect.poll(() => hash(page)).toMatch(new RegExp('^mapa=' + zoom + '/(39|40)\\.\\d{4}/-2\\.\\d{4}&fondos=IGNBase\\.Todo$'));
 	}
 });
+
+for (const embedded of [true, false]) {
+	test('the mouse wheel ' + (embedded
+		? 'scrolls the page around an embedded viewer'
+		: 'zooms the viewer in its own page'), async({ page }) => {
+		await page.goto('/viewer.html');
+		if (embedded) await page.evaluate(() => {
+			document.body.innerHTML = '<iframe src="/viewer.html" style="display:block;width:800px;height:600px"></iframe><div style="height:3000px"></div>';
+			document.documentElement.style.overflow = document.body.style.overflow = 'visible';
+			document.documentElement.style.height = document.body.style.height = 'auto';
+		});
+		const view = embedded
+			? page.frameLocator('iframe')
+			: page;
+		const map = view.locator('#map');
+		await expect(map).toHaveClass(/leaflet-container/);
+		const zoom = () => map.evaluate((element) => element.ownerDocument.location.hash);
+		const before = await zoom();
+		await map.hover();
+		await page.mouse.wheel(0, 300);
+		if (embedded) {
+			await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+			expect(await zoom()).toBe(before);
+		} else await expect.poll(zoom).not.toBe(before);
+	});
+}

@@ -2,6 +2,7 @@
 
 ## Changed
 
+- Embedded in another page, the viewer and the preview leave out the site's navbar and the mouse wheel scrolls the page instead of zooming the map.
 - The home page shows an interactive map of its one-line example instead of a picture. Over an embedded demo, the mouse wheel scrolls the page instead of zooming the map.
 - **Empezar de nuevo** no longer asks for confirmation before discarding a composition.
 - The code in **Tu mapa** keeps a single copy button per block, the one chulapa2 provides, and it no longer covers the code.
