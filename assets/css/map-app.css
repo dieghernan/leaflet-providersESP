@@ -136,9 +136,10 @@
 .viewer-tabbar { display: none; }
 .my-map-code { margin-block: .75rem; border-block-start: 1px solid var(--bs-border-subtle, #ddd); }
 .my-map-code > summary { min-height: 2.75rem; padding: .625rem .375rem; font-weight: 700; cursor: pointer; }
-.my-map-code-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-inline: .375rem; }
-.my-map-code h3 { margin: 0; font-size: .875rem; }
-.my-map-code pre { max-height: 14rem; margin: .375rem .375rem .75rem; padding: .5rem; overflow: auto; border: 1px solid var(--bs-border-subtle, #ddd); border-radius: var(--bs-radius-2, 4px); background: var(--bs-bg-1, #f7f4ed); font-size: .75rem; tab-size: 2; }
+.my-map-code h3 { margin: 0; padding-inline: .375rem; font-size: .875rem; }
+/* The code scrolls inside the block, so chulapa2's copy button stays in its corner. */
+.my-map-code pre { margin: .375rem .375rem .75rem; padding-block: .875rem; padding-inline-start: .5rem; border: 1px solid var(--bs-border-subtle, #ddd); border-radius: var(--bs-radius-2, 4px); background: var(--bs-bg-1, #f7f4ed); font-size: .75rem; tab-size: 2; }
+.my-map-code code { display: block; max-height: 12.25rem; overflow: auto; }
 .my-map-title { flex: 1 1 auto; min-width: 0; padding-block-start: .25rem; overflow-wrap: anywhere; }
 .my-map-name { font-weight: 700; }
 .my-map-title .map-layer-badge { margin-inline-start: 0; white-space: nowrap; }
@@ -250,7 +251,7 @@
   .map-app #address-toggle { display: none; }
   .map-app .address-panel { top: 0; left: 0; width: calc(100vw - 20px); }
   /* .map-workspace outranks the compact .btn-sm height from map-ui.css. */
-  .map-workspace .viewer-toolbar button, .map-workspace .my-map-actions button, .map-workspace #my-map-empty button, .map-workspace .layer-notice button, .map-workspace .my-map-tools button, .map-workspace .my-map-code-heading button { min-height: 2.75rem; }
+  .map-workspace .viewer-toolbar button, .map-workspace .my-map-actions button, .map-workspace #my-map-empty button, .map-workspace .layer-notice button, .map-workspace .my-map-tools button { min-height: 2.75rem; }
   .map-workspace .my-map-actions button { min-width: 2.75rem; }
   /* The text button's icon lines up with the sheet's text. */
   .map-workspace .my-map-tools [data-reset-map] { margin-inline-start: -.75rem; }

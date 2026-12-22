@@ -91,3 +91,5 @@ body:has(> main.map-workspace) { overflow: hidden; }
   }
   .map-credits-toggle[aria-expanded="true"] .bi { transform: rotate(180deg); }
 }
+/* chulapa2 appends its copy tooltip to the body: keep it above the bottom sheets (z-index 1100). */
+body > .tooltip { z-index: 1150; }
