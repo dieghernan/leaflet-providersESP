@@ -63,7 +63,8 @@
 	content.addEventListener('keydown', (event) => {
 		if (compact.matches && event.key === 'Escape' && content.dataset.previewPanel) closePanel();
 	});
-	const map = L.map('preview-map').setView([40, -3], 5);
+	// Embedded, the mouse wheel scrolls the page around the map.
+	const map = L.map('preview-map', { scrollWheelZoom: window.self === window.top }).setView([40, -3], 5);
 	window.addCreditsToggle(map);
 	map.zoomControl.options.zoomInTitle = 'Acercar';
 	map.zoomControl.options.zoomOutTitle = 'Alejar';
