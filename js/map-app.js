@@ -878,6 +878,7 @@
 		map.invalidateSize();
 		layersPanel.style.setProperty('--layers-height', Math.max(60, map.getSize().y - 65) + 'px');
 	}).observe(document.getElementById('map'));
+	window.addCreditsToggle(map);
 	const attribution = map.attributionControl.getContainer();
 	const messages = document.querySelector('.map-messages');
 	new ResizeObserver(() => {
