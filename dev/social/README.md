@@ -10,4 +10,4 @@ DM Sans, from Google Fonts, and the map to load. Capture JPEG screenshots at
 `docs/assets/github-preview.jpg`, using 100% browser zoom.
 
 The source map is `social-map.jpg`, with IGN attribution preserved in the
-card. Font files retain their OFL licenses.
+card.
