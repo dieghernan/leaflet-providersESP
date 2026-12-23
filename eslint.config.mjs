@@ -36,7 +36,7 @@ export default [
 		}
 	},
 	{
-		files: ['dist/*.js', 'dev/leaflet-providersESP.js', 'docs/js/*.js', '**/*.html'],
+		files: ['dist/*.js', 'dev/leaflet-providersESP.js', 'dev/shared.js', 'docs/js/*.js', '**/*.html'],
 		languageOptions: {
 			sourceType: 'script',
 			globals: {
@@ -46,7 +46,7 @@ export default [
 		}
 	},
 	{
-		files: ['docs/js/*.js', '**/*.html'],
+		files: ['dev/shared.js', 'docs/js/*.js', '**/*.html'],
 		languageOptions: {
 			globals: { providersESP: 'readonly',
 				providerOpts: 'readonly' }

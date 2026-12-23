@@ -140,11 +140,9 @@ exclude:
   - vendor
   # Archivos del repositorio que ninguna página usa.
   - assets/example.jpg
-  - assets/example.png
   - assets/github-preview.jpg
   - assets/leaflet-providersESP.png
   - assets/icon/logo.png
-  - js/shared.js
 
 markdown: kramdown
 highlighter: rouge

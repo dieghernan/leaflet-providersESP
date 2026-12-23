@@ -186,7 +186,7 @@ test('deprecated layers remain callable without console support', () => {
 
 test('site lists exclude deprecated variants and retain supported variant names', () => {
 	const context = load();
-	vm.runInContext(fs.readFileSync(path.join(__dirname, '../docs/js/shared.js'), 'utf8'), context);
+	vm.runInContext(fs.readFileSync(path.join(__dirname, 'shared.js'), 'utf8'), context);
 	const names = [];
 	context.L.tileLayer.providerESP.eachLayer((name) => names.push(name));
 	assert.equal(names.includes('Copernicus.RiparianGreen'), false);
