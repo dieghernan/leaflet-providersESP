@@ -7,7 +7,7 @@
     "start_url": "/leaflet-providersESP/visor/",
     "scope": "/leaflet-providersESP/",
     "display": "standalone",
-    "theme_color": "#22272e",
+    "theme_color": "#325d88",
     "background_color": "#ffffff",
     "icons": [
         {

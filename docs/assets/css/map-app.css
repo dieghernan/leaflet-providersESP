@@ -167,9 +167,9 @@
 .leaflet-control-layers-expanded .layers-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .layers-header h2 { margin: 0; font: 700 13px/1.3 var(--bs-body-font-family, system-ui); }
 .layers-close { flex: none; padding: 2px 7px; border: 0; background: transparent; color: inherit; font-size: 23px; line-height: 1; cursor: pointer; }
-.locate-button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: var(--bs-bg-body, white); color: var(--bs-primary-fg-emphasis, #22272e); cursor: pointer; }
+.locate-button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: var(--bs-bg-body, white); color: var(--bs-primary-fg-emphasis, #0e2134); cursor: pointer; }
 .locate-button:hover { background: var(--bs-bg-1, #f4f4f4); }
-.locate-button:focus-visible { outline-color: var(--bs-primary-fg-emphasis, #22272e); }
+.locate-button:focus-visible { outline-color: var(--bs-primary-fg-emphasis, #0e2134); }
 .locate-button:disabled { cursor: wait; opacity: .6; }
 .address-control { position: relative; }
 .address-panel { position: absolute; top: -2px; left: calc(100% + 10px); width: min(340px, calc(100vw - 80px)); overflow-y: auto; padding: 0; background: var(--bs-bg-body, white); color: var(--bs-fg-body, #333); border: 2px solid rgb(0 0 0 / .2); border-radius: 4px; background-clip: padding-box; }

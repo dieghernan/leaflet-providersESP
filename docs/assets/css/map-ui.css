@@ -7,7 +7,7 @@ body:has(> main.map-workspace) { overflow: hidden; }
   flex: 1;
   min-height: 0;
   width: 100%;
-  color: var(--bs-fg-body, #22272e);
+  color: var(--bs-fg-body, #3e3f3a);
   font: 14px/1.4 var(--bs-body-font-family, system-ui);
 }
 .map-panel {
@@ -84,7 +84,7 @@ body:has(> main.map-workspace) { overflow: hidden; }
     padding: 0;
     border: 0;
     background: var(--bs-bg-body, white);
-    color: var(--bs-fg-body, #22272e);
+    color: var(--bs-fg-body, #3e3f3a);
     font-size: .875rem;
     pointer-events: auto;
     cursor: pointer;

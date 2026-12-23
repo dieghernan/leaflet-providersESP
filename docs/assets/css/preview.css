@@ -27,7 +27,7 @@
 .preview-card:has(.preview-tile-status[data-error="true"]:not([hidden])) { box-shadow: inset 0 0 0 2px var(--bs-danger-base, #8b3026); }
 .preview-tile-status[hidden] { display: none; }
 .preview-code-block { margin-top: .5rem; }
-.preview-code-block pre { background: var(--bs-bg-1, #f6f8fa); color: var(--bs-fg-body, #22272e); border: 1px solid var(--bs-border-muted, #b8c2c9); border-radius: var(--bs-radius-2, 3px); padding-block: .875rem; padding-inline-start: .5rem; }
+.preview-code-block pre { background: var(--bs-bg-1, #f6f8fa); color: var(--bs-fg-body, #3e3f3a); border: 1px solid var(--bs-border-muted, #b8c2c9); border-radius: var(--bs-radius-2, 3px); padding-block: .875rem; padding-inline-start: .5rem; }
 #preview-layers { top: 10px; right: 10px; bottom: 30px; width: 240px; display: flex; flex-direction: column; }
 #preview-layers > label { font-weight: bold; font-size: 12px; }
 #preview-search { flex: none; min-width: 0; width: 100%; margin-top: .25rem; }
@@ -43,11 +43,11 @@
 .preview-card { display: block; height: 110px; position: relative; margin-bottom: .25rem; background: var(--bs-bg-2, #e3e8eb); }
 .preview-card[hidden] { display: none; }
 .preview-mini { height: 100%; width: 100%; pointer-events: none; }
-.preview-label { position: absolute; bottom: 0; left: 0; right: 0; z-index: 500; display: flex; align-items: center; gap: 4px; height: 23px; background: var(--bs-primary-bg, #22272e); color: var(--bs-primary-contrast, white); padding: 2px 4px; font-size: 11px; line-height: 1.2; }
+.preview-label { position: absolute; bottom: 0; left: 0; right: 0; z-index: 500; display: flex; align-items: center; gap: 4px; height: 23px; background: var(--bs-primary-bg, #325d88); color: var(--bs-primary-contrast, white); padding: 2px 4px; font-size: 11px; line-height: 1.2; }
 .preview-label input { flex: 0 0 auto; margin: 0; accent-color: var(--bs-primary-base, #0969da); }
 .preview-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .preview-card:has(input:checked) { outline: 3px solid var(--bs-link-color, #0969da); outline-offset: -3px; }
-.preview-card:has(input:checked) .preview-label { background: var(--bs-success-bg, #174b36); color: var(--bs-success-contrast, white); }
+.preview-card:has(input:checked) .preview-label { background: var(--bs-success-bg-subtle, #dceee3); color: var(--bs-success-fg-emphasis, #174b36); }
 .preview-active { display: none; }
 .preview-card:has(input:checked) .preview-active { display: inline; }
 .preview-skip { position: absolute; top: -100px; z-index: 2000; background: var(--bs-bg-body, white); padding: 8px; }
