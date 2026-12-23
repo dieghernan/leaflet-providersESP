@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-22 -->
+    <!-- Page build 2026-12-23 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -68,12 +68,19 @@
     </script>
     <link rel="preload" href="https://dieghernan.github.io/leaflet-providersESP/assets/fonts/chulapa/Chulapa-Bold.woff2" as="font" type="font/woff2"
           crossorigin>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B7DT123587"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { window.dataLayer.push(arguments); }
       gtag("js", new Date());
       gtag("config", "G-B7DT123587");
+      // The queue above keeps the visit. Google's script waits for the page,
+      // so it does not compete with the images for the connection.
+      addEventListener("load", () => setTimeout(() => {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-B7DT123587";
+        document.head.append(script);
+      }, 1000));
     </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
@@ -193,7 +200,7 @@
     </header>
     <main class="h-entry" id="chulapa-content" tabindex="-1">
       <a class="u-url" href="https://dieghernan.github.io/leaflet-providersESP/" hidden>https://dieghernan.github.io/leaflet-providersESP/</a>
-      <data class="u-photo u-featured" value="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg" hidden></data>
+      <img class="u-photo u-featured" src="https://dieghernan.github.io/leaflet-providersESP/assets/social-preview.jpg" alt="Leaflet-providersESP. Cartografía pública de España para mapas Leaflet, con un mapa de la península ibérica." loading="lazy" hidden>
       <span class="p-author h-card" hidden>
         <span class="p-name">dieghernan</span>
         <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
@@ -303,6 +310,7 @@ y la <a href="https://github.com/dieghernan/leaflet-providersESP/blob/main/dev/a
       </div>
     </footer>
     <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/embeds.js"></script>
     <script type="module" src="https://dieghernan.github.io/leaflet-providersESP/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copiar el código"
             data-copied="¡Copiado!"
