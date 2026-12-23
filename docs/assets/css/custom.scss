@@ -12,9 +12,3 @@
   background: url("../img/orcid.svg") center / contain no-repeat;
   forced-color-adjust: none;
 }
-
-// Sandstone fills its callouts with strong colors, where the code color is hard to read.
-[class*="callout-"] :not(pre) > code,
-[class*="callout-"] > code {
-  color: inherit;
-}
