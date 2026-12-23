@@ -1,19 +1,96 @@
 {
-    "name": "leaflet-providersESP",
-    "short_name": "leaflet-providersESP",
+    "name": "Leaflet-providersESP",
+    "short_name": "Leaflet ESP",
+    "description": "Visor de la cartografía pública de España para Leaflet: combina capas, busca lugares y copia el código.",
+    "lang": "es-ES",
+    "id": "/leaflet-providersESP/",
+    "start_url": "/leaflet-providersESP/visor/",
+    "scope": "/leaflet-providersESP/",
+    "display": "standalone",
+    "theme_color": "#22272e",
+    "background_color": "#ffffff",
     "icons": [
         {
-            "src": "https://dieghernan.github.io/leaflet-providersESP/assets/icon/android-chrome-192x192.png",
+            "src": "/leaflet-providersESP/assets/icon/android-chrome-192x192.png",
             "sizes": "192x192",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any"
         },
         {
-            "src": "https://dieghernan.github.io/leaflet-providersESP/assets/icon/android-chrome-512x512.png",
+            "src": "/leaflet-providersESP/assets/icon/android-chrome-512x512.png",
             "sizes": "512x512",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/leaflet-providersESP/assets/icon/maskable-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
         }
     ],
-    "theme_color": "#240202",
-    "background_color": "#240202",
-    "display": "standalone"
+    "screenshots": [
+        {
+            "src": "/leaflet-providersESP/assets/icon/app-narrow.webp",
+            "sizes": "780x1688",
+            "type": "image/webp",
+            "form_factor": "narrow",
+            "label": "Visor de mapas en el móvil"
+        },
+        {
+            "src": "/leaflet-providersESP/assets/icon/app-wide.webp",
+            "sizes": "1280x800",
+            "type": "image/webp",
+            "form_factor": "wide",
+            "label": "Visor de mapas en el escritorio"
+        },
+        {
+            "src": "/leaflet-providersESP/assets/icon/app-wide-preview.webp",
+            "sizes": "1280x800",
+            "type": "image/webp",
+            "form_factor": "wide",
+            "label": "Vista previa de todas las capas y su código"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Vista previa de las capas",
+            "short_name": "Vista previa",
+            "description": "Miniaturas de todas las capas y su código",
+            "url": "/leaflet-providersESP/preview/",
+            "icons": [
+                {
+                    "src": "/leaflet-providersESP/assets/icon/shortcut-preview.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        },
+        {
+            "name": "Catálogo de capas",
+            "short_name": "Capas",
+            "description": "Las capas disponibles y sus opciones",
+            "url": "/leaflet-providersESP/capas/",
+            "icons": [
+                {
+                    "src": "/leaflet-providersESP/assets/icon/shortcut-layers.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        },
+        {
+            "name": "Guía de uso",
+            "short_name": "Guía",
+            "description": "Cómo instalar y usar el plugin",
+            "url": "/leaflet-providersESP/guia/",
+            "icons": [
+                {
+                    "src": "/leaflet-providersESP/assets/icon/shortcut-guide.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        }
+    ]
 }
