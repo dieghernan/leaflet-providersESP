@@ -891,7 +891,7 @@
 				position = L.circleMarker(center, { radius: 7,
 					color: '#fff',
 					weight: 2,
-					fillColor: '#0969da',
+					fillColor: '#446e9b',
 					fillOpacity: 1 }).addTo(map)
 					.bindTooltip('Tu ubicación');
 				map.setView(center, 14); status.textContent = 'Ubicación encontrada.'; button.disabled = false; button.removeAttribute('aria-busy');

@@ -45,7 +45,6 @@ En la [vista previa]({{ '/preview/' | relative_url }}) puedes comparar miniatura
 copiar el código. En el [visor]({{ '/visor/' | relative_url }}) puedes componer tu
 mapa combinando fondos y capas temáticas a pantalla completa.
 
-<a id="proveedores-disponibles"></a>
 ## Proveedores disponibles
 
 La [referencia de capas]({{ '/capas/' | relative_url }}) describe cada nombre,
