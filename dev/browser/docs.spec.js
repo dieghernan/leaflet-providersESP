@@ -39,6 +39,7 @@ test('added layers join Leaflet\'s control, which keeps one background visible',
 	await addLayer(page, 'Fondos', 'IGNBase.Gris');
 	await expect(page.locator('.leaflet-tile-container')).toHaveCount(1);
 	await expect(page.locator('.layer-count-badge')).toHaveText('2');
+	await expect(page.locator('.leaflet-control-layers-toggle')).toHaveAccessibleName('2 capas en tu mapa. Cambiar capas');
 	await page.locator('.leaflet-control-layers-toggle').click();
 	await expect(nativeInput(page, 'IGNBase.Gris')).toBeChecked();
 	await expect(nativeInput(page, 'IGNBase.Todo')).not.toBeChecked();
@@ -152,6 +153,7 @@ test('native stack button opens on click and closes explicitly, with Escape or o
 	const title = page.getByRole('heading', { name: 'Tu mapa' });
 	await expect(title).toBeHidden();
 	await expect(toggle.locator('.layer-count-badge')).toHaveText('1');
+	await expect(toggle).toHaveAccessibleName('1 capa en tu mapa. Cambiar capas');
 	await expect(toggle).toHaveCSS('background-image', /layers(?:-2x)?\.png/);
 	await toggle.hover();
 	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
@@ -164,11 +166,13 @@ test('native stack button opens on click and closes explicitly, with Escape or o
 	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 	await page.keyboard.press('Space');
 	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+	await expect(page.locator('.layers-close')).toBeFocused();
 	await page.keyboard.press('Escape');
 	await expect(toggle).toBeFocused();
 	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 	await page.keyboard.press('Enter');
 	await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+	await expect(page.locator('.layers-close')).toBeFocused();
 	await page.locator('.viewer-toolbar h1').click();
 	await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
@@ -543,4 +547,44 @@ test('phones fold the map credits into one line and computers show them whole', 
 			height: 844 });
 		await expect(page.locator('.map-credits-toggle')).toBeHidden();
 	}
+});
+
+test('keyboard focus frames layer labels without covering the selection', async({ page }) => {
+	for (const width of [1280, 393]) {
+		await page.setViewportSize({ width,
+			height: 820 });
+		for (const viewer of [true, false]) {
+			await page.goto(viewer
+				? '/viewer.html'
+				: '/preview.html');
+			if (viewer) {
+				if (width === 1280) await page.locator('#catalog-toggle').click();
+				else await page.locator('[data-catalog-tab="backgrounds"]').click();
+			} else if (width === 393) await page.locator('[data-preview-panel="base"]').click();
+			await page.keyboard.press('Tab');
+			const label = page.locator(viewer
+				? '.catalog-layer:visible'
+				: '.preview-label:visible').first();
+			const input = label.locator('input');
+			await input.focus();
+			await expect(input).toBeFocused();
+			await expect(input).toHaveCSS('outline-style', 'none');
+			await expect(label).toHaveCSS('outline-style', 'solid');
+			await expect(label).toHaveCSS('outline-offset', '-3px');
+		}
+	}
+});
+
+test('keyboard focus stays inside native layer labels in landscape', async({ page }) => {
+	await page.setViewportSize({ width: 667,
+		height: 320 });
+	await page.goto('/viewer.html');
+	await page.locator('.leaflet-control-layers-toggle').press('Space');
+	await expect(page.locator('.layers-close')).toBeFocused();
+	await page.keyboard.press('Tab');
+	const label = page.locator('.leaflet-control-layers label').first();
+	await expect(label.locator('input')).toBeFocused();
+	await expect(label).toHaveCSS('outline-offset', '-3px');
+	await expect(label).toHaveCSS('outline-style', 'solid');
+	await expect(label.locator('input')).toHaveCSS('outline-style', 'none');
 });

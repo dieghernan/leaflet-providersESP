@@ -162,7 +162,7 @@
 .map-app .leaflet-control-attribution { max-width: calc(100vw - 52px); }
 .map-app .leaflet-control-layers { max-width: min(340px, calc(100vw - 75px)); }
 .map-app .leaflet-control-layers-list { overflow-y: auto; overflow-x: hidden; max-height: var(--layers-height, 300px); }
-.map-app .leaflet-control-layers label { overflow-wrap: anywhere; font-size: 12px; margin: 0; }
+.map-app .leaflet-control-layers label { overflow-wrap: anywhere; font-size: 12px; margin: 0; padding: 3px; }
 .layers-header { display: none; }
 .leaflet-control-layers-expanded .layers-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .layers-header h2 { margin: 0; font: 700 13px/1.3 var(--bs-body-font-family, system-ui); }
@@ -175,8 +175,12 @@
 .address-panel { position: absolute; top: -2px; left: calc(100% + 10px); width: min(340px, calc(100vw - 80px)); overflow-y: auto; padding: 0; background: var(--bs-bg-body, white); color: var(--bs-fg-body, #333); border: 2px solid rgb(0 0 0 / .2); border-radius: 4px; background-clip: padding-box; }
 /* One field, as tall as the toggle beside it: search icon, text and close. */
 .address-field { display: flex; align-items: center; height: 32px; }
-/* The panel's own border marks focus: an outline would be clipped by its scroll box. */
-.address-panel:has(#address-query:focus-visible) { border-color: var(--bs-primary-fg-emphasis, #245775); }
+/* Use one focus ring for the search bar. Keep the input outline without :has(). */
+.address-panel:has(#address-query:focus-visible) { border-color: var(--bs-link-color, #245775); }
+.address-panel:has(#address-query:focus-visible) #address-query { outline: none; }
+@media (forced-colors: active) {
+  .address-panel:has(#address-query:focus-visible) { border-color: Highlight; }
+}
 .address-button { display: grid; flex: none; place-items: center; width: 32px; height: 100%; padding: 0; border: 0; background: transparent; color: var(--bs-fg-2, #555); font-size: .875rem; cursor: pointer; }
 .address-button:hover { color: var(--bs-fg-body, #222); }
 .address-button:focus-visible { outline: 2px solid var(--bs-primary-fg-emphasis, #245775); outline-offset: -4px; border-radius: 50%; }

@@ -17,8 +17,13 @@ test('address control opens rightwards on click and closes with its button or Es
 	await expect(page.locator('#address-panel')).not.toBeVisible();
 	await toggle.click();
 	await expect(page.locator('#address-query')).toBeFocused();
-	await expect(page.locator('#address-query')).toHaveCSS('outline-style', 'solid');
-	await expect(page.locator('#address-query')).toHaveCSS('outline-offset', '-3px');
+	await expect(page.locator('#address-query')).toHaveCSS('outline-style', 'none');
+	await expect(page.locator('#address-panel')).toHaveCSS('border-color', 'rgb(36, 87, 117)');
+	await page.keyboard.press('Shift+Tab');
+	await expect(page.locator('#address-form button[type=submit]')).toHaveCSS('outline-offset', '-4px');
+	await page.keyboard.press('Tab');
+	await page.keyboard.press('Tab');
+	await expect(page.locator('#address-close')).toHaveCSS('outline-offset', '-4px');
 	const buttonBounds = await toggle.boundingBox();
 	const panelBounds = await page.locator('#address-panel').boundingBox();
 	expect(panelBounds.x).toBeGreaterThan(buttonBounds.x + buttonBounds.width);
@@ -118,6 +123,8 @@ test('text fields use 16 px text on phones so iOS does not zoom when they get fo
 		exact: true })
 		.click();
 	await expect(page.locator('#address-query')).toBeFocused();
+	await expect(page.locator('#address-query')).toHaveCSS('outline-style', 'none');
+	await expect(page.locator('#address-panel')).toHaveCSS('border-color', 'rgb(36, 87, 117)');
 	for (const selector of ['#address-query', '#layer-search', '#service-filter']) expect(await size(selector)).toBeGreaterThanOrEqual(16);
 	// Opening the catalog never focuses a text field: the keyboard would cover the sheet.
 	await page.getByRole('button', { name: 'Cerrar búsqueda' }).click();
