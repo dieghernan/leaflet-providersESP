@@ -1,10 +1,10 @@
 // CartoCiudad candidates/find flow shared with the codigospostales viewer.
-window.addAddressSearch = (map, onOpen) => {
+window.addAddressSearch = (map, onOpen, opener) => {
 	'use strict';
 	const control = L.control({ position: 'topleft' });
 	control.onAdd = () => {
 		const container = L.DomUtil.create('div', 'leaflet-bar address-control');
-		container.innerHTML = '<button id="address-toggle" class="locate-button" type="button" title="Buscar dirección" aria-label="Buscar dirección" aria-expanded="false" aria-controls="address-panel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></button><section id="address-panel" class="address-panel" aria-label="Buscar dirección" hidden><form id="address-form" class="address-field" role="search" aria-label="Buscar dirección"><button class="address-button" type="submit" aria-label="Buscar" title="Buscar"><i class="bi bi-search" aria-hidden="true"></i></button><label for="address-query" class="visually-hidden">Dirección en España</label><input id="address-query" type="search" placeholder="Calle y municipio" minlength="3" maxlength="200" autocomplete="street-address" enterkeyhint="search" required><button id="address-close" class="address-button" type="button" aria-label="Cerrar búsqueda" title="Cerrar búsqueda"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form><p id="address-status" role="status" aria-live="polite"></p><ul id="address-results" aria-label="Direcciones encontradas" hidden></ul><p class="address-source">Geocodificación: <a href="https://www.cartociudad.es/">CartoCiudad (IGN/CNIG)</a></p></section>';
+		container.append(document.getElementById('address-template').content.cloneNode(true));
 		L.DomEvent.disableClickPropagation(container); L.DomEvent.disableScrollPropagation(container);
 		L.DomEvent.on(container, 'keydown', L.DomEvent.stopPropagation);
 		const toggle = container.querySelector('#address-toggle');
@@ -43,13 +43,19 @@ window.addAddressSearch = (map, onOpen) => {
 			request?.abort(); request = undefined; form.removeAttribute('aria-busy');
 		}
 		function setOpen(open, restoreFocus = false) {
+			opener?.setAttribute('aria-expanded', String(open));
 			panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open));
 			if (open) {
 				onOpen(); positionPanel(); query.focus();
 			} else {
-				cancel(); status.textContent = ''; if (restoreFocus) toggle.focus();
+				cancel(); status.textContent = '';
+				if (restoreFocus) {
+					if (toggle.getClientRects().length) toggle.focus();
+					else opener?.focus();
+				}
 			}
 		}
+		opener?.addEventListener('click', () => setOpen(panel.hidden));
 		toggle.addEventListener('click', () => setOpen(panel.hidden));
 		container.querySelector('#address-close').addEventListener('click', () => setOpen(false, true));
 		container.addEventListener('keydown', (event) => {
@@ -58,7 +64,7 @@ window.addAddressSearch = (map, onOpen) => {
 			}
 		});
 		document.addEventListener('click', (event) => {
-			if (!panel.hidden && !container.contains(event.target)) setOpen(false);
+			if (!panel.hidden && !container.contains(event.target) && !opener?.contains(event.target)) setOpen(false);
 		}, true);
 		query.addEventListener('input', () => {
 			cancel(); results.replaceChildren(); results.hidden = true; status.textContent = '';

@@ -17,6 +17,8 @@ test('address control opens rightwards on click and closes with its button or Es
 	await expect(page.locator('#address-panel')).not.toBeVisible();
 	await toggle.click();
 	await expect(page.locator('#address-query')).toBeFocused();
+	await expect(page.locator('#address-query')).toHaveCSS('outline-style', 'solid');
+	await expect(page.locator('#address-query')).toHaveCSS('outline-offset', '-3px');
 	const buttonBounds = await toggle.boundingBox();
 	const panelBounds = await page.locator('#address-panel').boundingBox();
 	expect(panelBounds.x).toBeGreaterThan(buttonBounds.x + buttonBounds.width);

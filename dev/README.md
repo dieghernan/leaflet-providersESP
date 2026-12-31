@@ -6,6 +6,18 @@ pages load this development copy; `dist/` remains separate. Promote changes to
 `dist/leaflet-providersESP.js` deliberately when they are ready, then run
 `npm run build` to regenerate the minified distribution.
 
+## CDN integrity
+
+When updating the plugin version in `docs/_includes/custom/custom_head.html`
+and `docs/_includes/map-scripts.html`, update both integrity attributes using
+the minified file from the same release. Run this from the repository root:
+
+```sh
+node -e "console.log('sha384-' + require('node:crypto').createHash('sha384').update(require('node:fs').readFileSync('dist/leaflet-providersESP.min.js')).digest('base64'))"
+```
+
+Verify that the CDN serves the same bytes before publishing the site.
+
 ## Manual previews
 
 From the repository root, start a static server:

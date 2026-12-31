@@ -535,6 +535,10 @@ test('phones fold the map credits into one line and computers show them whole', 
 		expect((await credits.boundingBox()).height).toBeGreaterThan(folded);
 		await page.getByRole('button', { name: 'Ocultar créditos del mapa' }).click();
 		expect((await credits.boundingBox()).height).toBeCloseTo(folded, 0);
+		await credits.locator('a').last()
+			.focus();
+		await expect(page.locator('.map-credits-toggle')).toHaveAttribute('aria-expanded', 'true');
+		expect((await credits.boundingBox()).height).toBeGreaterThan(folded);
 		await page.setViewportSize({ width: 1280,
 			height: 844 });
 		await expect(page.locator('.map-credits-toggle')).toBeHidden();

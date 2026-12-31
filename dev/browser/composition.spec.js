@@ -223,3 +223,21 @@ for (const embedded of [true, false]) {
 		} else await expect.poll(zoom).not.toBe(before);
 	});
 }
+
+test('hash navigation replaces the composition and resets opacity without reloading', async({ page }) => {
+	await page.goto('/viewer.html#mapa=8/41.6500/-0.8800&fondos=IGNBase.Gris@50&capas=UnidadesAdm.Limites');
+	await page.locator('#catalog-toggle').click();
+	await page.locator('#my-map-tab').click();
+	await page.evaluate(() => {
+		location.hash = 'fondos=IGNBase.Gris';
+	});
+	await expect(page.locator('#my-map-list .my-map-id')).toHaveText(['IGNBase.Gris']);
+	await expect(page.locator('#my-map-list input[type=range]')).toHaveValue('100');
+	await expect(page.locator('#my-map-list')).toBeVisible();
+	expect(hash(page)).not.toContain('mapa=8/41.6500');
+	await page.evaluate(() => {
+		location.hash = '';
+	});
+	await expect(page.locator('#my-map-list .my-map-id')).toHaveText(['IGNBase.Todo']);
+	expect(hash(page)).toBe('');
+});
