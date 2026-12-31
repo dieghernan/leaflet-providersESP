@@ -17,6 +17,7 @@ window.addCreditsToggle = (map) => {
 		toggle.setAttribute('aria-label', label);
 		toggle.title = label;
 	}
+	credits.addEventListener('focusin', () => setCredits(true));
 	toggle.addEventListener('click', () => setCredits(!credits.classList.contains('is-open')));
 	L.DomEvent.disableClickPropagation(toggle);
 	credits.after(toggle);

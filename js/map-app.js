@@ -315,6 +315,7 @@
 	}
 
 	function renderComposition(focusKey) {
+		if (restoring) return;
 		const restore = focusKey ?? (myMapList.contains(document.activeElement)
 			? document.activeElement.dataset.focusKey
 			: undefined);
@@ -410,7 +411,7 @@
 	const defaultView = { zoom: map.getZoom(),
 		center: [map.getCenter().lat, map.getCenter().lng] };
 	const defaultBackground = 'IGNBase.Todo';
-	let restoring = true;
+	let restoring = false;
 	const codeDetails = document.getElementById('my-map-code');
 
 	function token(entry) {
@@ -448,11 +449,17 @@
 	}
 
 	function restoreState() {
+		restoring = true;
+		for (const entry of added.splice(0)) {
+			control.removeLayer(entry.layer);
+			map.removeLayer(entry.layer);
+		}
+		for (const entry of entries) entry.opacity = entry.defaultOpacity;
 		const params = new URLSearchParams(window.location.hash.slice(1));
 		const view = (/^(\d{1,2})\/(-?\d{1,2}(?:\.\d+)?)\/(-?\d{1,3}(?:\.\d+)?)$/).exec(params.get('mapa') || '');
 		if (view && Number(view[1]) <= 22 && Math.abs(view[2]) <= 90) {
 			map.setView(map.wrapLatLng([Number(view[2]), Number(view[3])]), Number(view[1]), { animate: false });
-		}
+		} else map.setView(defaultView.center, defaultView.zoom, { animate: false });
 		const missing = [];
 		const read = (key, overlay) => (params.get(key) || '').split(',').filter(Boolean)
 			.flatMap((item) => {
@@ -478,6 +485,9 @@
 			addLayer(entry);
 			if (hidden) map.removeLayer(entry.layer);
 		}
+		restoring = false;
+		renderComposition();
+		filter();
 		if (missing.length) announce('No se han encontrado estas capas del enlace: ' + missing.join(', ') + '.', 6000);
 	}
 
@@ -553,7 +563,7 @@
 		if (await copyText(window.location.href, 'Enlace copiado. Quien lo abra verá tu mapa.', 'No se ha podido copiar. Copia la dirección de la barra del navegador.')) confirmCopy(copyLink);
 	});
 
-	window.addEventListener('hashchange', () => window.location.reload());
+	window.addEventListener('hashchange', restoreState);
 
 	const normalize = (value) => value.normalize('NFD').replace(/[̀-ͯ]/g, '')
 		.toLowerCase();
@@ -795,7 +805,6 @@
 	}
 
 	function openCatalog() {
-		fitCatalog();
 		catalog.show();
 		catalogToggle.setAttribute('aria-expanded', 'true');
 		syncTabbar();
@@ -841,8 +850,8 @@
 	compact.addEventListener('change', () => {
 		syncTabbar();
 		if (!catalog.open) return;
-		catalog.close();
-		openCatalog();
+		fitCatalog();
+		if (!document.activeElement.getClientRects().length) closeCatalogButton.focus();
 	});
 	viewport?.addEventListener('resize', fitCatalog);
 	viewport?.addEventListener('scroll', fitCatalog);
@@ -867,10 +876,7 @@
 	}).observe(attribution);
 
 	restoreState();
-	restoring = false;
-	saveState();
 	status.textContent = '';
-	filter();
 
 	const locate = L.control({ position: 'topleft' });
 	let position;
@@ -906,25 +912,8 @@
 		return container;
 	};
 	locate.addTo(map);
-	// The address panel closes on any click outside it, so note its state before the bar button acts.
-	let addressWasOpen = false;
-	document.addEventListener('click', (event) => {
-		if (event.target.closest('#address-open')) addressWasOpen = !document.getElementById('address-panel').hidden;
-	}, true);
 	window.addAddressSearch(map, () => {
 		control.collapse();
 		if (catalog.open && compact.matches) closeCatalog(false);
-	});
-	const addressToggle = document.getElementById('address-toggle');
-	addressOpen.addEventListener('click', () => {
-		if (!addressWasOpen) addressToggle.click();
-	});
-	new MutationObserver(() => {
-		const open = addressToggle.getAttribute('aria-expanded') === 'true';
-		addressOpen.setAttribute('aria-expanded', String(open));
-		// The map's own search button is hidden on compact screens: focus returns to the bar.
-		const active = document.activeElement;
-		if (!open && compact.matches && (active === document.body || addressToggle.parentElement.contains(active))) addressOpen.focus();
-	}).observe(addressToggle, { attributes: true,
-		attributeFilter: ['aria-expanded'] });
+	}, addressOpen);
 })();

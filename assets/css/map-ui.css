@@ -34,7 +34,7 @@ body:has(> main.map-workspace) { overflow: hidden; }
   --bs-btn-padding-y: .1875rem;
   min-height: 1.75rem;
 }
-.map-workspace :focus-visible { outline: 3px solid var(--bs-link-color, #0969da); outline-offset: 2px; }
+.map-workspace :focus-visible { outline: 3px solid var(--bs-link-color, #0969da); outline-offset: -3px; }
 .map-layer-badge {
   flex: none;
   margin-inline-start: auto;

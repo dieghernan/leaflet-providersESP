@@ -147,6 +147,7 @@
 				: provider;
 			const config = providerOpts(name);
 			entries.push({ name,
+				search: normalize(name),
 				config,
 				overlay: Boolean(config.options.transparent || config.options.opacity < 1) });
 		}
@@ -226,7 +227,7 @@
 		for (const entry of entries) {
 			const inGroup = !restrictGroup || entry.overlay === (panel === 'overlay');
 			if (inGroup) total++;
-			entry.card.hidden = !inGroup || !normalize(entry.name).includes(query);
+			entry.card.hidden = !inGroup || !entry.search.includes(query);
 			if (!entry.card.hidden) count++;
 		}
 		// On phones each sheet lists one kind of layer, counted as in the viewer.
