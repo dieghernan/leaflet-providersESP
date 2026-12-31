@@ -35,6 +35,13 @@ body:has(> main.map-workspace) { overflow: hidden; }
   min-height: 1.75rem;
 }
 .map-workspace :focus-visible { outline: 3px solid var(--bs-link-color, #0969da); outline-offset: -3px; }
+.map-workspace .btn-solid:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+/* Keep the check mark or radio dot visible and distinguish focus from selection. */
+.map-workspace :is(.catalog-layer, .preview-label, .leaflet-control-layers label):has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.map-workspace :is(.catalog-layer, .preview-label, .leaflet-control-layers label):has(input:focus-visible) input { outline: none; }
 .map-layer-badge {
   flex: none;
   margin-inline-start: auto;

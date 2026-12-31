@@ -1,5 +1,7 @@
 (() => {
 	'use strict';
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	const motionOptions = () => reducedMotion.matches ? { animate: false } : {};
 	const status = document.getElementById('map-status');
 	if (!window.L || typeof providersESP === 'undefined') {
 		status.textContent = 'No se ha podido cargar el mapa. Recarga la página.';
@@ -19,7 +21,7 @@
 		autoZIndex: false }).addTo(map);
 	const layersPanel = control.getContainer();
 	const toggle = layersPanel.querySelector('.leaflet-control-layers-toggle');
-	toggle.title = 'Cambiar entre las capas de tu mapa'; toggle.setAttribute('aria-label', 'Cambiar entre las capas de tu mapa');
+	toggle.title = 'Cambiar entre las capas de tu mapa';
 	const toggleBadge = document.createElement('span'); toggleBadge.className = 'layer-count-badge'; toggleBadge.setAttribute('aria-hidden', 'true'); toggle.append(toggleBadge);
 	const hint = document.createElement('p'); hint.id = 'layers-hint'; hint.className = 'layers-hint'; hint.setAttribute('role', 'tooltip'); hint.hidden = true;
 	hint.textContent = 'Aquí puedes cambiar de fondo y mostrar u ocultar transparencias.'; layersPanel.append(hint);
@@ -39,8 +41,10 @@
 	}).observe(layersPanel, { attributes: true,
 		attributeFilter: ['class'] });
 	toggle.addEventListener('keydown', (event) => {
-		if (event.key === ' ') {
-			event.preventDefault(); control.expand();
+		if (event.key === ' ' || event.key === 'Enter') {
+			event.preventDefault();
+			control.expand();
+			closeLayersButton.focus();
 		}
 	});
 	const layersHeader = document.createElement('div');
@@ -58,6 +62,7 @@
 	function closeLayers() {
 		control.collapse(); toggle.focus();
 	}
+	toggle.addEventListener('click', () => closeLayersButton.focus());
 	closeLayersButton.addEventListener('click', closeLayers);
 	document.addEventListener('click', (event) => {
 		if (!layersPanel.contains(event.target)) control.collapse();
@@ -288,7 +293,7 @@
 			return { text: 'Fuera de su zona de cobertura.',
 				badge: 'Fuera de zona',
 				action: 'Ir a la zona',
-				run: () => map.fitBounds(bounds) };
+				run: () => map.fitBounds(bounds, motionOptions()) };
 		}
 		return null;
 	}
@@ -324,6 +329,8 @@
 		myMapCount.textContent = String(added.length);
 		document.querySelector('[data-my-map-count]').textContent = String(added.length);
 		toggleBadge.textContent = String(added.length);
+		const countLabel = added.length === 1 ? '1 capa' : added.length + ' capas';
+		toggle.setAttribute('aria-label', countLabel + ' en tu mapa. Cambiar capas');
 		for (const entry of entries) {
 			const included = added.includes(entry);
 			entry.input.checked = included;
@@ -900,7 +907,7 @@
 					fillColor: '#446e9b',
 					fillOpacity: 1 }).addTo(map)
 					.bindTooltip('Tu ubicación');
-				map.setView(center, 14); status.textContent = 'Ubicación encontrada.'; button.disabled = false; button.removeAttribute('aria-busy');
+				map.setView(center, 14, motionOptions()); status.textContent = 'Ubicación encontrada.'; button.disabled = false; button.removeAttribute('aria-busy');
 			}, (error) => {
 				status.textContent = error.code === 1
 					? 'No has dado permiso para acceder a tu ubicación.'
