@@ -83,7 +83,7 @@ L.tileLayer.providerESP('IGNBase.Todo').addTo(map);
 ```
 
 <div id="btndemo1" class="my-3 rounded-4 overflow-hidden border border-primary">
-  <iframe class="d-block w-100 ratio-4x3" title="Ejemplo interactivo de Leaflet" src="{{ '/demo/minimal/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
+  <iframe class="d-block w-100 ratio-4x3" title="Mapa base del IGN en la Puerta del Sol" src="{{ '/demo/minimal/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
 </div>
 
 ### Varias capas
@@ -102,7 +102,7 @@ L.tileLayer.providerESP('NombresGeograficos').addTo(map);
 ```
 
 <div id="btndemo2" class="my-3 rounded-4 overflow-hidden border border-primary">
-  <iframe class="d-block w-100 ratio-4x3" title="Ejemplo interactivo de Leaflet" src="{{ '/demo/overlays/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
+  <iframe class="d-block w-100 ratio-4x3" title="Mapa de relieve con curvas de nivel y nombres geográficos" src="{{ '/demo/overlays/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
 </div>
 
 ### leaflet-providersESP + leaflet-providers
@@ -127,7 +127,7 @@ L.control.layers(base, over).addTo(map);
 ```
 
 <div id="btndemo3" class="my-3 rounded-4 overflow-hidden border border-primary">
-  <iframe class="d-block w-100 ratio-4x3" title="Ejemplo interactivo de Leaflet" src="{{ '/demo/leafletproviders/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
+  <iframe class="d-block w-100 ratio-4x3" title="Mapa con fondos de OpenStreetMap y Esri y una capa de terremotos" src="{{ '/demo/leafletproviders/' | relative_url }}" allowfullscreen loading="lazy"></iframe>
 </div>
 
 ## Elegir una capa

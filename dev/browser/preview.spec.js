@@ -85,6 +85,32 @@ test('compact preview starts closed and its three controls open or dismiss each 
 	}
 });
 
+test('compact preview opens filtered layers and clears the search before closing', async({ page }) => {
+	await page.setViewportSize({ width: 390,
+		height: 844 });
+	await page.goto('/preview.html#filter=UnidadesAdm.Limites');
+	const overlays = page.getByRole('button', { name: 'Transparencias' });
+	const search = page.locator('#preview-search');
+	await expect(overlays).toHaveAttribute('aria-expanded', 'true');
+	await expect(page.getByRole('checkbox', { name: 'UnidadesAdm.Limites',
+		exact: true })).toBeVisible();
+	await overlays.click();
+	await page.locator('.preview-skip').focus();
+	await page.keyboard.press('Enter');
+	await expect(search).toBeFocused();
+	await expect(overlays).toHaveAttribute('aria-expanded', 'true');
+	await search.press('Escape');
+	await expect(search).toHaveValue('');
+	await expect(search).toBeFocused();
+	await search.press('Escape');
+	await expect(overlays).toBeFocused();
+	await page.evaluate(() => {
+		location.hash = 'filter=IGNBase.Gris';
+	});
+	await expect(page.getByRole('radio', { name: 'IGNBase.Gris',
+		exact: true })).toBeVisible();
+});
+
 test('portrait preview keeps live minimaps in independent background and overlay sheets', async({ page }) => {
 	await page.setViewportSize({ width: 390,
 		height: 844 });

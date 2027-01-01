@@ -1,7 +1,10 @@
 (() => {
 	'use strict';
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-	const motionOptions = () => reducedMotion.matches ? { animate: false } : {};
+	function motionOptions() {
+		if (reducedMotion.matches) return { animate: false };
+		return {};
+	}
 	const status = document.getElementById('map-status');
 	if (!window.L || typeof providersESP === 'undefined') {
 		status.textContent = 'No se ha podido cargar el mapa. Recarga la página.';
@@ -329,7 +332,9 @@
 		myMapCount.textContent = String(added.length);
 		document.querySelector('[data-my-map-count]').textContent = String(added.length);
 		toggleBadge.textContent = String(added.length);
-		const countLabel = added.length === 1 ? '1 capa' : added.length + ' capas';
+		const countLabel = added.length === 1
+			? '1 capa'
+			: added.length + ' capas';
 		toggle.setAttribute('aria-label', countLabel + ' en tu mapa. Cambiar capas');
 		for (const entry of entries) {
 			const included = added.includes(entry);
