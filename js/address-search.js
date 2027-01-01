@@ -109,7 +109,9 @@ window.addAddressSearch = (map, onOpen, opener) => {
 					title: 'Dirección localizada',
 					attribution: 'Geocodificación: <a href="https://www.cartociudad.es/">CartoCiudad (IGN/CNIG)</a>' }).addTo(map)
 					.bindPopup(label);
-				map.setView([location.lat, location.lng], 16, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? { animate: false } : {}); marker.openPopup();
+				map.setView([location.lat, location.lng], 16, window.matchMedia('(prefers-reduced-motion: reduce)').matches
+					? { animate: false }
+					: {}); marker.openPopup();
 				const popupClose = marker.getPopup().getElement()
 					.querySelector('.leaflet-popup-close-button');
 				if (popupClose) {

@@ -57,11 +57,14 @@
 	for (const button of content.querySelectorAll('.preview-sheet-close')) button.addEventListener('click', closePanel);
 	document.querySelector('.preview-skip').addEventListener('click', (event) => {
 		event.preventDefault();
-		if (compact.matches && !['base', 'overlay'].includes(content.dataset.previewPanel)) showPanel('base');
+		if (compact.matches && !['base', 'overlay'].includes(content.dataset.previewPanel)) showPanel(matchingPanel());
 		search.focus();
 	});
 	content.addEventListener('keydown', (event) => {
-		if (compact.matches && event.key === 'Escape' && content.dataset.previewPanel) closePanel();
+		if (!compact.matches || event.key !== 'Escape' || event.isComposing || !content.dataset.previewPanel) return;
+		event.preventDefault();
+		if (event.target === search && search.value) clearSearch();
+		else closePanel();
 	});
 	// Embedded, the mouse wheel scrolls the page around the map.
 	const map = L.map('preview-map', { scrollWheelZoom: window.self === window.top }).setView([40, -3], 5);
@@ -240,16 +243,25 @@
 		for (const group of groups) group.hidden = !group.querySelector('.preview-card:not([hidden])');
 	}
 	search.addEventListener('input', filter);
-	document.getElementById('preview-clear-search').addEventListener('click', () => {
+	function clearSearch() {
 		search.value = ''; filter(); search.focus();
-	});
+	}
+	document.getElementById('preview-clear-search').addEventListener('click', clearSearch);
+	function matchingPanel() {
+		const query = normalize(search.value.trim());
+		const match = query && entries.find((entry) => entry.search.includes(query));
+		return match?.overlay
+			? 'overlay'
+			: 'base';
+	}
 	function readHash() {
 		search.value = new URLSearchParams(location.hash.slice(1)).get('filter') || '';
-		filter();
+		if (compact.matches && search.value.trim()) showPanel(matchingPanel());
+		else filter();
 	}
 	window.addEventListener('hashchange', readHash);
-	readHash();
 	showPanel('');
+	readHash();
 	const initial = entries.find((entry) => entry.name === 'IGNBase.Todo') || entries.find((entry) => !entry.overlay);
 	choose(initial);
 	if (!compact.matches) revealActive();
